@@ -7,7 +7,7 @@ The POB file contains the information about static or dynamic 3D objects. This i
 ### Overall file structure
 
 The POB file format is divided into four major parts, as shown in the POB file structure. 
-<center>
+
 | Section                 |
 | :---------------------: |  
 | 0. File Header Section  |
@@ -17,7 +17,7 @@ The POB file format is divided into four major parts, as shown in the POB file s
 | EndModel Signature      |
 | 3. ObjectList Section   |
 | EndPOB signature        |
-</center>
+
 1. File header (File Header Section).
 1. Materials and textures information (MaterialList Section).
 1. Geometry objects data (GeometryList Section).
