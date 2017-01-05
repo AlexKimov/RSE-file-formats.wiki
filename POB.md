@@ -3,7 +3,7 @@ This document describes the structure of the POB file format used by the GRE (Gh
 
 ## Overview
 The POB file contains the information about static or dynamic 3D objects. This includes information about materials, textures, 3d geometry and additional data for a game engine.
-<a name="overview"/>
+
 ### Overall file structure
 
 The POB file format is divided into four major parts, as shown in the POB file structure. 
@@ -49,7 +49,7 @@ BeginModel signature is 15 bytes long.
 | 11     | BeginModel signature: always equal to 'BeginModel'. | 
 
 ### 1. MaterialList section 
-
+<a name="overview"/>
 #### MaterialList section header
 
 MaterialList section header is 41 bytes long.
