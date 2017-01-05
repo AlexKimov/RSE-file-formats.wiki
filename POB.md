@@ -10,18 +10,18 @@ The POB file format is divided into four major parts, as shown in the POB file s
 
 | Section                 |
 | :---------------------: |  
-/ 0. File Header Section  /
+| 0. File Header Section  |
 | BeginModel Signature    | 
-/ 1. MaterialList Section /
-/ 2. GeometryList Section / 
+| 1. MaterialList Section |
+| 2. GeometryList Section | 
 | EndModel Signature      |
-/ 3. ObjectList Section   /
+| 3. ObjectList Section   |
 | EndPOB signature        |
 
 1. File header (File Header Section).
-2. Materials and textures information (MaterialList Section).
-3. Geometry objects data (GeometryList Section).
-4. Objects (node) hierarchy (ObjectList Section).
+1. Materials and textures information (MaterialList Section).
+1. Geometry objects data (GeometryList Section).
+1. Objects (node) hierarchy (ObjectList Section).
 
 ##### Notes
 The file header has a fixed length; the other four sections are variable in length.
