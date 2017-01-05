@@ -9,7 +9,7 @@ The POB file contains the information about static or dynamic 3D objects. This i
 The POB file format is divided into four major parts, as shown in the POB file structure. 
 
 | Section                 |
-| :------------------:    |  
+| :---------------------: |  
 / 0. File Header Section  /
 | BeginModel Signature    | 
 / 1. MaterialList Section /
