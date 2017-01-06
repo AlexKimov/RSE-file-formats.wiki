@@ -234,16 +234,24 @@ Object materials Array is a array, repeated for the Objects count. It is as foll
 ##### Table 19. Object data
 | Length   | Type    | Description                                        | Value        |
 | :------- | :----   | :------------------------------------------------- | :----------- |
-| Object Verticies                                                                       |
-| 4        | integer | Section size.                                      |              |
 | Object                                                                                 |
-| 4        | integer | mn - unknown value.                                |              | 
+| 4        | integer | Vertex Count.                                      |              |
+|          | array   | Object Vertex Count.                               |              |
+| 4        | integer | Number of separate meshes of the object.           |              |
+|          | array   | Meshes Array.                                      |              |
+| 4        | integer | Number of separate meshes of the object.           |              |
+|          | array   | Meshes Array.                                      |              |
 | Tagged points                                                                          |
-| 4        | integer | mn - unknown value.                                |              | 
+| 4        | integer | Count.                                             |              |
+|          | array   | Array.                                             |              |
 | Collision data                                                                         |
-| 4        | integer | mn - unknown value.                                |              | 
+| 4        | integer | Count.                                             |              |
+|          | array   | Array.                                             |              |
 | Tagging information                                                                    |
-| 4        | integer | mn - unknown value.                                |              | 
+| 4        | integer | Count.                                             |              |
+|          | array   | Array.                                             |              |
+| 4        | integer | Count.                                             |              |
+|          | array   | Array.                                             |              |
 
 ### EndModel Signature
 
