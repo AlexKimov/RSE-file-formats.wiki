@@ -28,39 +28,43 @@ The file header has a fixed length; the other four sections are variable in leng
 
 ### 0. File Header Section
 
-The file header contains the basic file properties. The POB header is 21 bytes long.
+#### Section overview
 
-| Length | Description                                 |
-| :----: | :-----------------------------------------: | 
-| 4      | File signature length. Equal to 9.          | 
-| 9      | File signature: always equal to 'BeginPOB'. | 
-| 4      | File creation date.                         |
-| 4      | File modified date.                         | 
+The fist file section contains the basic file properties. The POB header is 21 bytes long.
+
+##### Table 2. File header structure
+| Length | Type     | Description                                  | Value     |
+| :----- | :--      | :------------------------------------------- | :-------- |
+| 4      | integer  | File signature length. Equal to 9.           | 9         |
+| 9      | string   | File signature: always equal to 'BeginPOB.'. | BeginPOB. |
+| 4      | datetime | File creation date.                          |           |
+| 4      | datetime | File modified date.                          |           |
 
 ### BeginModel Signature
 
 BeginModel signature is 15 bytes long.
 
-| Length | Description                                         |
-| :----: | :-------------------------------------------------: | 
-| 4      | BeginModel signature length. Equal to 11.           | 
-| 11     | BeginModel signature: always equal to 'BeginModel'. | 
+| Length | Type    | Description                                          | Value       |
+| :----: | :----   | :--------------------------------------------------: | :---------- |
+| 4      | integer | BeginModel signature length. Equal to 11.            | 11          |
+| 11     | string  | BeginModel signature: always equal to 'BeginModel.'. | BeginModel. |
 
+<a name="materiallist"/>
 ### 1. MaterialList section 
-<a name="overview"/>
+
 #### MaterialList section header
 
 MaterialList section header is 41 bytes long.
 
-| Length | Description                                         |
-| :----: | :-------------------------------------------------: | 
-| 4      | MaterialList section size.                          | 
-| 4      | MN - unknown value.                                 | 
-| 4      | "Version." string length. Equal to 8.               | 
-| 8      | "Version." string.                                  | 
-| 4      | Version value.                                      | 
-| 4      | "MaterialList." string length. Equal to 11.         | 
-| 11     | "MaterialList." string.                             | 
+| Length | Description                                        |
+| :----- | :------------------------------------------------- | 
+| 4      | MaterialList section size.                         | 
+| 4      | MN - unknown value.                                | 
+| 4      | "Version." string length. Equal to 8.              | 
+| 8      | "Version." string.                                 | 
+| 4      | Version value.                                     | 
+| 4      | "MaterialList." string length. Equal to 11.        | 
+| 11     | "MaterialList." string.                            | 
 
 ### 2. GeometryList section 
 
