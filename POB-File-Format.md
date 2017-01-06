@@ -4,11 +4,12 @@ This document describes the structure of the POB file format used by the **GRE**
 ## Overview
 The **POB** file contains the information about static, dynamic (animated) and moving in-game 3D objects: vehicles, aviation, military equipment, effect particles. For example, tanks or helicopters, guns, boats and explosion effects are stored in this type of game files. **POB** includes information about materials, textures, 3d geometry, and additional data for a game engine, such as object tagging. **POB** file can store only one tagged in-game object, i.e. one tank T82 or one machinegun. You can create **POB** files with official developer plugin for 3DS MAX 3-5 version. 
 
+##### Notes
 > Despite they are similar, there is a difference between **POB** and QOB game file types. The main one is that QOB files doesn't support object animation.
 
 ### Overall file structure
 
-The **POB** file format is divided into four major parts and three signatures between theme as shown in the POB file structure. 
+The **POB** file format is divided into four major sections and three signatures between theme as shown in the POB file structure. 
 
 ##### Table 1. POB file structure
 | №   | Section                     | Description                        | 
@@ -22,7 +23,8 @@ The **POB** file format is divided into four major parts and three signatures be
 | **7** | EndPOB signature          | -                                  |
 
 ##### Notes
-The file header has a fixed length; the other four sections are variable in length.
+> The file header has a fixed length; the other three sections are variable in length.
+
 
 ## Sections
 
