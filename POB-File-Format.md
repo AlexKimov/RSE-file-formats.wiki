@@ -62,14 +62,15 @@ BeginModel signature is 15 bytes long. Main file sections start right after this
 ##### Table 4. MaterialList section structure
 | №     | Section                  | Description         | 
 | :---- | :----------------------- | :------------------ |    
-| **1** | Header Section           |                     |
-| **2** | MaterialList subsection  | Object materials    | 
-| **3** | GeometryList subsection  | Object textures     | 
+| **1** | Header                   |                     |
+| **2** | Materials subsection     | Object materials    | 
+| **3** | Textures subsection      | Object textures     | 
 
 #### MaterialList section header
 
 MaterialList section header is 41 bytes long.
 
+##### Table 5. MaterialList section structure
 | Length | Type    | Description                                        | Value           |
 | :----- | :----   | :------------------------------------------------- | :-------------- |
 | 4      | integer | MaterialList section size.                         | variable        |
@@ -82,18 +83,61 @@ MaterialList section header is 41 bytes long.
 
 #### 1.1 Materials subsection
 
-MaterialList section header is 41 bytes long.
+##### Table 6. Materials subsection structure
+| Length   | Type    | Description                   | 
+| :------- | :----   | :---------------------------- | 
+| 4        | integer | Object materials count        | 
+| variable | array   | Object materials Array        | 
 
+Object materials Array is a array, repeated for the Object materials count. It is as follows:
+
+##### Table 7. Object materials Array
+| Section             | 
+| :------------------ | 
+| Header              | 
+| Material properties | 
+
+##### Table 8. Header
 | Length | Type    | Description                                        | Value           |
 | :----- | :----   | :------------------------------------------------- | :-------------- |
-| 4      | integer | MaterialList section size.                         | variable        |
+| 4      | integer | Section size.                                      | variable        |
 | 4      | integer | mn - unknown value.                                | variable        | 
 | 4      | integer | "Version." string length. Equal to 8.              | 8               |
 | 8      | string  | "Version." string.                                 | "Version."      | 
 | 4      | integer | Version value.                                     | variable        | 
-| 4      | integer | "MaterialList." string length. Equal to 11.        | 13              | 
-| 13     | string  | "MaterialList." string.                            | "MaterialList." | 
+| 4      | integer | Material Name string length. Equal to 11.          | 13              | 
+| 13     | string  | Material Name string.                              | "MaterialList." | 
 
+##### Table 9. Material properties
+| Length | Type    | Description                                        |
+| :----- | :----   | :------------------------------------------------- |
+| 4      | float   | Material opacity                  .                | 
+| 4      | float   | Faceted                                            | 
+| Ambient Color Map                                                     |
+| 4      | float   | Red                                                | 
+| 4      | float   | Green                                              | 
+| 4      | float   | Blue                                               | 
+| 4      | MN      | Unknown Value                                      |  
+| Diffuse Color Map                                                     | 
+| 4      | float   | Red                                                | 
+| 4      | float   | Green                                              | 
+| 4      | float   | Blue                                               | 
+| 4      | MN      | Unknown Value                                      |    
+| Specular Color Map                                                    |
+| 4      | float   | Red                                                | 
+| 4      | float   | Green                                              | 
+| 4      | float   | Blue                                               | 
+| 4      | MN      | Unknown Value                                      |    
+| 4      | integer | Specular level                                     |
+| 1      | string  | 2-Side                                             | 
+
+#### 1.2 Textures subsection
+
+##### Table 7. Textures subsection structure
+| Length   | Type    | Description                | 
+| :------- | :----   | :------------------------- | 
+| 4        | integer | Object textures count      | 
+| variable | array   | Object textures Array List | 
 
 ### 2. GeometryList section 
 
