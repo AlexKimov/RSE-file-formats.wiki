@@ -50,20 +50,28 @@ The fist file section contains the basic file properties. The POB header is 21 b
 
 BeginModel signature is 15 bytes long. Main file sections start right after this signature.
 
+##### Table 3. BeginModel structure
 | Length | Type    | Description                                          | Value         |
-| :----: | :----   | :--------------------------------------------------: | :------------ |
+| :----: | :----   | :--------------------------------------------------- | :------------ |
 | 4      | integer | BeginModel signature length. Equal to 11.            | 11            |
 | 11     | string  | BeginModel signature: always equal to 'BeginModel.'. | "BeginModel." |
 
 <a name="materiallist"/>
 ### 1. MaterialList section 
 
+##### Table 4. MaterialList section structure
+| №     | Section                  | Description         | 
+| :---- | :----------------------- | :------------------ |    
+| **1** | Header Section           |                     |
+| **2** | MaterialList subsection  | Object materials    | 
+| **3** | GeometryList subsection  | Object textures     | 
+
 #### MaterialList section header
 
 MaterialList section header is 41 bytes long.
 
 | Length | Type    | Description                                        | Value           |
-| :----- | :----   | :------------------------------------------------: | :-------------- |
+| :----- | :----   | :------------------------------------------------- | :-------------- |
 | 4      | integer | MaterialList section size.                         | variable        |
 | 4      | integer | mn - unknown value.                                | variable        | 
 | 4      | integer | "Version." string length. Equal to 8.              | 8               |
@@ -71,6 +79,21 @@ MaterialList section header is 41 bytes long.
 | 4      | integer | Version value.                                     | variable        | 
 | 4      | integer | "MaterialList." string length. Equal to 11.        | 13              | 
 | 13     | string  | "MaterialList." string.                            | "MaterialList." | 
+
+#### 1.1 Materials subsection
+
+MaterialList section header is 41 bytes long.
+
+| Length | Type    | Description                                        | Value           |
+| :----- | :----   | :------------------------------------------------- | :-------------- |
+| 4      | integer | MaterialList section size.                         | variable        |
+| 4      | integer | mn - unknown value.                                | variable        | 
+| 4      | integer | "Version." string length. Equal to 8.              | 8               |
+| 8      | string  | "Version." string.                                 | "Version."      | 
+| 4      | integer | Version value.                                     | variable        | 
+| 4      | integer | "MaterialList." string length. Equal to 11.        | 13              | 
+| 13     | string  | "MaterialList." string.                            | "MaterialList." | 
+
 
 ### 2. GeometryList section 
 
