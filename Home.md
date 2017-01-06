@@ -6,5 +6,5 @@
 
 * [POB file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/POB-File-Format)
 * QOB file description
-* RSB file description
+* [RSB file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format)
 * MAP file description
