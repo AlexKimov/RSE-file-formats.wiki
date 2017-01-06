@@ -1,24 +1,25 @@
 ## Introduction
-This document describes the structure of the POB file format used by the GRE (Ghost Recon engine). GR (Ghost Recon) game POB files are stored in "Model" folder and has an extension of ".pob". 
+This document describes the structure of the POB file format used by the **GRE** (Ghost Recon engine). **GR** (Ghost Recon) game **POB** files are stored in "Model" folder and has an extension of ".pob". 
 
 ## Overview
-The POB file contains the information about static, dynamic (animated) and moving in-game 3D objects: vehicles, aviation, military equipment, effect particles. For example, tanks or helicopters, guns, boats and explosion effects are stored in this type of game files. POB includes information about materials, textures, 3d geometry, and additional data for a game engine, such as object tagging. POB file can store only one tagged in-game object, i.e. one tank T82 or one machinegun. You can create POB files with official developer plugin for 3DS MAX 3-5 version. 
+The **POB** file contains the information about static, dynamic (animated) and moving in-game 3D objects: vehicles, aviation, military equipment, effect particles. For example, tanks or helicopters, guns, boats and explosion effects are stored in this type of game files. **POB** includes information about materials, textures, 3d geometry, and additional data for a game engine, such as object tagging. **POB** file can store only one tagged in-game object, i.e. one tank T82 or one machinegun. You can create **POB** files with official developer plugin for 3DS MAX 3-5 version. 
 
-> Despite they are similar, there is a difference between POB and QOB game file types. The main one is that QOB files doesn't support object animation.
+> Despite they are similar, there is a difference between **POB** and QOB game file types. The main one is that QOB files doesn't support object animation.
 
 ### Overall file structure
 
-The POB file format is divided into four major parts and three signatures between theme as shown in the POB file structure. 
-**Table 1. POB file structure**
-| № | Section                 | Description                        | 
-|:- | :---------------------- | :--------------------------------- |    
-|1  | 0. File Header Section  | File header                        |
-|2  | BeginModel Signature    |                                    | 
-|3  | 1. MaterialList Section | Materials and textures information |
-|4  | 2. GeometryList Section | Geometry objects data              | 
-|5  | EndModel Signature      |                                    |
-|6  | 3. ObjectList Section   | Objects (nodes) hierarchy          |
-|7  | EndPOB signature        |                                    |
+The **POB** file format is divided into four major parts and three signatures between theme as shown in the POB file structure. 
+
+##### Table 1. POB file structure
+| №   | Section                     | Description                        | 
+| :-- | :-------------------------- | :--------------------------------- |    
+| **1** |0. File Header Section | File header                        |
+| **2** | BeginModel Signature      | -                                  | 
+| **3** | 1. MaterialList Section   | Materials and textures information |
+| **4** | 2. GeometryList Section   | Geometry objects data              | 
+| **5** | EndModel Signature        |  -                                 |
+| **6** | 3. ObjectList Section     | Objects (nodes) hierarchy          |
+| **7** | EndPOB signature          | -                                  |
 
 ##### Notes
 The file header has a fixed length; the other four sections are variable in length.
