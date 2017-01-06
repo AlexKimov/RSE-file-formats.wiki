@@ -105,7 +105,7 @@ Object materials Array is a array, repeated for the Object materials count. It i
 | 4      | integer | "Version." string length. Equal to 8.              | 8               |
 | 8      | string  | "Version." string.                                 | "Version."      | 
 | 4      | integer | Version value.                                     | variable        | 
-| 4      | integer | Material Name string length. Equal to 11.          | 13              | 
+| 4      | integer | Material Name string length.                       | variable        |
 | 13     | string  | Material Name string.                              | "MaterialList." | 
 
 ##### Table 9. Material properties
@@ -133,11 +133,41 @@ Object materials Array is a array, repeated for the Object materials count. It i
 
 #### 1.2 Textures subsection
 
-##### Table 7. Textures subsection structure
+##### Table 10. Textures subsection structure
 | Length   | Type    | Description                | 
 | :------- | :----   | :------------------------- | 
 | 4        | integer | Object textures count      | 
 | variable | array   | Object textures Array List | 
+
+Object textures Array is a array, repeated for the Object textures count. It is as follows:
+
+##### Table 11. Object materials Array
+| Size | Section             | 
+| :--  | :------------------ | 
+|      | Header              |
+| 12   | Texture properties  | 
+
+##### Table 12. Header
+| Length | Type    | Description                                        | Value           |
+| :----- | :----   | :------------------------------------------------- | :-------------- |
+| 4      | integer | Section size.                                      | variable        |
+| 4      | integer | mn - unknown value.                                | variable        | 
+| 4      | integer | "Version." string length. Equal to 8.              | 8               |
+| 8      | string  | "Version." string.                                 | "Version."      | 
+| 4      | integer | Version value.                                     | variable        | 
+| 4      | integer | Texture Name string length.                        | variable        |
+| 13     | string  | Texture Name string.                               | "MaterialList." | 
+
+##### Table 13. Texture properties
+| Length   | Type    | Description                    |
+| :-----   | :----   | :----------------------------- |
+| 1        | byte    |  Unknown value.                |
+| Texture filename                                    |
+| 4        | integer | Length of the filename string. |
+| variable | string  | Texture filename.              | 
+| 4        | integer | Advanced transparency type.    |
+| 4        | integer | Tiled                          |                                                 
+| 4        | float   | Self-illumination              | 
 
 ### 2. GeometryList section 
 
