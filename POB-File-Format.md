@@ -2,10 +2,10 @@
 This document describes the structure of the POB file format used by the **GRE** (Ghost Recon engine). **GR** (Ghost Recon) game **POB** files are stored in "Model" folder and has an extension of ".pob". 
 
 ## Overview
-The **POB** file contains the information about static, dynamic (animated) and moving in-game 3D objects: vehicles, aviation, military equipment, effect particles. For example, tanks or helicopters, guns, boats and explosion effects are stored in this type of game files. **POB** includes information about materials, textures, 3d geometry, and additional data for a game engine, such as object tagging. **POB** file can store only one tagged in-game object, i.e. one tank T82 or one machinegun. You can create **POB** files with official developer plugin for 3DS MAX 3-5 version. 
+The **POB** file contains the information about static, dynamic (animated) and moving in-game 3D objects: vehicles, aviation, military equipment, effect particles. For example, tanks or helicopters, guns, boats and explosion effects are stored in this type of game files. **POB** includes information about materials, textures, 3d geometry, and additional data for a game engine, such as object tagging. **POB** file can store only one tagged in-game object, e.g. one tank T82 or one machinegun. You can create **POB** files with official developer plugin for 3DS MAX 3-5 version. 
 
 ##### Notes
-> Despite they are similar, there is a difference between **POB** and QOB game file types. The main one is that QOB files doesn't support object animation.
+> Despite they are similar, there is a difference between **POB** and QOB game file types. The main one is that QOB files doesn't support object tagging.
 
 ### Overall file structure
 
@@ -98,15 +98,15 @@ Object materials Array is a array, repeated for the Object materials count. It i
 | Material properties | 
 
 ##### Table 8. Header
-| Length | Type    | Description                                        | Value           |
-| :----- | :----   | :------------------------------------------------- | :-------------- |
-| 4      | integer | Section size.                                      | variable        |
-| 4      | integer | mn - unknown value.                                | variable        | 
-| 4      | integer | "Version." string length. Equal to 8.              | 8               |
-| 8      | string  | "Version." string.                                 | "Version."      | 
-| 4      | integer | Version value.                                     | variable        | 
-| 4      | integer | Material Name string length.                       | variable        |
-| 13     | string  | Material Name string.                              | "MaterialList." | 
+| Length   | Type    | Description                                        | Value           |
+| :------- | :----   | :------------------------------------------------- | :-------------- |
+| 4        | integer | Section size.                                      |                 |
+| 4        | integer | mn - unknown value.                                |                 | 
+| 4        | integer | "Version." string length. Equal to 8.              | 8               |
+| 8        | string  | "Version." string.                                 | "Version."      | 
+| 4        | integer | Version value.                                     |                 | 
+| 4        | integer | Material Name string length.                       |                 |
+| variable | string  | Material Name string.                              |                 | 
 
 ##### Table 9. Material properties
 | Length | Type    | Description                                        |
@@ -148,15 +148,15 @@ Object textures Array is a array, repeated for the Object textures count. It is 
 | 12   | Texture properties  | 
 
 ##### Table 12. Header
-| Length | Type    | Description                                        | Value           |
-| :----- | :----   | :------------------------------------------------- | :-------------- |
-| 4      | integer | Section size.                                      | variable        |
-| 4      | integer | mn - unknown value.                                | variable        | 
-| 4      | integer | "Version." string length. Equal to 8.              | 8               |
-| 8      | string  | "Version." string.                                 | "Version."      | 
-| 4      | integer | Version value.                                     | variable        | 
-| 4      | integer | Texture Name string length.                        | variable        |
-| 13     | string  | Texture Name string.                               | "MaterialList." | 
+| Length   | Type    | Description                                        | Value        |
+| :------- | :----   | :------------------------------------------------- | :----------- |
+| 4        | integer | Section size.                                      |              |
+| 4        | integer | mn - unknown value.                                |              | 
+| 4        | integer | "Version." string length. Equal to 8.              | 8            |
+| 8        | string  | "Version." string.                                 | "Version."   | 
+| 4        | integer | Version value.                                     |              | 
+| 4        | integer | Texture Name string length.                        |              |
+| variable | string  | Texture Name string.                               |              | 
 
 ##### Table 13. Texture properties
 | Length   | Type    | Description                    |
@@ -171,19 +171,79 @@ Object textures Array is a array, repeated for the Object textures count. It is 
 
 ### 2. GeometryList section 
 
+##### Table 14. GeometryList section structure
+| №     | Section                  | Description           | 
+| :---- | :----------------------- | :-------------------- |    
+| **1** | Header                   |                       |
+| **2** | Geometry data subsection | Object geometry data  | 
+
 #### GeometryList section header
 
 GeometryList section header is 41 bytes long.
 
-| Length | Description                                         |
-| :----: | :-------------------------------------------------: | 
-| 4      | GeometryList section size.                          | 
-| 4      | MN - unknown value.                                 | 
-| 4      | "Version." string length. Equal to 8.               | 
-| 8      | "Version." string.                                  | 
-| 4      | Version value.                                      | 
-| 4      | "GeometryList." string length. Equal to 11.         | 
-| 11     | "GeometryList." string.                             | 
+##### Table 15. GeometryList section structure
+| Length | Type    | Description                                         | Value         |
+| :----- | :------ | :-------------------------------------------------- | :------------ |
+| 4      | integer | GeometryList section size.                          |               |
+| 4      | integer | MN - unknown value.                                 |               |
+| 4      | integer | "Version." string length. Equal to 8.               | 8             |
+| 8      | string  | "Version." string.                                  | Version.      |
+| 4      | integer | Version value.                                      |               |
+| 4      | integer | "GeometryList." string length. Equal to 11.         | 11            |
+| 13     | string  | "GeometryList." string.                             | GeometryList. |
+
+#### 1.1 Geometry data subsection
+
+##### Table 16. Geometry data subsection structure
+| Length   | Type    | Description                   | 
+| :------- | :----   | :---------------------------- | 
+| 4        | integer | Objects count                 | 
+| variable | array   | Object data Array             | 
+
+Object materials Array is a array, repeated for the Objects count. It is as follows:
+
+##### Table 17. Header 1
+| Length   | Type    | Description                | 
+| :------- | :----   | :------------------------- | 
+| variable |         | Header 1                   | 
+| variable |         | Header 2                   | 
+| variable | array   | Object data                | 
+
+##### Table 18. Header 1
+| Length   | Type    | Description                                        | Value           |
+| :------- | :----   | :------------------------------------------------- | :-------------- |
+| 4        | integer | Section size.                                      |                 |
+| 4        | integer | mn - unknown value.                                |                 | 
+| 4        | integer | "Version." string length. Equal to 8.              | 8               |
+| 8        | string  | "Version." string.                                 | "Version."      | 
+| 4        | integer | Version value.                                     |                 | 
+| 4        | integer | Object Name string length.                         |                 |
+| variable | string  | Object Name string.                                |                 | 
+
+##### Table 19. Header 2
+| Length   | Type    | Description                                        | Value           |
+| :------- | :----   | :------------------------------------------------- | :-------------- |
+| 4        | integer | Section size.                                      |                 |
+| 4        | integer | mn - unknown value.                                |                 | 
+| 4        | integer | "Version." string length. Equal to 8.              | 8               |
+| 8        | string  | "Version." string.                                 | "Version."      | 
+| 4        | integer | Version value.                                     |                 | 
+| 4        | integer | Object Name string length.                         |                 |
+| variable | string  | Object Name string.                                |                 | 
+
+##### Table 19. Object data
+| Length   | Type    | Description                                        | Value        |
+| :------- | :----   | :------------------------------------------------- | :----------- |
+| Object Verticies                                                                       |
+| 4        | integer | Section size.                                      |              |
+| Object                                                                                 |
+| 4        | integer | mn - unknown value.                                |              | 
+| Tagged points                                                                          |
+| 4        | integer | mn - unknown value.                                |              | 
+| Collision data                                                                         |
+| 4        | integer | mn - unknown value.                                |              | 
+| Tagging information                                                                    |
+| 4        | integer | mn - unknown value.                                |              | 
 
 ### EndModel Signature
 
