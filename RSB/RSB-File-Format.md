@@ -1,0 +1,208 @@
+## Introduction
+This document describes the structure of the RSB file format used by the **GRE** (Ghost Recon engine). **GR** (Ghost Recon) game **RSB** files are stored in "Texture" folder of the original game and have an extension of ".rsb". 
+
+## Overview
+The **RSB** is an image file used to store bitmap digital images. You can create **RSB** files with official developer plugin for Photoshop. 
+
+### Overall file structure
+The **RSB** file format is divided into three sections as shown in the RSB file structure. 
+
+##### Table 1. RSB file structure
+| №     | Section                   | Description                        | 
+| :---- | :------------------------ | :--------------------------------- |    
+| **1** | File Header Section       | File header                        |
+| **2** | Image Data Section        | Image data                         | 
+| **3** | Texture properties        | texture in-game properties         |
+
+## Sections
+
+### File Header Section
+
+##### Table 2.0 File header structure
+| Length | Type    | Description                                  | Value         |
+| :----- | :------ | :------------------------------------------- | :------------ |
+| 4      | integer | File Version.                                | 1,2,4,5,6,8,9 |
+| Texture size                                                                    |
+| 4      | integer | Image Width                                  | 1..1024       |
+| 4      | integer | Image Height                                 | 1..2048       |
+| if File Version > 7                                                             |
+| 4      | integer | Unknown value.                               |               |
+| 4      | integer | Unknown value.                               |               |
+| 1      | byte    | Unknown value.                               |               |
+| Bits information                                                                |
+| 0..8   | bit     | Red bits                                     |  0..255       |
+| 0..8   | bit     | Green bits                                   |  0..255       |
+| 0..8   | bit     | Blue bits                                    |  0..255       |
+| 0..8   | bit     | Alpha bits                                   |  0..255       |
+| if File Version > 9                                                             |
+| 4      | integer | Unknown value.                               |               |
+| 4      | integer | Unknown value.                               |               |
+
+##### Table 2.1 Available texture sizes
+| №   | Texture size |
+| :-- | :----------- |
+| 1   | 16 x 16      | 
+| 2   | 16 x 32      | 
+| 3   | 16 x 64      | 
+| 4   | 32 x 32      | 
+| 5   | 32 x 64      | 
+| 6   | 32 x 128     | 
+| 7   | 64 x 64      | 
+| 8   | 64 x 128     | 
+| 9   | 64 x 256     | 
+| 10  | 128 x 128    | 
+| 11  | 128 x 256    | 
+| 12  | 128 x 512    | 
+| 13  | 256 x 256    | 
+| 14  | 256 x 512    | 
+| 15  | 256 x 1024   |  
+| 16  | 256 x 2048   |  
+| 17  | 512 x 512    | 
+| 18  | 512 x 1024   |  
+| 19  | 512 x 2048   |  
+| 20  | 1024 x 1024  |  
+| 21  | 1024 x 2048  | 
+
+### Pixel Data Section
+
+##### Table 3. Image data structure
+
+**RSB** file image data stores in array of pixels that are identical to RGB color mode ones. Red, Green, and Blue color components of the pixel are stored in RGB order. Pixel array is repeated by **(Texture width)*(Texture height)** times. The Pixel alpha bits are used for alpha channel. The alpha channel uses grayscale (0..255) information to represent transparent portions of the texture, which will become apparent when the texture is viewed in the game or lighting tool.
+
+##### Table 3.1 Pixel structure
+| Length | Type    | Description                                  | Value         |
+| :----- | :------ | :------------------------------------------- | :------------ |
+| 0..8   | bit     | Red                                          |  0..255       |
+| 0..8   | bit     | Green                                        |  0..255       |
+| 0..8   | bit     | Blue                                         |  0..255       |
+| 0..8   | bit     | Alpha                                        |  0..255       |
+ 
+### Texture properties
+
+##### Table 4. Texture properties structure
+| Length | Type    | Description                                        | Value         |
+| :----- | :------ | :------------------------------------------------- | :------------ |
+| if File Version > 5 one more value                                                    |
+| 4      | integer | Unknown value                                      |               |
+| For all File Versions                                                                 |
+| 1      | byte    | Alpha Blending                                     |               |
+| 1      | byte    | Alpha Testing                                      |               |
+| 1      | byte    | Sampling                                           |               |
+| 1      | byte    | Animation                                          |               |
+| 1      | byte    | Scrolling                                          |               |
+| 1      | byte    | Tiled                                              |               |
+| 1      | byte    | Compression                                        |               |
+| 1      | byte    | Distortion                                         |               |
+| if File Version > 7 one more value                                                    |
+| 4      | integer | Tags                                               |               |
+| if File Version not 7 two more values                                                 |
+| 1      | byte    | Unknown value                                      |               |
+| 2      | integer | Unknown value                                      |               |
+| For all File Versions                                                                 |
+| 4      | integer | Source Function                                    | see Table 4.2 |
+| 4      | integer | Destination Function                               | see Table 4.3 |
+| 4      | integer | Compare Function                                   | see Table 4.1 |
+| 1      | byte    | Reference Value                                    |               |
+| TEXTURE SCROLLING                                                                     |
+| 4      | integer | Scrolling Type                                     |               |
+| 4      | float   | Horizontal Rate                                    |               |
+| 4      | float   | VerticalRate                                       |               |
+| Animation params                                                                      |
+| 4      | integer | Animation Type                                     | see Table 4.4 |
+| 4      | float   | Animation Interval                                 |               |
+| 4      | integer | Textures Count                                     |               |
+| if Animation > 0 and TextureCount > 0 texture array list, repeated for Textures Count |
+| 4      | integer | Texture Name Length                                |               |
+|        | string  | Texture Name                                       |               |
+| if File Version > 4 two more values                                                   |
+| 4      | integer | Maps Count                                         |               |
+| 4      | integer | Subsampling Priority                               |               |
+| 1      | byte    | Damaged                                            |               |
+| For all File Versions                                                                 |
+| if Damaged > 0 one more value                                                         |
+| 4      | integer | Texture Name Length                                |               |
+|        | string  | Texture Name                                       |               |
+| if File Version > 2 one more value                                                    |
+| 4      | integer | Surface Type                                       | see Table 4.6 |
+
+##### Table 4.1 COMPARE FUNCTION PARAMETER
+| №   | Texture size              |
+| :-- | :------------------------ |
+| 0   | Zero                      |
+| 1   | Less                      | 
+| 2   | Equal                     | 
+| 3   | Greater Equal             | 
+| 4   | Always                    | 
+
+
+##### Table 4.2 Source function parameter
+| №   | Texture size              |
+| :-- | :------------------------ |
+| 0   | Zero                      |
+| 1   | One                       | 
+| 2   | Source Alpha              | 
+| 3   | Inverse Source Alpha      | 
+| 4   | Source Color              | 
+| 5   | Inverse Source Color      | 
+| 6   | Destination Color         | 
+| 7   | Inverse Destination Color |
+| 8   | Both Source Alpha         | 
+| 9   | Both Inverse Source Alpha | 
+
+##### Table 4.3 Destination function parameter
+| №   | Texture size                      |
+| :-- | :-------------------------------- |
+| 0   | Zero                              |
+| 1   | One                               | 
+| 2   | Source Alpha                      | 
+| 3   | Inverse Source Alpha Source Color |  
+| 5   | Inverse Source Color              | 
+| 6   | Destination Color                 | 
+| 7   | Inverse Destination Color         |
+| 8   | Both Source Alpha                 | 
+| 9   | Both Inverse Source Alpha         | 
+
+##### Table 4.4 ANIMATION TYPE
+| №   | Texture size              |
+| :-- | :------------------------ |
+| 0   | Cycle                     |
+| 1   | Oscillate                 | 
+| 2   | Constant                  | 
+
+##### Table 4.5 SCROLLING TYPE
+| №   | Texture size              |
+| :-- | :------------------------ |
+| 0   | Rotate                    |
+| 1   | Degrees Seconds           | 
+
+##### Table 4.6 SURFACE TYPE
+| №   | Texture size              |
+| :-- | :------------------------ | 
+| 0   | NONE                      |                      
+| 1   | Carpet                    | 
+| 2   | Concrete                  | 
+| 3   | Wood                      | 
+| 4   | Metal                     | 
+| 5   | Asphalt                   |  
+| 6   | Sand                      | 
+| 7   | Lowgrass                  | 
+| 8   | Highgrass                 | 
+| 9   | Puddle                    | 
+| 10  | Water                     | 
+| 11  | Drywall                   | 
+| 12  | Thin Metal                | 
+| 13  | Thick Metal               | 
+| 14  | Metal Gas Tank            |
+| 15  | Steam Pipe                | 
+| 16  | Electrical Panel          | 
+| 17  | Snow                      | 
+| 18  | Safety Glass              | 
+| 19  | Bullet Resistant Glass    | 
+| 20  | Ice                       |
+| 21  | Mud                       | 
+| 22  | Glass                     | 
+| 23  | Foliage                   | 
+| 24  | Gravel                    | 
+| 25  | Glass Shards              | 
+
+### Surface Property Channels 
