@@ -9,16 +9,16 @@ The POB file contains the information about static, dynamic (animated) and movin
 ### Overall file structure
 
 The POB file format is divided into four major parts and three signatures between theme as shown in the POB file structure. 
- **Table 1. POB file structure**
- | № | Section                 | Description | 
- |:- | :---------------------- | :---------- |    
- |1  | 0. File Header Section  | File header |
- |2  | BeginModel Signature    | | 
- |3  | 1. MaterialList Section | Materials and textures information |
- |4  | 2. GeometryList Section | Geometry objects data | 
- |5  | EndModel Signature      | |
- |6  | 3. ObjectList Section   | Objects (nodes) hierarchy |
- |7  | EndPOB signature        | |
+**Table 1. POB file structure**
+| № | Section                 | Description                        | 
+|:- | :---------------------- | :--------------------------------- |    
+|1  | 0. File Header Section  | File header                        |
+|2  | BeginModel Signature    |                                    | 
+|3  | 1. MaterialList Section | Materials and textures information |
+|4  | 2. GeometryList Section | Geometry objects data              | 
+|5  | EndModel Signature      |                                    |
+|6  | 3. ObjectList Section   | Objects (nodes) hierarchy          |
+|7  | EndPOB signature        |                                    |
 
 ##### Notes
 The file header has a fixed length; the other four sections are variable in length.
