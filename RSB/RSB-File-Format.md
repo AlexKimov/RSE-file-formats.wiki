@@ -69,6 +69,14 @@ The **RSB** file format is divided into three sections as shown in the RSB file 
 
 **RSB** file image data stores in array of pixels that are identical to RGB color mode ones. Red, Green, and Blue color components of the pixel are stored in RGB order. Pixel array is repeated by **(Texture width)*(Texture height)** times. The Pixel alpha bits are used for alpha channel. The alpha channel uses grayscale (0..255) information to represent transparent portions of the texture, which will become apparent when the texture is viewed in the game or lighting tool.
 
+Table. **RGB** Bitmap formats
+| №   | Section  | bits per pixel | Description                                         | 
+| :-- | :------- | :------------- | :-------------------------------------------------- |
+| 1   | R5G6B5   | 16             | Red - 8 bit, Green - 6 bit, Blue - 5 bit            |
+| 2   | R8G8B8   | 24             | Red - 8 bit, Green - 8 bit, Blue - 8 bit            |
+| 1   | A4R4G8B8 | 24             | Alpha - 4, Red - 4 bit, Green - 8 bit, Blue - 8 bit |
+| 2   | A8R8G8B8 | 32             | Alpha - 8, Red - 8 bit, Green - 8 bit, Blue - 8 bit |
+
 ##### Table 3.1 Pixel structure
 | Length | Type    | Description                                  | Value         |
 | :----- | :------ | :------------------------------------------- | :------------ |
@@ -80,8 +88,10 @@ The **RSB** file format is divided into three sections as shown in the RSB file 
 ### Texture properties
 
 **Alpha Testing** blends an RSB with an alpha channel by making all pixel shades between black 
-and white completely transparent.  **Alpha testing** is better then **Alpha Blending** for rendering because it does not need to be alpha sorted before it’s rendered.  But alpha testing does not have the gradual blend that alpha blending does, its either 100% visible pixels or 100% transparent pixels. This does not work well for stuff like smoke, fire, and water, but does work well for fences, trees, signs, wheels, or anything that has a hard edge. By 
-selecting different functions (Source and Destination Functions) in each parameter will affect how the texture will blend when its used in the game.
+and white completely transparent.  **Alpha testing** is better then **Alpha Blending** for rendering because it does not need to be alpha sorted before it’s rendered.  But alpha testing does not have the gradual blend that alpha blending does, its either 100% visible pixels or 100% transparent pixels. This does not work well for stuff like smoke, fire, and water, but does work well for fences, trees, signs, wheels, or anything that has a hard edge.
+
+By selecting different functions in each parameter will affect how the texture will blend when its used in the game.
+Use combination of Source Function and Destination Function for the Alpha Blending and Compare Function for Alpha testing.
 
 ##### Table 4. Texture properties structure
 | Length | Type    | Description                                        | Value         |
