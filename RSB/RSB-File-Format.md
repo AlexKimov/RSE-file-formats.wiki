@@ -79,6 +79,10 @@ The **RSB** file format is divided into three sections as shown in the RSB file 
  
 ### Texture properties
 
+**Alpha Testing** blends an RSB with an alpha channel by making all pixel shades between black 
+and white completely transparent.  **Alpha testing** is better then **Alpha Blending** for rendering because it does not need to be alpha sorted before it’s rendered.  But alpha testing does not have the gradual blend that alpha blending does, its either 100% visible pixels or 100% transparent pixels. This does not work well for stuff like smoke, fire, and water, but does work well for fences, trees, signs, wheels, or anything that has a hard edge. By 
+selecting different functions (Source and Destination Functions) in each parameter will affect how the texture will blend when its used in the game.
+
 ##### Table 4. Texture properties structure
 | Length | Type    | Description                                        | Value         |
 | :----- | :------ | :------------------------------------------------- | :------------ |
@@ -110,7 +114,7 @@ The **RSB** file format is divided into three sections as shown in the RSB file 
 | Animation params                                                                      |
 | 4      | integer | Animation Type                                     | see Table 4.4 |
 | 4      | float   | Animation Interval (play speed of an animation)    |               |
-| 4      | integer | Frames Count                                       |               |
+| 4      | integer | Frames Count                                       | 0..9              |
 | (if Animation > 0 and TextureCount > 0) Frames Array list, repeated for Frames Count  |
 | 4      | integer | Frame Texture Name Length                          |               |
 |        | string  | Frame Texture Name                                 |               |
@@ -125,14 +129,7 @@ The **RSB** file format is divided into three sections as shown in the RSB file 
 | if File Version > 2 one more value                                                    |
 | 4      | integer | Surface Type                                       | see Table 4.6 |
 
-> ** \* ** It’s best to leave these parameters alone unless you like crashing. < br />
-By selecting different functions (Source and Destination Functions) in each parameter will affect how the texture will blend when its used in the game. < br />
-**Alpha Testing** blends an RSB with an alpha channel by making all pixel shades between black 
-and white completely transparent.  Alpha testing is better for rendering because it does not need 
-to be alpha sorted before it’s rendered.  But alpha testing does not have the gradual blend that 
-alpha blending does, its either 100% visible pixels or 100% transparent pixels. This does not 
-work well for stuff like smoke, fire, and water, but does work well for fences, trees, signs, wheels, 
-or anything that has a hard edge. 
+> * It’s best to leave these parameters alone unless you like crashing. < br />
 
 ##### Table 4.1 COMPARE FUNCTION PARAMETER
 | №   | Texture size              |
