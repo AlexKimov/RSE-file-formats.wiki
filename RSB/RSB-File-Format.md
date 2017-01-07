@@ -72,7 +72,7 @@ The **RSB** file format is divided into three sections as shown in the RSB file 
 ##### Table. **RGB** Bitmap formats
 | №   | Section  | bits per pixel | Description                                         | 
 | :-- | :------- | :------------- | :-------------------------------------------------- |
-| 1   | R5G6B5   | 16             | Red - 8 bit, Green - 6 bit, Blue - 5 bit            |
+| 1   | R5G6B5   | 16             | Red - 5 bit, Green - 6 bit, Blue - 5 bit            |
 | 2   | R8G8B8   | 24             | Red - 8 bit, Green - 8 bit, Blue - 8 bit            |
 | 3   | A4R4G8B8 | 24             | Alpha - 4, Red - 4 bit, Green - 8 bit, Blue - 8 bit |
 | 4   | A8R8G8B8 | 32             | Alpha - 8, Red - 8 bit, Green - 8 bit, Blue - 8 bit |
