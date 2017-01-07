@@ -9,7 +9,7 @@ The **RSB** file format is divided into three sections as shown in the RSB file 
 
 ##### Table 1. RSB file structure
 | №     | Section                   | Description                        | 
-| :---- | :------------------------ | :--------------------------------- |    
+| :---- | :------------------------ | :--------------------------------- |   
 | **1** | File Header Section       | File header                        |
 | **2** | Image Data Section        | Image data                         | 
 | **3** | Texture properties        | texture in-game properties         |
@@ -85,14 +85,14 @@ The **RSB** file format is divided into three sections as shown in the RSB file 
 | if File Version > 5 one more value                                                    |
 | 4      | integer | Unknown value                                      |               |
 | For all File Versions                                                                 |
-| 1      | byte    | Alpha Blending                                     |               |
-| 1      | byte    | Alpha Testing                                      |               |
-| 1      | byte    | Sampling                                           |               |
-| 1      | byte    | Animation                                          |               |
-| 1      | byte    | Scrolling                                          |               |
-| 1      | byte    | Tiled                                              |               |
-| 1      | byte    | **\*** Compression                                        |               |
-| 1      | byte    | Distortion                                         |               |
+| 1      | byte    | Alpha Blending                                     | 1 - on, 0 - off |
+| 1      | byte    | Alpha Testing                                      | 1 - on, 0 - off |
+| 1      | byte    | Sampling                                           | 1 - on, 0 - off |
+| 1      | byte    | Animation                                          | 1 - on, 0 - off |
+| 1      | byte    | Scrolling                                          | 1 - on, 0 - off |
+| 1      | byte    | Tiled                                              | 1 - on, 0 - off |
+| 1      | byte    | **\*** Compression                                 | 1 - on, 0 - off |
+| 1      | byte    | Distortion                                         | 1 - on, 0 - off |
 | if File Version > 7 one more value                                                    |
 | 4      | integer | Tags                                               |               |
 | if File Version not 7 two more values                                                 |
@@ -119,13 +119,20 @@ The **RSB** file format is divided into three sections as shown in the RSB file 
 | 4      | integer | **\*** Subsampling Priority                        |               |
 | 1      | byte    | Damaged                                            |               |
 | For all File Versions                                                                 |
-| if Damaged > 0 one more value                                                         |
+| if Damaged > 0 one more value (It doesn't work properly. Do not use)                  |
 | 4      | integer | Texture Name Length                                |               |
 |        | string  | Texture Name                                       |               |
 | if File Version > 2 one more value                                                    |
 | 4      | integer | Surface Type                                       | see Table 4.6 |
 
-> ** * ** It’s best to leave these parameters alone unless you like crashing. 
+> ** \* ** It’s best to leave these parameters alone unless you like crashing. < br />
+By selecting different functions (Source and Destination Functions) in each parameter will affect how the texture will blend when its used in the game. < br />
+**Alpha Testing** blends an RSB with an alpha channel by making all pixel shades between black 
+and white completely transparent.  Alpha testing is better for rendering because it does not need 
+to be alpha sorted before it’s rendered.  But alpha testing does not have the gradual blend that 
+alpha blending does, its either 100% visible pixels or 100% transparent pixels. This does not 
+work well for stuff like smoke, fire, and water, but does work well for fences, trees, signs, wheels, 
+or anything that has a hard edge. 
 
 ##### Table 4.1 COMPARE FUNCTION PARAMETER
 | №   | Texture size              |
