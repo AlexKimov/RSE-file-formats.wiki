@@ -91,7 +91,7 @@ The **RSB** file format is divided into three sections as shown in the RSB file 
 | 1      | byte    | Animation                                          |               |
 | 1      | byte    | Scrolling                                          |               |
 | 1      | byte    | Tiled                                              |               |
-| 1      | byte    | Compression                                        |               |
+| 1      | byte    | **\*** Compression                                        |               |
 | 1      | byte    | Distortion                                         |               |
 | if File Version > 7 one more value                                                    |
 | 4      | integer | Tags                                               |               |
@@ -104,19 +104,19 @@ The **RSB** file format is divided into three sections as shown in the RSB file 
 | 4      | integer | Compare Function                                   | see Table 4.1 |
 | 1      | byte    | Reference Value                                    |               |
 | TEXTURE SCROLLING                                                                     |
-| 4      | integer | Scrolling Type                                     |               |
-| 4      | float   | Horizontal Rate                                    |               |
-| 4      | float   | VerticalRate                                       |               |
+| 4      | integer | Scrolling Type                                     | see Table 4.5 |
+| 4      | float   | Horizontal Rate (moves texture horizontally)       |               |
+| 4      | float   | VerticalRate (moves texture vertically )           |               |
 | Animation params                                                                      |
 | 4      | integer | Animation Type                                     | see Table 4.4 |
-| 4      | float   | Animation Interval                                 |               |
-| 4      | integer | Textures Count                                     |               |
-| if Animation > 0 and TextureCount > 0 texture array list, repeated for Textures Count |
-| 4      | integer | Texture Name Length                                |               |
-|        | string  | Texture Name                                       |               |
+| 4      | float   | Animation Interval (play speed of an animation)    |               |
+| 4      | integer | Frames Count                                       |               |
+| (if Animation > 0 and TextureCount > 0) Frames Array list, repeated for Frames Count  |
+| 4      | integer | Frame Texture Name Length                          |               |
+|        | string  | Frame Texture Name                                 |               |
 | if File Version > 4 two more values                                                   |
 | 4      | integer | Maps Count                                         |               |
-| 4      | integer | Subsampling Priority                               |               |
+| 4      | integer | **\*** Subsampling Priority                        |               |
 | 1      | byte    | Damaged                                            |               |
 | For all File Versions                                                                 |
 | if Damaged > 0 one more value                                                         |
@@ -124,6 +124,8 @@ The **RSB** file format is divided into three sections as shown in the RSB file 
 |        | string  | Texture Name                                       |               |
 | if File Version > 2 one more value                                                    |
 | 4      | integer | Surface Type                                       | see Table 4.6 |
+
+> ** * ** It’s best to leave these parameters alone unless you like crashing. 
 
 ##### Table 4.1 COMPARE FUNCTION PARAMETER
 | №   | Texture size              |
@@ -133,7 +135,6 @@ The **RSB** file format is divided into three sections as shown in the RSB file 
 | 2   | Equal                     | 
 | 3   | Greater Equal             | 
 | 4   | Always                    | 
-
 
 ##### Table 4.2 Source function parameter
 | №   | Texture size              |
@@ -167,7 +168,11 @@ The **RSB** file format is divided into three sections as shown in the RSB file 
 | :-- | :------------------------ |
 | 0   | Cycle                     |
 | 1   | Oscillate                 | 
-| 2   | Constant                  | 
+| 2   | Constant                  |
+
+* **Cycle** - a repeating pattern that starts over when it finishes.  But if its attached to a billboard object it stop at the end and the billboard will disappear. 
+* **Oscillate** - ping pong pattern 
+* **Constant** - similar to cycle but wont disappear if attached to a billboard  
 
 ##### Table 4.5 SCROLLING TYPE
 | №   | Texture size              |
