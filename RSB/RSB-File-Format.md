@@ -69,13 +69,13 @@ The **RSB** file format is divided into three sections as shown in the RSB file 
 
 **RSB** file image data stores in array of pixels that are identical to RGB color mode ones. Red, Green, and Blue color components of the pixel are stored in RGB order. Pixel array is repeated by **(Texture width)*(Texture height)** times. The Pixel alpha bits are used for alpha channel. The alpha channel uses grayscale (0..255) information to represent transparent portions of the texture, which will become apparent when the texture is viewed in the game or lighting tool.
 
-Table. **RGB** Bitmap formats
+##### Table. **RGB** Bitmap formats
 | №   | Section  | bits per pixel | Description                                         | 
 | :-- | :------- | :------------- | :-------------------------------------------------- |
 | 1   | R5G6B5   | 16             | Red - 8 bit, Green - 6 bit, Blue - 5 bit            |
 | 2   | R8G8B8   | 24             | Red - 8 bit, Green - 8 bit, Blue - 8 bit            |
-| 1   | A4R4G8B8 | 24             | Alpha - 4, Red - 4 bit, Green - 8 bit, Blue - 8 bit |
-| 2   | A8R8G8B8 | 32             | Alpha - 8, Red - 8 bit, Green - 8 bit, Blue - 8 bit |
+| 3   | A4R4G8B8 | 24             | Alpha - 4, Red - 4 bit, Green - 8 bit, Blue - 8 bit |
+| 4   | A8R8G8B8 | 32             | Alpha - 8, Red - 8 bit, Green - 8 bit, Blue - 8 bit |
 
 ##### Table 3.1 Pixel structure
 | Length | Type    | Description                                  | Value         |
