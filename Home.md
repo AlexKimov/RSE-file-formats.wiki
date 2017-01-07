@@ -1,6 +1,5 @@
 ## Introduction
-
-
+Unofficial GR game file formats specifications. Work in progress...
 
 ## Pages (wip)
 
