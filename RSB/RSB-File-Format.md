@@ -134,6 +134,12 @@ animation needs to be edited, all of the properties will carry over to the other
 
 > Tags set in the Map Editor in MAX will override any corresponding properties in the RSB Editor. 
 
+### Scrolling Properties 
+
+Scrolling properties animates an RSB by moving it horizontally, vertically or rotate,  an RSB 
+cannot have animation frames and scroll at the same time, an RSB cannot rotate if its moving 
+Horizontal and Vertically. 
+
 ##### Table 4. Texture properties structure
 | Length | Type    | Description                                        | Value         |
 | :----- | :------ | :------------------------------------------------- | :------------ |
