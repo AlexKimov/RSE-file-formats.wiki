@@ -1,4 +1,4 @@
-###### Date: 2017.01 | Version: 0.6a
+###### Date: 2017.01 | Version: 0.7
 
 ## Table of contents
 
@@ -8,11 +8,11 @@
 
 **3.**  [Sections](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#sections)
      
-&nbsp;&nbsp;**1.1.**  [File Header Section](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#file-header-section) 
+&nbsp;&nbsp;**3.1.**  [File Header Section](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#file-header-section) 
 
-&nbsp;&nbsp;**1.2.**  [Image Data Section](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#pixel-data-section) 
+&nbsp;&nbsp;**3.2.**  [Image Data Section](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#pixel-data-section) 
 
-&nbsp;&nbsp;**1.3.**  [Texture properties](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#texture-properties) 
+&nbsp;&nbsp;**3.3.**  [Texture properties](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#texture-properties) 
 
 &nbsp;&nbsp;**1.4.**  [Surface Property Channels data](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#surface-property-channels) 
 
@@ -131,20 +131,18 @@ animation needs to be edited, all of the properties will carry over to the other
 
 | №  | Length | Description | Index (in file) |
 | :-- | :----- | :-----------| :-----------|
-| **1** | **Gunshot Transparent** | RSB will let bullets pass through it.  ex. a wire fence. } | 1 |
-| **2** | **Grenade Transparent** | - Grenades and bombs can pass through and damage effects will also | 2 |
-|  | | effect through it.  | 
-| **4** |**Line-of-sight Transparent** | enemies can see the player through it. | 4 |
-| **5** | **Foliage** | sets foliage properties for the RSB.  This hinders line-of-sight and causes leaves to fall | 8| 
-|  | | if the surface is shot through. | 
-| **7** | **Water** | - set water properties for the RSB | 16 |
+| **1** | **Gunshot Transparent** | Bullets can pass through the texture.  ex. a wire fence. } | 1 |
+| **2** | **Grenade Transparent** | - Grenades and bombs can pass through (with damage effects) | 2 |
+| **4** |**Line-of-sight Transparent** | Enemies can see the player through it. | 4 |
+| **5** | **Foliage** | This hinders the enemy's line of sight and causes leaves to fall if the surface is shot through. | 8 | 
+| **7** | **Water** |  | 16 |
 | **8** | **Damage Texture** | This feature does not yet work properly.  Do not activate. |  |
 | **9** | **Surface Type** | gives the RSB an appropriate sound effect when walked on and an appropriate |  |
 |  | | damage texture when shot. |  
 
-Index (in file) is GameProperties variable value in **RSB** file. It is equal the to summ of all indices (unless **Water** property). 
+The _Index (in file)_ is  the **GameProperties** variable value in **RSB** file. It is equal to the  summ of all indices (unless **Water** property). 
 
-> Tags set in the Map Editor in MAX will override any corresponding properties in the RSB Editor. 
+> Tags set in the Map Editor in 3ds MAX will override any corresponding properties in **RSB** file. 
 
 ### Scrolling Properties 
 
@@ -155,7 +153,7 @@ _Horizontal_ and _Vertically_.
 ##### Table 4. Texture properties structure
 | Length | Type    | Description                                        | Value         |
 | :----- | :------ | :------------------------------------------------- | :------------ |
-| if File Version > 5 one more value                                                    |
+| **if File Version > 5 one more value**                                                    |
 | 4      | integer | Unknown value                                      |               |
 | **For all File Versions**                                                             |
 | 1      | byte    | Alpha Blending                                   | 1 - on, 0 - off |
@@ -166,22 +164,22 @@ _Horizontal_ and _Vertically_.
 | 1      | byte    | Tiled                                            | 1 - on, 0 - off |
 | 1      | byte    | **\*** Compression                               | 1 - on, 0 - off |
 | 1      | byte    | Distortion                                       | 1 - on, 0 - off |
-| **if File Version > 7 one more value **                                               |
-| 4      | integer | GameProperties                                     | see Table 4.7 |
-| **if File Version not 7 two more values**                                             |
+| **if File Version > 7 (one more value)**                                               |
+| 4      | integer | GameProperties                                     | see [Table 4.7]() |
+| **if File Version not 7 (two more values)**                                             |
 | 1      | byte    | Unknown value                                      |               |
 | 2      | integer | Unknown value                                      |               |
 | **For all File Versions**                                                             |
-| 4      | integer | Source Function                                    | see Table 4.2 |
-| 4      | integer | Destination Function                               | see Table 4.3 |
-| 4      | integer | Compare Function                                   | see Table 4.1 |
+| 4      | integer | Source Function                                    | see [Table 4.2](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#table-42-source-function-parameter) |
+| 4      | integer | Destination Function                               | see [Table 4.3](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#table-43-destination-function-parameter) |
+| 4      | integer | Compare Function                                   | see [Table 4.1](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#table-41-compare-function-parameter) |
 | 1      | byte    | Reference Value                                    |               |
 | **Texture scrolling**                                                                 |
-| 4      | integer | Scrolling Type                                     | see Table 4.5 |
+| 4      | integer | Scrolling Type                                     | see [Table 4.5](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#table-45-scrolling-type) |
 | 4      | float   | Horizontal Rate (moves texture horizontally)       |               |
 | 4      | float   | VerticalRate (moves texture vertically )           |               |
 | **Animation params**                                                                  |
-| 4      | integer | Animation Type                                     | see Table 4.4 |
+| 4      | integer | Animation Type                                     | see [Table 4.4](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#table-44-animation-type) |
 | 4      | float   | Animation Interval (play speed of an animation)    |               |
 | 4      | integer | Frames Count                                       | 0..9          |
 | **(if Animation > 0 and TextureCount > 0) Frames Array list, repeated for Frames Count**  |
@@ -189,14 +187,14 @@ _Horizontal_ and _Vertically_.
 |        | string  | Frame Texture Name                                 |               |
 | **if File Version > 4 two more values**                                                   |
 | 4      | integer | Maps Count                                         |               |
-| 4      | integer | **\*** Subsampling Priority                        |               |
+| 4      | integer | ***** Subsampling Priority                         |               |
 | 1      | byte    | Damaged                                            |               |
-| **For all File Versions **                                                                |
-| **if Damaged > 0 one more value (It doesn't work properly. Do not use) **                 |
+| **For all File Versions**                                                                |
+| **if Damaged > 0 one more value (It doesn't work properly. Do not use)**                 |
 | 4      | integer | Texture Name Length                                |               |
 |        | string  | Texture Name                                       |               |
 | **if File Version > 2 one more value**                                                    |
-| 4      | integer | Surface Type                                       | see Table 4.6 |
+| 4      | integer | Surface Type                                       | see [Table 4.6](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#table-46-surface-type) |
 
 > * It’s best to leave these parameters alone unless you like crashing. < br />
 
