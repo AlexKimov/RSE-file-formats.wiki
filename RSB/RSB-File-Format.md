@@ -2,6 +2,10 @@
 
 ###### Date: 2017.01 | Version: 0.7
 
+**Glossary**
+    GR - Ghost Recon
+    GRE - Ghost Recon engine
+
 ## Table of contents
 
 **1.**  [Introduction](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#overview)
@@ -19,7 +23,7 @@
 &nbsp;&nbsp;**3.4.**  [Surface Property Channels data](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#surface-property-channels) 
 
 ## Introduction
-This document describes the structure of the RSB file format used by the **GRE** (Ghost Recon engine). The **GR** (Ghost Recon) game's **RSB** files are stored in "Texture" folder of the original game and have an extension of ".rsb". 
+This document describes the structure of the RSB file format used by the **GRE**. The **GR** game's **RSB** files are stored in "Texture" folder of the original game and have an extension of ".rsb". 
 
 ## Overview
 The **RSB** is an image file used to store bitmap digital images. You can create the **RSB** files with an official developer plugin for Photoshop. 
@@ -91,11 +95,11 @@ The sizes of _textures_ you can use in the game.
 
 ## Pixel Data Section
 
-**RSB** file image data stores in array of pixels that are identical to RGB color mode ones. Red, Green, and Blue color components of the pixel are stored in RGB order (see [**RGB** Bitmap formats](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#table-rgb-bitmap-formats) ). 
+The **RSB** file image data stores in an array of pixels that are identical to RGB color mode ones. Red, Green, and Blue color components of the pixel are stored in RGB order (see [**RGB** Bitmap formats](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#table-rgb-bitmap-formats) ). 
 
-Pixel array is repeated by **(Texture width)*(Texture height)** times. 
+The _pixel array_ is repeated by **(Texture width)*(Texture height)** times. 
 
-The Pixel alpha bits are used for alpha channel. It uses grayscale (0..255) information to represent transparent portions of the texture, which will become apparent when the texture is viewed in the game or lighting tool.
+The pixel alpha bits are used for an alpha channel. It uses grayscale (0..255) information to represent transparent portions of the texture, which will become apparent when the texture is viewed in the game or lighting tool.
 
 ##### Table. **RGB** Bitmap formats
 | №   | Section  | bits per pixel | Description                                         | 
