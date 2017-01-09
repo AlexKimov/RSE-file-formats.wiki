@@ -23,7 +23,8 @@ The **RSB** file format is divided into three sections as shown in the RSB file 
 | :---- | :------------------------ | :--------------------------------- |   
 | **1** | File Header Section       | File header                        |
 | **2** | Image Data Section        | Image data                         | 
-| **3** | Texture properties        | texture in-game properties         |
+| **3** | Surface Property Channels data | |
+| **4** | Texture properties        | texture in-game properties         |
 
 ## Sections
 
