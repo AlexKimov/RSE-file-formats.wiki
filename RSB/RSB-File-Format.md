@@ -65,8 +65,8 @@ The _file header_ is 28..45 bytes long.
 | 4      | integer | Blue bits                                    |  0, 5, 6, 8   |
 | 4      | integer | Alpha bits                                   |  0, 5, 6, 8   |
 | **if File Version > 9 (two more vars)**                                         |
-| 4      | integer | Unknown value.                               |               |
-| 4      | integer | Unknown value.                               |               |
+| 4      | integer | Unknown variable.                               |               |
+| 4      | integer | Unknown variable.                               |               |
 
 The sizes of the _textures_ you can use in the game.
 
@@ -161,7 +161,7 @@ _Horizontal_ and _Vertically_.
 | Length | Type    | Description                                        | Value         |
 | :----- | :------ | :------------------------------------------------- | :------------ |
 | **if File Version > 5 one more value**                                                    |
-| 4      | integer | Unknown value                                      |               |
+| 4      | integer | Unknown variable                                      |               |
 | **For all File Versions**                                                             |
 | 1      | byte    | Alpha Blending                                   | 1 - on, 0 - off |
 | 1      | byte    | Alpha Testing                                    | 1 - on, 0 - off |
@@ -174,8 +174,8 @@ _Horizontal_ and _Vertically_.
 | **if File Version > 7 (one more value)**                                               |
 | 4      | integer | TextureTags                                     | see [Table 4.7](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#texture-game-properties) |
 | **if File Version not 7 (two more values)**                                             |
-| 1      | byte    | Unknown value                                      |               |
-| 2      | integer | Unknown value                                      |               |
+| 1      | byte    | Unknown variable                                      |               |
+| 2      | integer | Unknown variable                                      |               |
 | **For all File Versions**                                                             |
 | 4      | integer | Source Function                                    | see [Table 4.2](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#table-42-source-function-parameter) |
 | 4      | integer | Destination Function                               | see [Table 4.3](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#table-43-destination-function-parameter) |
@@ -290,9 +290,6 @@ _Horizontal_ and _Vertically_.
 
 ### Surface Property Channels 
 
-Whether an alpha channel is present or not, additional channels may be added which apply 
-surface properties to portions of the texture.  This is useful when there are several different 
-images on a single texture, some may be wood surfaces, some may be metal, etc. 
+The **RSB** can store additional surface channels which apply surface properties to portions of the texture.  This is useful when there are several different images on a single texture, some may be wood surfaces, some may be metal, etc. 
  
-Surface property corresponds to the sounds that are made when bullets impact the surface or 
-when the player character walks on it. 
+Surface property corresponds to the sounds that are made when bullets impact the surface or when the player character walks on it. 
