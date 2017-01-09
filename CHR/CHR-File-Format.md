@@ -18,13 +18,10 @@
      
 
 ## Introduction
-This document describes the structure of the *CHR file format* used by the **GRE** (Ghost Recon engine). **GR** (Ghost Recon) game **CHR** files are stored in "Model" folder and has an extension of ".CHR". 
+This document describes the structure of the *CHR file format* used by the **GRE** (Ghost Recon engine). The **GR** game's **CHR** files are stored in "Model" folder and has an extension of ".CHR". 
 
 ## Overview
-The **CHR** file contains the information about simple and static in-game 3D objects: guns and equipment, grass, some effects (muzle flash, rain drops) and other. This includes information about materials, textures, 3d geometry, and additional data for a game engine, such as helper points position. The **CHR** files can store only one game object, which will be named as filename in game. You can create **CHR** files with official developer plugin for 3DS MAX 3-5 version. 
-
-##### Notes
-> Despite they are similar, there is a difference between **CHR** and CHR game file types. CHR files doesn't support object tagging and animation.
+The **CHR** file contains the information about simple and static in-game 3D objects: guns and equipment, grass, some effects (muzle flash, rain drops) and other stuff. This includes information about materials, textures, 3d geometry and additional data for a game engine, such as helper points position. The **CHR** file can store only one game object, which will be named as a filename in game. You can create **CHR** files with an official developer plugin for 3DS MAX 3, 4, 5 version. 
 
 ### Overall file structure
 
