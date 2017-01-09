@@ -1,5 +1,13 @@
 ###### Date: 2017.01 | Version: 0.7
 
+    Version History:
+
+    0.7         
+    0.6
+    0.5 
+    0.4
+
+
 ## Table of contents
 
 **1.**  [Introduction](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#overview)
