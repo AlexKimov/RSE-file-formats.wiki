@@ -6,7 +6,6 @@
     
     GR - Ghost Recon,
     GRE - Ghost Recon engine
-    Texture - 
 
 ## Table of contents
 
