@@ -6,6 +6,7 @@
     
     GR - Ghost Recon,
     GRE - Ghost Recon engine
+    RSB - Red Storm Bitmap
 
 ## Table of contents
 
