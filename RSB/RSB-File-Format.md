@@ -3,7 +3,8 @@
 ###### Date: 2017.01 | Version: 0.7
 
 **Glossary**
-    GR - Ghost Recon
+    
+    GR - Ghost Recon,
     GRE - Ghost Recon engine
 
 ## Table of contents
