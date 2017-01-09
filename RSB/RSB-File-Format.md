@@ -6,6 +6,7 @@
     
     GR - Ghost Recon,
     GRE - Ghost Recon engine
+    Texture - 
 
 ## Table of contents
 
@@ -38,14 +39,14 @@ The **RSB** file format is divided into three sections as shown in the RSB file 
 | :---- | :------------------------ | :--------------------------------- |   
 | **1** | File Header Section       | File header                        |
 | **2** | Image Data Section        | Image data                         | 
-| **3** | Surface Property Channels data | |
-| **4** | Texture properties        | texture in-game properties         |
+| **3** | Surface Property Channels data section | |
+| **4** | Texture properties section        | texture (in-game) properties         |
 
 ## Sections
 
 ### File Header Section
 
-The _File header_ is 28..45 bytes long.
+The _file header_ is 28..45 bytes long.
 
 ##### Table 2.0 File header structure
 | Length | Type    | Description                                  | Value         |
@@ -67,7 +68,7 @@ The _File header_ is 28..45 bytes long.
 | 4      | integer | Unknown value.                               |               |
 | 4      | integer | Unknown value.                               |               |
 
-The sizes of _textures_ you can use in the game.
+The sizes of the _textures_ you can use in the game.
 
 ##### Table 2.1 Available _texture sizes_
 | №   | Texture size |
