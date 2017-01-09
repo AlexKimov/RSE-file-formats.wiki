@@ -145,45 +145,45 @@ Horizontal and Vertically.
 | :----- | :------ | :------------------------------------------------- | :------------ |
 | if File Version > 5 one more value                                                    |
 | 4      | integer | Unknown value                                      |               |
-| For all File Versions                                                                 |
-| 1      | byte    | Alpha Blending                                     | 1 - on, 0 - off |
-| 1      | byte    | Alpha Testing                                      | 1 - on, 0 - off |
-| 1      | byte    | Sampling                                           | 1 - on, 0 - off |
-| 1      | byte    | Animation                                          | 1 - on, 0 - off |
-| 1      | byte    | Scrolling                                          | 1 - on, 0 - off |
-| 1      | byte    | Tiled                                              | 1 - on, 0 - off |
-| 1      | byte    | **\*** Compression                                 | 1 - on, 0 - off |
-| 1      | byte    | Distortion                                         | 1 - on, 0 - off |
-| if File Version > 7 one more value                                                    |
+| **For all File Versions**                                                             |
+| 1      | byte    | Alpha Blending                                   | 1 - on, 0 - off |
+| 1      | byte    | Alpha Testing                                    | 1 - on, 0 - off |
+| 1      | byte    | Sampling                                         | 1 - on, 0 - off |
+| 1      | byte    | Animation                                        | 1 - on, 0 - off |
+| 1      | byte    | Scrolling                                        | 1 - on, 0 - off |
+| 1      | byte    | Tiled                                            | 1 - on, 0 - off |
+| 1      | byte    | **\*** Compression                               | 1 - on, 0 - off |
+| 1      | byte    | Distortion                                       | 1 - on, 0 - off |
+| **if File Version > 7 one more value **                                               |
 | 4      | integer | Tags                                               |               |
-| if File Version not 7 two more values                                                 |
+| **if File Version not 7 two more values**                                             |
 | 1      | byte    | Unknown value                                      |               |
 | 2      | integer | Unknown value                                      |               |
-| For all File Versions                                                                 |
+| **For all File Versions**                                                             |
 | 4      | integer | Source Function                                    | see Table 4.2 |
 | 4      | integer | Destination Function                               | see Table 4.3 |
 | 4      | integer | Compare Function                                   | see Table 4.1 |
 | 1      | byte    | Reference Value                                    |               |
-| TEXTURE SCROLLING                                                                     |
+| **Texture scrolling**                                                                 |
 | 4      | integer | Scrolling Type                                     | see Table 4.5 |
 | 4      | float   | Horizontal Rate (moves texture horizontally)       |               |
 | 4      | float   | VerticalRate (moves texture vertically )           |               |
-| Animation params                                                                      |
+| **Animation params**                                                                  |
 | 4      | integer | Animation Type                                     | see Table 4.4 |
 | 4      | float   | Animation Interval (play speed of an animation)    |               |
-| 4      | integer | Frames Count                                       | 0..9              |
-| (if Animation > 0 and TextureCount > 0) Frames Array list, repeated for Frames Count  |
+| 4      | integer | Frames Count                                       | 0..9          |
+| **(if Animation > 0 and TextureCount > 0) Frames Array list, repeated for Frames Count**  |
 | 4      | integer | Frame Texture Name Length                          |               |
 |        | string  | Frame Texture Name                                 |               |
-| if File Version > 4 two more values                                                   |
+| **if File Version > 4 two more values**                                                   |
 | 4      | integer | Maps Count                                         |               |
 | 4      | integer | **\*** Subsampling Priority                        |               |
 | 1      | byte    | Damaged                                            |               |
-| For all File Versions                                                                 |
-| if Damaged > 0 one more value (It doesn't work properly. Do not use)                  |
+| **For all File Versions **                                                                |
+| **if Damaged > 0 one more value (It doesn't work properly. Do not use) **                 |
 | 4      | integer | Texture Name Length                                |               |
 |        | string  | Texture Name                                       |               |
-| if File Version > 2 one more value                                                    |
+| **if File Version > 2 one more value**                                                    |
 | 4      | integer | Surface Type                                       | see Table 4.6 |
 
 > * It’s best to leave these parameters alone unless you like crashing. < br />
