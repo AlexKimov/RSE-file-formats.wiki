@@ -8,6 +8,7 @@ The **RSB** is an image file used to store bitmap digital images. You can create
 The **RSB** file format is divided into three sections as shown in the RSB file structure. 
 
 ##### Table 1. RSB file structure
+
 | №     | Section                   | Description                        | 
 | :---- | :------------------------ | :--------------------------------- |   
 | **1** | File Header Section       | File header                        |
@@ -18,27 +19,31 @@ The **RSB** file format is divided into three sections as shown in the RSB file 
 
 ### File Header Section
 
+The _File header_ is 28..45 bytes long.
+
 ##### Table 2.0 File header structure
 | Length | Type    | Description                                  | Value         |
 | :----- | :------ | :------------------------------------------- | :------------ |
 | 4      | integer | File Version.                                | 1,2,4,5,6,8,9 |
-| Texture size                                                                    |
+| **Texture size**                                                                |
 | 4      | integer | Image Width                                  | 1..1024       |
 | 4      | integer | Image Height                                 | 1..2048       |
-| if File Version > 7                                                             |
-| 4      | integer | Unknown value.                               |               |
-| 4      | integer | Unknown value.                               |               |
-| 1      | byte    | Unknown value.                               |               |
-| Bits information                                                                |
-| 0..8   | bit     | Red bits                                     |  0..255       |
-| 0..8   | bit     | Green bits                                   |  0..255       |
-| 0..8   | bit     | Blue bits                                    |  0..255       |
-| 0..8   | bit     | Alpha bits                                   |  0..255       |
-| if File Version > 9                                                             |
+| **if File Version > 7 (three more vars)**                                       |
+| 4      | integer | Unknown variable.                            |               |
+| 4      | integer | Unknown variable.                            |               |
+| 1      | byte    | Unknown variable.                            |               |
+| **Bits information**                                                            |
+| 4      | integer | Red bits                                     |  0, 5, 6, 8   |
+| 4      | integer | Green bits                                   |  0, 5, 6, 8   |
+| 4      | integer | Blue bits                                    |  0, 5, 6, 8   |
+| 4      | integer | Alpha bits                                   |  0, 5, 6, 8   |
+| **if File Version > 9 (two more vars)**                                         |
 | 4      | integer | Unknown value.                               |               |
 | 4      | integer | Unknown value.                               |               |
 
-##### Table 2.1 Available texture sizes
+The sizes of _textures_ you can use in game.
+
+##### Table 2.1 Available _texture sizes_
 | №   | Texture size |
 | :-- | :----------- |
 | 1   | 16 x 16      | 
@@ -67,7 +72,7 @@ The **RSB** file format is divided into three sections as shown in the RSB file 
 
 ##### Table 3. Image data structure
 
-**RSB** file image data stores in array of pixels that are identical to RGB color mode ones. Red, Green, and Blue color components of the pixel are stored in RGB order. Pixel array is repeated by **(Texture width)*(Texture height)** times. The Pixel alpha bits are used for alpha channel. The alpha channel uses grayscale (0..255) information to represent transparent portions of the texture, which will become apparent when the texture is viewed in the game or lighting tool.
+**RSB** file image data stores in array of pixels that are identical to RGB color mode ones. Red, Green, and Blue color components of the pixel are stored in RGB order (see [**RGB** Bitmap formats](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#table-rgb-bitmap-formats) ). Pixel array is repeated by **(Texture width)*(Texture height)** times. The Pixel alpha bits are used for alpha channel. It uses grayscale (0..255) information to represent transparent portions of the texture, which will become apparent when the texture is viewed in the game or lighting tool.
 
 ##### Table. **RGB** Bitmap formats
 | №   | Section  | bits per pixel | Description                                         | 
@@ -78,20 +83,44 @@ The **RSB** file format is divided into three sections as shown in the RSB file 
 | 4   | A8R8G8B8 | 32             | Alpha - 8, Red - 8 bit, Green - 8 bit, Blue - 8 bit |
 
 ##### Table 3.1 Pixel structure
-| Length | Type    | Description                                  | Value         |
-| :----- | :------ | :------------------------------------------- | :------------ |
-| 0..8   | bit     | Red                                          |  0..255       |
-| 0..8   | bit     | Green                                        |  0..255       |
-| 0..8   | bit     | Blue                                         |  0..255       |
-| 0..8   | bit     | Alpha                                        |  0..255       |
+| Length | Type    | Description | Value   |
+| :----- | :------ | :-----------| :------ |
+| 0..8   | bit     | Red         |  0..255 |
+| 0..8   | bit     | Green       |  0..255 |
+| 0..8   | bit     | Blue        |  0..255 |
+| 0..8   | bit     | Alpha       |  0..255 |
  
 ### Texture properties
+
+#### Texture transparency.
 
 **Alpha Testing** blends an RSB with an alpha channel by making all pixel shades between black 
 and white completely transparent.  **Alpha testing** is better then **Alpha Blending** for rendering because it does not need to be alpha sorted before it’s rendered.  But alpha testing does not have the gradual blend that alpha blending does, its either 100% visible pixels or 100% transparent pixels. This does not work well for stuff like smoke, fire, and water, but does work well for fences, trees, signs, wheels, or anything that has a hard edge.
 
 By selecting different functions in each parameter will affect how the texture will blend when its used in the game.
 Use combination of Source Function and Destination Function for the Alpha Blending and Compare Function for Alpha testing.
+
+#### Animation.
+
+It is possible to create flipbook animations using multiply RSB images.  Only the first frame of an 
+animation needs to be edited, all of the properties will carry over to the other frames. 
+
+#### Texture game properties.
+
+| Length | Description |
+| :----- | :-----------|
+| **Gunshot Transparent** | RSB will let bullets pass through it.  ex. a wire fence. } |
+| **Grenade Transparent** | - Grenades and bombs can pass through and damage effects will also 
+| | effect through it.  |
+|**Line-of-sight Transparent** | enemies can see the player through it. |
+| **Foliage** | sets foliage properties for the RSB.  This hinders line-of-sight and causes leaves to fall 
+| | if the surface is shot through. | 
+| **Water** | - set water properties for the RSB |
+| **Damage Texture** | This feature does not yet work properly.  Do not activate. |
+| **Surface Type** | gives the RSB an appropriate sound effect when walked on and an appropriate 
+| | damage texture when shot. |  
+
+> Tags set in the Map Editor in MAX will override any corresponding properties in the RSB Editor. 
 
 ##### Table 4. Texture properties structure
 | Length | Type    | Description                                        | Value         |
