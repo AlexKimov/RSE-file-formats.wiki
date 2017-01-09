@@ -122,15 +122,17 @@ animation needs to be edited, all of the properties will carry over to the other
 | №  | Length | Description | Index (in file) |
 | :-- | :----- | :-----------| :-----------|
 | **1** | **Gunshot Transparent** | RSB will let bullets pass through it.  ex. a wire fence. } | 1 |
-| **2** | **Grenade Transparent** | - Grenades and bombs can pass through and damage effects will also 
-|  | | effect through it.  | 2 |
-| **4** |**Line-of-sight Transparent** | enemies can see the player through it. | 3 |
-| **5** | **Foliage** | sets foliage properties for the RSB.  This hinders line-of-sight and causes leaves to fall | 4 | 
+| **2** | **Grenade Transparent** | - Grenades and bombs can pass through and damage effects will also | 2 |
+|  | | effect through it.  | 
+| **4** |**Line-of-sight Transparent** | enemies can see the player through it. | 4 |
+| **5** | **Foliage** | sets foliage properties for the RSB.  This hinders line-of-sight and causes leaves to fall | 8| 
 |  | | if the surface is shot through. | 
-| **7** | **Water** | - set water properties for the RSB | 5 |
-| **8** | **Damage Texture** | This feature does not yet work properly.  Do not activate. | 6 |
-| **9** | **Surface Type** | gives the RSB an appropriate sound effect when walked on and an appropriate | 7 |
+| **7** | **Water** | - set water properties for the RSB | 16 |
+| **8** | **Damage Texture** | This feature does not yet work properly.  Do not activate. |  |
+| **9** | **Surface Type** | gives the RSB an appropriate sound effect when walked on and an appropriate |  |
 |  | | damage texture when shot. |  
+
+Index (in file) is GameProperties variable value in **RSB** file. It is qequal the summ of all indices (unless **Water** property). 
 
 > Tags set in the Map Editor in MAX will override any corresponding properties in the RSB Editor. 
 
