@@ -22,7 +22,7 @@
 
 &nbsp;&nbsp;**3.3.**  [Texture properties](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#texture-properties) 
 
-&nbsp;&nbsp;**1.4.**  [Surface Property Channels data](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#surface-property-channels) 
+&nbsp;&nbsp;**3.4.**  [Surface Property Channels data](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#surface-property-channels) 
 
 
 ## Introduction
