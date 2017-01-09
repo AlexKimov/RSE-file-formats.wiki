@@ -169,7 +169,7 @@ _Horizontal_ and _Vertically_.
 | 1      | byte    | Scrolling                                        | 1 - on, 0 - off |
 | 1      | byte    | Tiled                                            | 1 - on, 0 - off |
 | 1      | byte    | *** Compression                               | 1 - on, 0 - off |
-| 1      | byte    | Distortion                                       | 1 - on, 0 - off |
+| 1      | byte    | *** Distortion                                       | 1 - on, 0 - off |
 | **if File Version > 7 (one more value)**                                               |
 | 4      | integer | TextureTags                                     | see [Table 4.7](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#texture-game-properties) |
 | **if File Version not 7 (two more values)**                                             |
