@@ -51,7 +51,7 @@ The _File header_ is 28..45 bytes long.
 | 4      | integer | Unknown value.                               |               |
 | 4      | integer | Unknown value.                               |               |
 
-The sizes of _textures_ you can use in game.
+The sizes of _textures_ you can use in the game.
 
 ##### Table 2.1 Available _texture sizes_
 | №   | Texture size |
