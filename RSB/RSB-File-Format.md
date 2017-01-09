@@ -119,18 +119,18 @@ animation needs to be edited, all of the properties will carry over to the other
 
 #### Texture game properties.
 
-| Length | Description |
-| :----- | :-----------|
-| **Gunshot Transparent** | RSB will let bullets pass through it.  ex. a wire fence. } |
-| **Grenade Transparent** | - Grenades and bombs can pass through and damage effects will also 
-| | effect through it.  |
-|**Line-of-sight Transparent** | enemies can see the player through it. |
-| **Foliage** | sets foliage properties for the RSB.  This hinders line-of-sight and causes leaves to fall 
-| | if the surface is shot through. | 
-| **Water** | - set water properties for the RSB |
-| **Damage Texture** | This feature does not yet work properly.  Do not activate. |
-| **Surface Type** | gives the RSB an appropriate sound effect when walked on and an appropriate 
-| | damage texture when shot. |  
+| №  | Length | Description | Index (in file) |
+| :-- | :----- | :-----------| :-----------|
+| **1** | **Gunshot Transparent** | RSB will let bullets pass through it.  ex. a wire fence. } | 1 |
+| **2** | **Grenade Transparent** | - Grenades and bombs can pass through and damage effects will also 
+|  | | effect through it.  | 2 |
+| **4** |**Line-of-sight Transparent** | enemies can see the player through it. | 3 |
+| **5** | **Foliage** | sets foliage properties for the RSB.  This hinders line-of-sight and causes leaves to fall | 4 | 
+|  | | if the surface is shot through. | 
+| **7** | **Water** | - set water properties for the RSB | 5 |
+| **8** | **Damage Texture** | This feature does not yet work properly.  Do not activate. | 6 |
+| **9** | **Surface Type** | gives the RSB an appropriate sound effect when walked on and an appropriate | 7 |
+|  | | damage texture when shot. |  
 
 > Tags set in the Map Editor in MAX will override any corresponding properties in the RSB Editor. 
 
@@ -138,7 +138,7 @@ animation needs to be edited, all of the properties will carry over to the other
 
 Scrolling properties animates an RSB by moving it horizontally, vertically or rotate,  an RSB 
 cannot have animation frames and scroll at the same time, an RSB cannot rotate if its moving 
-Horizontal and Vertically. 
+_Horizontal_ and _Vertically_. 
 
 ##### Table 4. Texture properties structure
 | Length | Type    | Description                                        | Value         |
@@ -155,7 +155,7 @@ Horizontal and Vertically.
 | 1      | byte    | **\*** Compression                               | 1 - on, 0 - off |
 | 1      | byte    | Distortion                                       | 1 - on, 0 - off |
 | **if File Version > 7 one more value **                                               |
-| 4      | integer | Tags                                               |               |
+| 4      | integer | GameProperties                                     | see Table 4.7 |
 | **if File Version not 7 two more values**                                             |
 | 1      | byte    | Unknown value                                      |               |
 | 2      | integer | Unknown value                                      |               |
