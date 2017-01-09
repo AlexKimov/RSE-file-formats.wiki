@@ -137,14 +137,15 @@ animation needs to be edited, all of the properties will carry over to the other
 
 #### Texture game properties.
 
+##### Table 4.7 Texture tags.
 | №  | Length | Description | Index (in file) |
 | :-- | :----- | :-----------| :-----------|
 | **1** | **Gunshot Transparent** | Bullets can pass through the texture.  ex. a wire fence. } | 1 |
-| **2** | **Grenade Transparent** | - Grenades and bombs can pass through (with damage effects) | 2 |
+| **2** | **Grenade Transparent** | Grenades and bombs can pass through (with damage effects) | 2 |
 | **4** |**Line-of-sight Transparent** | Enemies can see the player through it. | 4 |
 | **5** | **Foliage** | This hinders the enemy's line of sight and causes leaves to fall if the surface is shot through. | 8 | 
 | **7** | **Water** |  | 16 |
-| **8** | **Damage Texture** | This feature does not yet work properly.  Do not activate. |  |
+| **8** | **Damage Texture** | This feature does not yet work properly.   |  |
 | **9** | **Surface Type** | gives the RSB an appropriate sound effect when walked on and an appropriate |  |
 |  | | damage texture when shot. |  
 
@@ -173,7 +174,7 @@ _Horizontal_ and _Vertically_.
 | 1      | byte    | **\*** Compression                               | 1 - on, 0 - off |
 | 1      | byte    | Distortion                                       | 1 - on, 0 - off |
 | **if File Version > 7 (one more value)**                                               |
-| 4      | integer | GameProperties                                     | see [Table 4.7]() |
+| 4      | integer | TextureTags                                     | see [Table 4.7](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#texture-game-properties) |
 | **if File Version not 7 (two more values)**                                             |
 | 1      | byte    | Unknown value                                      |               |
 | 2      | integer | Unknown value                                      |               |
