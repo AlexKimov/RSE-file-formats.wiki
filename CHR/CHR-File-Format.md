@@ -1,3 +1,22 @@
+# Unofficial CHR File Format description
+
+###### Date: 2017.01 | Version: 0.2a
+
+**Glossary**
+    
+    GR - Ghost Recon,
+    GRE - Ghost Recon engine
+    RSB - Red Storm Bitmap
+
+## Table of contents
+
+**1.**  [Introduction](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#overview)
+
+**2.**  [Overview](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#overview)
+
+**3.**  [Sections](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHRRSB-File-Format#sections)
+     
+
 ## Introduction
 This document describes the structure of the *CHR file format* used by the **GRE** (Ghost Recon engine). **GR** (Ghost Recon) game **CHR** files are stored in "Model" folder and has an extension of ".CHR". 
 
