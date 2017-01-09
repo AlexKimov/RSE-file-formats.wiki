@@ -78,11 +78,13 @@ The sizes of _textures_ you can use in the game.
 | 20  | 1024 x 1024  |  
 | 21  | 1024 x 2048  | 
 
-### Pixel Data Section
+## Pixel Data Section
 
-##### Table 3. Image data structure
+**RSB** file image data stores in array of pixels that are identical to RGB color mode ones. Red, Green, and Blue color components of the pixel are stored in RGB order (see [**RGB** Bitmap formats](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#table-rgb-bitmap-formats) ). 
 
-**RSB** file image data stores in array of pixels that are identical to RGB color mode ones. Red, Green, and Blue color components of the pixel are stored in RGB order (see [**RGB** Bitmap formats](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#table-rgb-bitmap-formats) ). Pixel array is repeated by **(Texture width)*(Texture height)** times. The Pixel alpha bits are used for alpha channel. It uses grayscale (0..255) information to represent transparent portions of the texture, which will become apparent when the texture is viewed in the game or lighting tool.
+Pixel array is repeated by **(Texture width)*(Texture height)** times. 
+
+The Pixel alpha bits are used for alpha channel. It uses grayscale (0..255) information to represent transparent portions of the texture, which will become apparent when the texture is viewed in the game or lighting tool.
 
 ##### Table. **RGB** Bitmap formats
 | №   | Section  | bits per pixel | Description                                         | 
@@ -99,8 +101,8 @@ The sizes of _textures_ you can use in the game.
 | 0..8   | bit     | Green       |  0..255 |
 | 0..8   | bit     | Blue        |  0..255 |
 | 0..8   | bit     | Alpha       |  0..255 |
- 
-### Texture properties
+
+## Texture properties
 
 #### Texture transparency.
 
