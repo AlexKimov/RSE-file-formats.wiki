@@ -274,3 +274,10 @@ _Horizontal_ and _Vertically_.
 | 25  | Glass Shards              | 
 
 ### Surface Property Channels 
+
+Whether an alpha channel is present or not, additional channels may be added which apply 
+surface properties to portions of the texture.  This is useful when there are several different 
+images on a single texture, some may be wood surfaces, some may be metal, etc. 
+ 
+Surface property corresponds to the sounds that are made when bullets impact the surface or 
+when the player character walks on it. 
