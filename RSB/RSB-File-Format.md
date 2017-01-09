@@ -169,7 +169,7 @@ _Horizontal_ and _Vertically_.
 | 1      | byte    | Animation                                        | 1 - on, 0 - off |
 | 1      | byte    | Scrolling                                        | 1 - on, 0 - off |
 | 1      | byte    | Tiled                                            | 1 - on, 0 - off |
-| 1      | byte    | **\*** Compression                               | 1 - on, 0 - off |
+| 1      | byte    | *** Compression                               | 1 - on, 0 - off |
 | 1      | byte    | Distortion                                       | 1 - on, 0 - off |
 | **if File Version > 7 (one more value)**                                               |
 | 4      | integer | TextureTags                                     | see [Table 4.7](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#texture-game-properties) |
@@ -194,7 +194,7 @@ _Horizontal_ and _Vertically_.
 |        | string  | Frame Texture Name                                 |               |
 | **if File Version > 4 two more values**                                                   |
 | 4      | integer | Maps Count                                         |               |
-| 4      | integer | ***** Subsampling Priority                         |               |
+| 4      | integer | *** Subsampling Priority                         |               |
 | 1      | byte    | Damaged                                            |               |
 | **For all File Versions**                                                                |
 | **if Damaged > 0 one more value (It doesn't work properly. Do not use)**                 |
@@ -203,7 +203,7 @@ _Horizontal_ and _Vertically_.
 | **if File Version > 2 one more value**                                                    |
 | 4      | integer | Surface Type                                       | see [Table 4.6](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#table-46-surface-type) |
 
-> * It’s best to leave these parameters alone unless you like crashing.
+> *** It’s best to leave these parameters alone unless you like crashing.
 
 ##### Table 4.1 COMPARE FUNCTION PARAMETER
 | №   | Texture size              |
