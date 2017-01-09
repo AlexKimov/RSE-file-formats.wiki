@@ -198,7 +198,7 @@ _Horizontal_ and _Vertically_.
 | **if File Version > 2 one more value**                                                    |
 | 4      | integer | Surface Type                                       | see [Table 4.6](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#table-46-surface-type) |
 
-> * It’s best to leave these parameters alone unless you like crashing. < br />
+> * It’s best to leave these parameters alone unless you like crashing.
 
 ##### Table 4.1 COMPARE FUNCTION PARAMETER
 | №   | Texture size              |
