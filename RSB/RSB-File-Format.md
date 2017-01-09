@@ -130,8 +130,7 @@ Use combination of Source Function and Destination Function for the Alpha Blendi
 
 #### Animation.
 
-It is possible to create flipbook animations using multiply RSB images.  Only the first frame of an 
-animation needs to be edited, all of the properties will carry over to the other frames. 
+An animation of the **RSB** file involves a flipbook animations in which the generated images are displayed one after the other and animations based on scrolling images in different directions. The first one type of animation needs at least two textures to work. 
 
 #### Texture game properties.
 
