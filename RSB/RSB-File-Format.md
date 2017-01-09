@@ -1,13 +1,22 @@
+###### Date: 2017.01 | Version: 0.6a
+
+## Table of contents
+
+**1.** [Introduction](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#overview)
+**2.** [Overview](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#overview)
+**3.** [Sections](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#sections)
+
+
 ## Introduction
 This document describes the structure of the RSB file format used by the **GRE** (Ghost Recon engine). **GR** (Ghost Recon) game **RSB** files are stored in "Texture" folder of the original game and have an extension of ".rsb". 
 
 ## Overview
 The **RSB** is an image file used to store bitmap digital images. You can create **RSB** files with official developer plugin for Photoshop. 
 
-### Overall file structure
+## Overall file structure
 The **RSB** file format is divided into three sections as shown in the RSB file structure. 
 
-##### Table 1. RSB file structure
+#### Table 1. RSB file structure
 
 | №     | Section                   | Description                        | 
 | :---- | :------------------------ | :--------------------------------- |   
