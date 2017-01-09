@@ -132,7 +132,7 @@ animation needs to be edited, all of the properties will carry over to the other
 | **9** | **Surface Type** | gives the RSB an appropriate sound effect when walked on and an appropriate |  |
 |  | | damage texture when shot. |  
 
-Index (in file) is GameProperties variable value in **RSB** file. It is qequal the summ of all indices (unless **Water** property). 
+Index (in file) is GameProperties variable value in **RSB** file. It is equal the summ of all indices (unless **Water** property). 
 
 > Tags set in the Map Editor in MAX will override any corresponding properties in the RSB Editor. 
 
