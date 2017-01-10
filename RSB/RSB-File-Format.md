@@ -293,3 +293,24 @@ _Horizontal_ and _Vertically_.
 The **RSB** can store additional surface channels which apply surface properties to portions of the texture.  This is useful when there are several different images on a single texture, some may be wood surfaces, some may be metal, etc. 
  
 Surface property corresponds to the sounds that are made when bullets impact the surface or when the player character walks on it. 
+
+## Appendix A.
+
+### File Sections sizes in bytes
+
+#### File header section
+| №     | File version       | Size  | 
+| :---- | :----------------- | :---- |   
+| **1** | 1, 2, 4, 5, 6      |   28    |
+| **1** | 8      |   37    |
+| **1** | 9      |   45    |
+
+#### Texture properties section
+| №     | File version     | Size    | 
+| :---- | :--------------- | :------ |   
+| **1** | 1 | 0 |
+| **2** | 2, 3 | 46 |
+| **3** | 4  | 53   | 
+| **4** | 5, 6    |    61    |
+| **5** | 6    |    65    |
+| **6** | 8, 9    |         |
