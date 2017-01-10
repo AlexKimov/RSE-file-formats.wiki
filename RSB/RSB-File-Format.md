@@ -57,8 +57,8 @@ The _file header_ is 28..45 bytes long.
 | :----- | :------ | :------------------------------------------- | :------------ |
 | 4      | integer | File Version.                                | 1,2,4,5,6,8,9 |
 | **Texture size**                                                                |
-| 4      | integer | Image Width                                  | 1..1024       |
-| 4      | integer | Image Height                                 | 1..2048       |
+| 4      | integer | Image Width                                  | 1..2048       |
+| 4      | integer | Image Height                                 | 1..1024       |
 | **if File Version > 7 (three more vars)**                                       |
 | 4      | integer | Unknown variable.                            |               |
 | 4      | integer | Unknown variable.                            |               |
