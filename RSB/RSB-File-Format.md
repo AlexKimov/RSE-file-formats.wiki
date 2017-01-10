@@ -24,7 +24,7 @@
 
 &nbsp;&nbsp;**3.4.**  [Surface Property Channels data](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#surface-property-channels) 
 
-**4.** https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#appendix-a
+**4.** [Appendix A](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#appendix-a)
 
 ## Introduction
 This document describes the structure of the RSB file format used by the **GRE**. The **GR** game's **RSB** files are stored in "Texture" folder of the original game and have an extension of ".rsb". 
