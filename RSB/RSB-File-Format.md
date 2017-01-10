@@ -147,7 +147,7 @@ An animation of the **RSB** file involves a flipbook animations in which the gen
 | **9** | **Surface Type** | gives the RSB an appropriate sound effect when walked on and an appropriate |  |
 |  | | damage texture when shot. |  
 
-The _Index (in file)_ is  the **GameProperties** variable value in **RSB** file. It is equal to the  summ of all indices (unless **Water** property). 
+The _Index (in file)_ is  the **GameProperties** variable's value in **RSB** file. It is equal to the  summ of all indices (unless **Water** property). 
 
 > Tags set in the Map Editor in 3ds MAX will override any corresponding properties in **RSB** file. 
 
