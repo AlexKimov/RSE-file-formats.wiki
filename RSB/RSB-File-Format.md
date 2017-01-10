@@ -34,7 +34,7 @@ This document describes the structure of the RSB file format used by the **GRE**
 ## Overview
 The **RSB** is an image file used to store bitmap digital images. You can create the **RSB** files with an official developer plugin for Photoshop. 
 
-## Overall file structure
+### Overall file structure
 The **RSB** file format is divided into three sections as shown in the RSB file structure. 
 
 #### Table 1. RSB file structure
