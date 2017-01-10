@@ -305,7 +305,7 @@ Surface property corresponds to the sounds that are made when bullets impact the
 | **1** | 8      |   37    |
 | **1** | 9      |   45    |
 
-#### Texture properties section
+#### Texture properties section (minimum)
 | №     | File version     | Size    | 
 | :---- | :--------------- | :------ |   
 | **1** | 1 | 0 |
