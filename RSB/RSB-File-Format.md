@@ -26,7 +26,7 @@
 
 **4.** [Appendix A](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#appendix-a)
 
-**4.** [Appendix B](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#appendix-b)
+**5.** [Appendix B](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#appendix-b)
 
 ## Introduction
 This document describes the structure of the RSB file format used by the **GRE**. The **GR** game's **RSB** files are stored in "Texture" folder of the original game and have an extension of ".rsb". 
