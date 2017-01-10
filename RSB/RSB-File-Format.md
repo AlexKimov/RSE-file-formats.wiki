@@ -26,6 +26,8 @@
 
 **4.** [Appendix A](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#appendix-a)
 
+**4.** [Appendix B](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#appendix-b)
+
 ## Introduction
 This document describes the structure of the RSB file format used by the **GRE**. The **GR** game's **RSB** files are stored in "Texture" folder of the original game and have an extension of ".rsb". 
 
@@ -316,3 +318,5 @@ Surface property corresponds to the sounds that are made when bullets impact the
 | **4** | 5, 6    |    61    |
 | **5** | 6    |    65    |
 | **6** | 8, 9    |         |
+
+## Appendix B
