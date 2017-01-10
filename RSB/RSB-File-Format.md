@@ -1,6 +1,6 @@
 # Unofficial RSB File Format description
 
-###### Date: 2017.01 | Version: 0.7
+###### Date: 2017.01 | Version: 0.8b
 
 **Glossary**
     
