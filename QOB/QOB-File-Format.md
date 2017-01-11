@@ -1,6 +1,6 @@
 # Unofficial QOB File Format description
 
-###### Date: 2017.01 | Version: 0.3
+###### Date: 2017.01 | Version: 0.5
 
 **Glossary**
     
@@ -16,14 +16,25 @@
 
 **3.**  [Sections](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/QOB-File-Format#sections)
 
+  **3.1** [File Header](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/QOB-File-Format#file-header) 
+
+  **3.2** [MaterialList Section](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/QOB-File-Format#materiallist-section) 
+
+  **3.3** [GeometryList Section](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/QOB-File-Format#geometrylist-section)
+
+  **3.3** [Points Section](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/QOB-File-Format#points-section) 
+
+  **3.4** [EndQOB](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/QOB-File-Format#endqob)
+
+
 ## Introduction
-This document describes the structure of the *QOB file format* used by the **GRE** (Ghost Recon engine). **GR** (Ghost Recon) game's **QOB** files are stored in "Model" folder and has an extension of ".qob". 
+This document describes the structure of the *QOB file format* used by the **GRE**. **GR** game's **QOB** files are stored in "Model" folder and has an extension of ".qob". 
 
 ## Overview
 The **QOB** file contains the information about simple and static in-game 3D objects: guns and equipment, grass, some effects (muzle flash, rain drops) and other. This includes information about materials, textures, 3d geometry, and additional data for a game engine, such as helper points position. The **QOB** files can store only one game object, which will be named as a filename in game. You can create **QOB** files with an official developer plugin for 3DS MAX 3-5 version. 
 
 ##### Notes
-> Despite they are similar, there is a difference between **POB** and QOB file types. QOB files doesn't support object tagging and animation.
+> Despite they are similar, there is a difference between **POB** and **QOB** file types. **QOB** files doesn't support object tagging and animation.
 
 ### Overall file structure
 
@@ -55,6 +66,15 @@ The **QOB** file header is 15 bytes long.
 
 ##### Notes
 > The file signature is unique file identifier that helps game engine to auto-detect the file type on load. Most of GR game's files have there unique signatures.  
+
+### MaterialList section 
+
+##### Table 4. MaterialList section structure
+| №     | Section                  | Description         | 
+| :---- | :----------------------- | :------------------ |    
+| **1** | Header                   |                     |
+| **2** | Materials subsection     | Object materials    | 
+| **3** | Textures subsection      | Object textures     | 
 
 #### MaterialList section header
 
@@ -167,7 +187,7 @@ Textures properties subsection contains information about texture from 3Ds Max.
 | 4        | integer | Tiled                          | 1 - u tiled only, 2 - v tiled only, 3 - none |                                                 
 | 4        | float   | Self-illumination              | 0..1  | 
 
-### 2. GeometryList section 
+### GeometryList section 
 
 ##### Table 12. GeometryList section structure
 | №     | Section                  | Description                 | 
@@ -191,11 +211,11 @@ GeometryList section header is 41 bytes long.
 | 4      | integer | "GeometryList." string length. Equal to 11.         | 11            |
 | 13     | string  | "GeometryList." string.                             | GeometryList. |
 
-Object array is an array, repeated for the Object count. It contains information about verticies coordinates, texture coordinates, face and texture indexes, normals and color map. *Object  it is a group of separate objects stored in Separate Objects data array.*
+Object array is an array, repeated for the Object count. It contains information about verticies coordinates, texture coordinates, face and texture indexes, normals and color map. *Object itself it is a group of separate objects stored in an array.*
 
 It is as follows:
 
-##### Table 15. Object array
+##### Table 15. Object array structure
 | Length   | Type    | Description                | 
 | :------- | :----   | :------------------------- | 
 | variable |         | Header                     | 
@@ -204,8 +224,8 @@ It is as follows:
 | 4        | integer | Vertex Count               |
 | variable | array   | Vertex array               |
 | Coordinates, normals, indexes, color map data    |
-| 4        | integer | Separate Objects Count        | 
-| variable | array   | Separate Objects data array | 
+| 4        | integer | Objects Count        | 
+| variable | array   | Objects data array | 
 
 ##### Table 16. Header
 | Length   | Type    | Description                                        | Value           |
@@ -229,41 +249,41 @@ It is as follows:
 | 4      | float  | Y coordinate                                       |
 | 4      | float  | Z coordinate                                       |
 
-Separate Objects data array is an array, repeated for the Separate Objects Count. It contains information about texture coordinates, face and texture indexes, normals and color map.
+*Objects data array* is an array, repeated for the *Objects Count*. It contains information about texture coordinates, face and texture indexes, normals and color map.
 
 It is as follows:
 
-##### Table 18. Object geometry data array
+##### Table 18. Objects data array
 | Length   | Type    | Description                                        | Value        |
 | :------- | :----   | :------------------------------------------------- | :----------- |
 | **Properties** |
 | 1 | byte | Unknown variable | 1 |   
-| 2 | byte | DetailedDarkmap | 0, 1 |   
-| 3 | byte | DetailTexture | 0, 1 |   
+| 1 | byte | DetailedDarkmap | 0, 1 |   
+| 1 | byte | DetailTexture | 0, 1 |   
 | 4 | integer | MaterialIndex | |   
-| 5 | byte | isTextured | 0, 1 |  
+| 1 | byte | isTextured | 0, 1 |  
 | **if isTextured > 0 one more vars** | 
-| 6 | integer | TextureIndex | | 
+| 4 | integer | TextureIndex | | 
 | **if (DetailTexture > 0) two more vars** | 
-| 7 | integer | DetailTextureIndex | |   
-| 8 | integer | Unknown variable   | 1 | 
+| 4 | integer | DetailTextureIndex | |   
+| 4 | integer | Unknown variable   | 1 | 
 |** MAP** |  
-| 9 | integer | SelfIlluminationMap Index | |   
-| 10 | integer | SpecularMap Index | | 
-| 11 | integer | BumpMap Index | |   
-| 12 | integer | ReflectionMap Index | | 
-| 13 | integer | MapCount | | 
+| 4 | integer | SelfIlluminationMap Index | |   
+| 4 | integer | SpecularMap Index | | 
+| 4 | integer | BumpMap Index | |   
+| 4 | integer | ReflectionMap Index | | 
+| 4 | integer | MapCount | | 
 |  |
-| 14 | integer | Face Count | |
-| 15 | array | Normals1 | | 
-| 16 | array | Face indexes  | |
-| 17 | array | Texture indexes | | 
-| 18 | integer | Vertex Count | | 
-| 19 | integer | Texture Count | | 
-| 20 | array | Normals2 | |  
+| 4 | integer | Face Count | |
+|  | array | Normals1 | | 
+|  | array | Face indexes  | |
+|  | array | Texture indexes | | 
+| 4 | integer | Vertex Count | | 
+| 4 | integer | Texture Count | | 
+|  | array | Normals2 | |  
 | If TextureCount > 0 adding Texture coordinates |
-| 22 | array | Texture coordinates | | 
-| 22 | array | Color map | | 
+|  | array | Texture coordinates | | 
+|  | array | Color map | | 
 
 **Normals1** array is an array, repeated for the *Face Count*. It contains information about normals coordinates. 
 
@@ -324,15 +344,14 @@ It is as follows:
 
 ##### Table 19. Points section structure
 
-The last section contains information about tagging points using by the GRE.
+The last section contains information about tagging points using by the GRE. 
 
 | Length   | Type    | Description                | 
 | :------- | :------ | :------------------------- |
 | 4 |  float | Points Count | 
-|  |         | Header                     | 
 |  |   array | Points Array                     | 
 
-Transformation matrix is the same one from 3ds Max.
+Transformation matrix is the same one from 3ds Max. Points Array is an array, repeated for the Points Count.
 
 ##### Table 20. Transformation matrix
 
@@ -355,11 +374,11 @@ Transformation matrix is the same one from 3ds Max.
 | 4  | float | y |
 | 4  | float | z |
         
-### EndModel Signature
+### EndQOB
 
-EndModel signature is 13 bytes long.
+EndQOB signature is 13 bytes long.
 
 | Length | Description                                       |
 | :----- | :------------------------------------------------ | 
-| 4      | EndModel signature length. Equal to 9.            | 
-| 9      | EndModel signature: always equal to 'EndModel'.   | 
+| 4      | EndQOB signature length. Equal to 9.            | 
+| 9      | EndQOB signature: always equal to 'EndQOB.'.   | 
