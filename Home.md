@@ -1,7 +1,14 @@
+# Ghost Recon SDK Community Edition
+
 ## Introduction
 Unofficial GR game file formats specifications. Work in progress...
 
-## Pages (wip)
+To get the specification pages you can either:
+
+* Clone this repository with git command line tool or a GUI client like SourceTree; **or**
+* Click on the "**Download ZIP**" button (above, on the right) to get the zip archive of the latest version;
+
+## Current progress (wip)
 
 * [POB file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/POB-File-Format) | 50%
 * [QOB file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/QOB-File-Format) | **90%**
