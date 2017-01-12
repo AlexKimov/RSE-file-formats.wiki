@@ -380,5 +380,5 @@ EndQOB signature is 13 bytes long.
 
 | Length | Description                                       |
 | :----- | :------------------------------------------------ | 
-| 4      | EndQOB signature length. Equal to 9.            | 
-| 9      | EndQOB signature: always equal to 'EndQOB.'.   | 
+| 4      | EndQOB signature length. Equal to 7.            | 
+| 7      | EndQOB signature: always equal to 'EndQOB.'.   | 

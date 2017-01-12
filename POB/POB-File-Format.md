@@ -1,3 +1,28 @@
+# Unofficial POB File Format description
+
+###### Date: 2017.01 | Version: 0.5
+
+**Glossary**
+    
+    GR - Ghost Recon,
+    GRE - Ghost Recon engine
+    RSB - Red Storm Bitmap
+
+## Table of contents
+
+**1.**  [Introduction](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/QOB-File-Format#overview)
+
+**2.**  [Overview](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/QOB-File-Format#overview)
+
+**3.**  [Sections](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/QOB-File-Format#sections)
+
+  **3.1** [File Header](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/QOB-File-Format#file-header) 
+
+  **3.2** [MaterialList Section](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/QOB-File-Format#materiallist-section) 
+
+  **3.3** [GeometryList Section](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/QOB-File-Format#geometrylist-section)
+
+
 ## Introduction
 This document describes the structure of the POB file format used by the **GRE** (Ghost Recon engine). **GR** (Ghost Recon) game **POB** files are stored in "Model" folder and has an extension of ".pob". 
 
