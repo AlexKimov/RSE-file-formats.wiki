@@ -1,4 +1,4 @@
-# GR SDK Community Edition | File format specifications
+# GR SDK | File format specifications
 
 ## Introduction
 Unofficial GR game file formats specifications. Work in progress...
