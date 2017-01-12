@@ -1,7 +1,7 @@
 # GR SDK | File format specifications
 
 ## Introduction
-Unofficial GR game file formats specifications. Work in progress...
+Unofficial Ghost Recon (2001) game's file formats specifications.
 
 To get the specification pages you can either:
 
