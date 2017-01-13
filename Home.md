@@ -3,7 +3,7 @@
 ## Introduction
 Unofficial Ghost Recon (2001) game's file formats specifications.
 
-To get the specification pages you can either:
+To get (download) the specification pages you can either:
 
 * Clone this repository with git command line tool or a GUI client like SourceTree; **or**
 * Click on the "**Download ZIP**" button (above, on the right) to get the zip archive of the latest version;
