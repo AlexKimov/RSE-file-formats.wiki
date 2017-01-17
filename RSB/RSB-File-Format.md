@@ -29,7 +29,7 @@
 **5.** [Appendix B](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#appendix-b)
 
 ## Introduction
-This document describes the structure of the RSB file format used by the **GRE**. The **GR** game's **RSB** files are stored in "Texture" folder of the original game and have an extension of ".rsb". 
+This document describes the structure of the RSB file format used by the **GRE**. The **GR** game **RSB** files are stored in "Texture" folder of the original game and have an extension of ".rsb". 
 
 ## Overview
 The **RSB** is an image file used to store bitmap digital images. You can create the **RSB** files with an official developer plugin for Photoshop. 
