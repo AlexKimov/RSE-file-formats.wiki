@@ -21,6 +21,7 @@ To get (download) the specification pages you can either:
 **Animation files**
 
 * [ANM file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format) | **89%**
+* [BMF file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/BMF-File-Format) | **90%**
 
 **Texture files**
 
