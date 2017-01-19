@@ -10,7 +10,7 @@ To get (download) the specification pages you can either:
 
 ## Current progress
 **3D model files**
-* [POB file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/POB-File-Format) | 50%
+* [POB file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/POB-File-Format) | 70%
 * [QOB file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/QOB-File-Format) | **90%**
 * [CHR file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format) | **89%**
 
