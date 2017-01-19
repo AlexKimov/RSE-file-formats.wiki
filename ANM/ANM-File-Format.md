@@ -20,7 +20,7 @@
 This document describes the structure of the ANM file format used by the **GRE**. The **GR** game **ANM** files are stored in "Motion" folder of the original game and have an extension of ".anm". 
 
 ## Overview
-The **ANM** is an image file used to store bitmap digital images. You can create the **ANM** files with an official developer plugin for 3DS Max. 
+The **ANM** is animation data file used to store 3d object animation data. You can create the **ANM** files with an official developer plugin for 3DS Max. 
 
 ### Overall file structure
 The **ANM** file format have one main section and two signatures as shown in the **ANM** file structure. 
