@@ -127,8 +127,7 @@ The pixel alpha bits are used for an alpha channel. It uses grayscale (0..255) i
 
 #### Texture transparency.
 
-**Alpha Testing** blends an RSB with an alpha channel by making all pixel shades between black 
-and white completely transparent.  **Alpha testing** is better then **Alpha Blending** for rendering because it does not need to be alpha sorted before it’s rendered.  But alpha testing does not have the gradual blend that alpha blending does, its either 100% visible pixels or 100% transparent pixels. This does not work well for stuff like smoke, fire, and water, but does work well for fences, trees, signs, wheels, or anything that has a hard edge.
+**Alpha Testing** blends an RSB with an alpha channel by making all pixel shades between black and white completely transparent.  **Alpha testing** is better then **Alpha Blending** for rendering because it does not need to be alpha sorted before it’s rendered.  But alpha testing does not have the gradual blend that alpha blending does, its either 100% visible pixels or 100% transparent pixels. This does not work well for stuff like smoke, fire, and water, but does work well for fences, trees, signs, wheels, or anything that has a hard edge.
 
 By selecting different functions in each parameter will affect how the texture will blend when its used in the game.
 Use combination of Source Function and Destination Function for the Alpha Blending and Compare Function for Alpha testing.
@@ -157,9 +156,7 @@ The _Index (in file)_ is  the **GameProperties** variable's value in **RSB** fil
 
 ### Scrolling Properties 
 
-Scrolling properties animates an RSB by moving it horizontally, vertically or rotate,  an RSB 
-cannot have animation frames and scroll at the same time, an RSB cannot rotate if its moving 
-_Horizontal_ and _Vertically_. 
+Scrolling properties animates an RSB texture by moving it horizontally, vertically or rotate, an RSB cannot have animation frames and scroll at the same time, an RSB cannot rotate if its moving _Horizontal_ and _Vertically_. 
 
 ##### Table 4. Texture properties structure
 | Length | Type    | Description                                        | Value         |
