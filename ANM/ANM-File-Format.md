@@ -24,16 +24,17 @@
 This document describes the structure of the ANM file format used by the **GRE**. The **GR** game **ANM** files are stored in "Motion" folder of the original game and have an extension of ".anm". 
 
 ## Overview
-The **ANM** is animation data file used to store 3d object animation data. You can create the **ANM** files with an official developer plugin for 3DS Max 3..5. 
+The **ANM** is animation data file used to store 3d object animation data (destruction 
+animations actually). You can create the **ANM** files with an official developer plugin for 3DS Max 3..5. 
 
 ### Overall file structure
-The **ANM** file format have two sections and one signature as shown in the **ANM** file structure . 
+The **ANM** file format have two sections and one ending signature as shown in the **ANM** file structure . 
 
 #### Table 1. ANM file structure
 | №     | Section                   | Description                        | Links |  
 | :---- | :------------------------ | :--------------------------------- | :--- |  
 | **1** | File Header               | File properties                     | see [Table 2](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#overview) |
-| **2** | Animation keys Section    | Animation data                     | see [Table 3](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#overview) |
+| **2** | Animations section    | Animation data                     | see [Table 3](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#overview) |
 | **3** | ENDANM signature          | File end                  | see [Table 8](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#overview) |
 
 ## Sections
@@ -52,21 +53,23 @@ The *file header* contains the basic properties of the **ANM** file. It is 21 by
 
 > Do not try to read the file if the signature does not match *BeginANM* value.
 
-### Animation keys Section
+### Animations section
 
-The Second section of the file contains animation data. The basic structure of the Animation keys Section is shown in the [Table 3](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-3-animation-keys-section-structure).
+The second section of the file contains animation data. The basic structure of the _Animations keys section_ is shown in the [Table 3](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-3-animation-keys-section-structure).
 
-##### Table 3. Animation keys Section structure
-| Length | Description                                  | Links |
+##### Table 3. Animations section structure
+| № | Description                                  | Links |
 | :----- | :--------------------------------- | :---- |
-| 4      | Section Header                      | see [Table 4](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-4-section-header) |
-| 4      | Animation Properties                 | see [Table 5](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-5-animation-properties) |
-| 4      | Position keys array                 | see [Table 6](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-6-position-keys-subsection) |
-| 4      | Rotation keys array                 | see [Table 7](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-7-rotation-keys-subsection) |
+| 1 | Nodes count | The number of nodes contain animation data (4 bytes integer) |  |  
+| **The following is an Animation data array, repeated for the number of Nodes count** | 
+| 224      | Section Header                      | see [Table 4](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-4-section-header) |
+|  3     | Animation Properties                 | see [Table 5](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-5-animation-properties) |
+|  4     | Position keys array                 | see [Table 6](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-6-position-keys-subsection) |
+|  5     | Rotation keys array                 | see [Table 7](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-7-rotation-keys-subsection) |
 
 #### Section Header
 
-The Section Header contains the section properties: size in bytes, identification number, version and vehicle node name. Identification number and version are constant numbers.
+The _Section Header_ contains the section properties: size in bytes, identification number, version and vehicle node name. Identification number and version are constant numbers.
 
 ##### Table 4. Section Header
 | Length | Type    | Description                                        | Value           |
@@ -100,33 +103,37 @@ The Animation Properties subsection contains basic animation properties.
 
 > Maxscript: 
    
+The Position keys subsection contains position keys. 
 
 ##### Table 6. Position keys subsection
-| Length | Type | 3ds max type | Description                                  | Value       |
-| :----- | :-- | :------------ | :------------------------------------------- | :---------- | 
-| 4 | integer | integer | The number of Position Keys | |
+| | Length | Type | 3ds max type | Description                                  | Value       |
+| :-- |:----- | :-- | :------------ | :------------------------------------------- | :---------- | 
+| | 4 | integer | integer | The number of Position Keys | |
 | **The following is a Position keys array, repeated for the number of Animation Keys** |
-| 4 | integer | | Controller Type | 3 - Linear Position, 5 - TCB Position |
+| | 4 | integer | | Controller Type | 3 - Linear Position, 5 - TCB Position |
 | **if (ControllerType = 3) 5 variables** |
-| 4 | integer | | Unknown variable | |
-| 4 | float | frames | Time | |
-| **Position coordinates (x,y,z) ** |
-| 4 | float | float | X | |
-| 4 | float | float | Y | |
-| 4 | float | float | Z | |
+| | 4 | integer | | Unknown variable | |
+| | 4 | float | frames | Time | |
+| _Position coordinates (x,y,z)_ | - | - | - |   |
+| | 4 | float | float | X | |
+| | 4 | float | float | Y | |
+| | 4 | float | float | Z | |
 | **if (ControllerType = 5) 8 variables** |
-| 4 | integer | | Unknown variable | |
-| 4 | float | frames | Time | |
-| **Position coordinates (x,y,z)**  |
-| 4 | float | float | X | |
-| 4 | float | float | Y | |
-| 4 | float | Float | Z | |
-| 4 | float | | Tension | |
-| 4 | float | | Contunioty | |
-| 4 | float | | Bias | |  
+| | 4 | integer | | Unknown variable | |
+| | 4 | float | frames | Time | |
+| _Position coordinates (x,y,z)_ | - | - | - |   |
+| | 4 | float | float | X | |
+| | 4 | float | float | Y | |
+| | 4 | float | Float | Z | |
+| | 4 | float | | Tension | |
+| | 4 | float | | Contunioty | |
+| | 4 | float | | Bias | |  
 
 > Maxscript: 
-  <controller>.rotation.keys.count    
+  1. <controller>.position.keys.count
+  2.      
+
+The Rotation keys subsection contains rotation keys. 
 
 ##### Table 7. Rotation keys subsection
 | Length | Type | 3ds max type | Description        | Value       |
