@@ -109,13 +109,13 @@ The Animation Properties subsection contains basic animation properties.
    
 #### Position keys subsection
 
-The Position keys subsection contains position keys. 
+The Position keys subsection contains information about keys for the object's position animation. 
 
 ##### Table 7. Position keys subsection
 | **№** | Length | Type | 3ds max type | Description                                  | Value       |
 | :-- |:----- | :-- | :------------ | :------------------------------------------- | :---------- | 
 | **1** | 4 | integer | integer | The number of Position Keys | |
-| **2** |  | array | | The following is the Position keys array, repeated for the number of Position Keys |
+| **2** |  | array | | The following is the Position keys array, repeated for the number of _Position Keys_ |
 
 ##### Table 8. Position keys array subsection
 | **№** | Length | Type | 3ds max type | Description                                  | Value       |
@@ -141,24 +141,28 @@ The Position keys subsection contains position keys.
 
 #### Rotation keys subsection
 
+##### Table 7. Rotation keys subsection
+| **№** | Length | Type | 3ds max type | Description                                  | Value       |
+| :-- |:----- | :-- | :------------ | :------------------------------------------- | :---------- | 
+| **1** | 4 | integer | integer | The number of Roatation Keys | |
+| **2** |  | array | | The following is the Rotation keys array, repeated for the number of _Rotation Keys_ |
+
 The Rotation keys subsection contains rotation keys. 
 
 ##### Table 9. Rotation keys subsection
 | **№** | Length | Type | 3ds max type | Description        | Value       |
 | :-- | :----- | :--  | :-- | :------------------------------------------- | :---------- |
-| **1** | 4 | integer | | The number of Rotation Keys | |
-| **The following is the rotation keys array, repeated for the number of Rotation keys.** |
-| **2** | 4 | integer | | Unknown variable | |
-| **3** | 4 | integer | integer | Controller Type | 4 - Linear Rotation |
-| **4** | 4 | float | frames | Time | |
+| **1** | 4 | integer | | Unknown variable | |
+| **2** | 4 | integer | integer | Controller Type | 4 - Linear Rotation |
+| **3** | 4 | float | frames | Time | |
+| **4** | 4 | float | | Unknown variable | |
 | **5** | 4 | float | | Unknown variable | |
 | **6** | 4 | float | | Unknown variable | |
-| **7** | 4 | float | | Unknown variable | |
 | _Quaternion rotation values (x, y, z, w)_ |
-| **8* | 4 | float | float | X | |
-| **9** | 4 | float | float | Y | |
-| **10** | 4 | float | float | Z | |
-| **11** | 4 | float | float | Angle | |   
+| **1* | 4 | float | float | X | |
+| **2** | 4 | float | float | Y | |
+| **3** | 4 | float | float | Z | |
+| **4** | 4 | float | float | Angle | |   
 
 ### ENDANM signature
 
