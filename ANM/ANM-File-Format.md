@@ -59,51 +59,51 @@ The second section of the file contains animation data. The basic structure of t
 
 ##### Table 3. Animations section structure
 | № | Description                                  | Links |
-| :----- | :--------------------------------- | :---- |
+| :-- | :--------------------------------- | :---- |
 | 1 | Nodes count | The number of nodes contain animation data (4 bytes integer) |  |  
-| 1 | Animations array | It is an array of animation data, repeated for the number of Nodes count | see [Table 4](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-4-animations-data-structure) |
+| 2 | Animations array | It is an array of animation data, repeated for the number of Nodes count | see [Table 4](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-4-animations-data-structure) |
 
 ##### Table 4. Animations array structure
 | № | Description                                  | Links |
 | :----- | :--------------------------------- | :---- |
-| 224      | Section Header                      | see [Table 5](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-5-section-header) |
-|  3     | Animation Properties                 | see [Table 6](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-6-animation-properties) |
-|  4     | Position keys array                 | see [Table 7](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-7-position-keys-subsection) |
-|  5     | Rotation keys array                 | see [Table 8](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-8-rotation-keys-subsection) |
+| **1**      | Section Header                      | see [Table 5](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-5-section-header) |
+| **2**     | Animation Properties                 | see [Table 6](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-6-animation-properties) |
+| **3**     | Position keys array                 | see [Table 7](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-7-position-keys-subsection) |
+| **4**     | Rotation keys array                 | see [Table 8](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-8-rotation-keys-subsection) |
 
 #### Section Header
 
 The _Section Header_ contains the section properties: size in bytes, identification number, version and vehicle node name. Identification number and version are constant numbers.
 
 ##### Table 4. Section Header
-| Length | Type    | Description                                        | Value           |
-| :----- | :----   | :------------------------------------------------- | :-------------- |
-| 4      | integer | Section size.                                      |        |
-| 4      | integer | Section ID.                                  |  50      | 
-| 4      | integer | "Version." string length.             | 8               |
-| 8      | string  | "Version." string.                                 | "Version."      | 
-| 4      | integer | Version value.                                     |    1     | 
-| 4      | integer | Vehicle node name string length.         |         | 
-| 13     | string  | It is string contains a vehicle node name.                            | | 
+| **№** | Length | Type    | Description                                        | Value           |
+| :-- | :----- | :----   | :------------------------------------------------- | :-------------- |
+| **1** | 4      | integer | Section size.                                      |        |
+| **2** | 4      | integer | Section ID.                                  |  50      | 
+| **3** | 4      | integer | "Version." string length.             | 8               |
+| **4** | 8      | string  | "Version." string.                                 | "Version."      | 
+| **5** | 4      | integer | Version value.                                     |    1     | 
+| **6** | 4      | integer | Vehicle node name string length.         |         | 
+| **7** |        | string  | It is a string contains a vehicle node name.                            | | 
  
 #### Animation Properties subsection
 
 The Animation Properties subsection contains basic animation properties. 
 
 ##### Table 5. Animation Properties
-| Length | Type     | 3ds max type |  Description         | Value       |
-| :----- | :------- | :------------- | :----------------------------- | :---------- |
-| 4 | integer |  | Position OutOfRange Type | 0 - const, 1 - cycle, 3 - ping-pong | 
-| 4 | integer |  | Rotation OutOfRange Type | 0 - const, 1 - cycle, 3 - ping-pong |
-| 4 | integer |  |  Unknown variable | |
-| 4 | float |  |   Unknown variable | |
-| 2 | integer |  |  Unknown variable | |
-| 4 | integer |  |  Unknown variable  | |
-| 2 | integer |  |  Unknown variable | |
-| 4 | integer |  |  Unknown variable | |  
-| 1 | byte  |  |  Unknown variable | |
-| 1 | byte  |  |  Unknown variable | | 
-| 1 | byte  |  |  Unknown variable | | 
+| **№** | | Length | Type     | 3ds max type |  Description         | Value       |
+| :-- | :----- | :------- | :------------- | :----------------------------- | :---------- |
+| **1** | 4 | integer |  | Position OutOfRange Type | 0 - const, 1 - cycle, 3 - ping-pong | 
+| **2**| 4 | integer |  | Rotation OutOfRange Type | 0 - const, 1 - cycle, 3 - ping-pong |
+| **3**| 4 | integer |  |  Unknown variable | |
+| **4**| 4 | float |  |   Unknown variable | |
+| **5**| 2 | integer |  |  Unknown variable | |
+| **6**| 4 | integer |  |  Unknown variable  | |
+| **7**| 2 | integer |  |  Unknown variable | |
+| **8**| 4 | integer |  |  Unknown variable | |  
+| **9**| 1 | byte  |  |  Unknown variable | |
+| **10**| 1 | byte  |  |  Unknown variable | | 
+| **11**| 1 | byte  |  |  Unknown variable | | 
 
 > Maxscript: 
    
@@ -112,28 +112,32 @@ The Animation Properties subsection contains basic animation properties.
 The Position keys subsection contains position keys. 
 
 ##### Table 6. Position keys subsection
-| | Length | Type | 3ds max type | Description                                  | Value       |
+| **№** | Length | Type | 3ds max type | Description                                  | Value       |
 | :-- |:----- | :-- | :------------ | :------------------------------------------- | :---------- | 
-| | 4 | integer | integer | The number of Position Keys | |
-| **The following is the Position keys array, repeated for the number of Position Keys** |
-| | 4 | integer | | Controller Type | 3 - Linear Position, 5 - TCB Position |
+| **1** | 4 | integer | integer | The number of Position Keys | |
+| **2** | 4 | | | **The following is the Position keys array, repeated for the number of Position Keys** |
+
+##### Table 7. Position keys array subsection
+| **№** | Length | Type | 3ds max type | Description                                  | Value       |
+| :-- |:----- | :-- | :------------ | :------------------------------------------- | :---------- | 
+| 1 | 4 | integer | | Controller Type | 3 - Linear Position, 5 - TCB Position |
 | **if (ControllerType = 3) 5 variables** |
-| | 4 | integer | | Unknown variable | |
-| | 4 | float | frames | Time | |
+| **2** | 4 | integer | | Unknown variable | |
+| **3** | 4 | float | frames | Time | |
 | _Position coordinates (x,y,z)_ | - | - | - |   |
-| | 4 | float | float | X | |
-| | 4 | float | float | Y | |
-| | 4 | float | float | Z | |
+| **4** | 4 | float | float | X | |
+| ****5 | 4 | float | float | Y | |
+| **6** | 4 | float | float | Z | |
 | **if (ControllerType = 5) 8 variables** |
-| | 4 | integer | | Unknown variable | |
-| | 4 | float | frames | Time | |
+| **7** | 4 | integer | | Unknown variable | |
+| **8** | 4 | float | frames | Time | |
 | _Position coordinates (x,y,z)_ | - | - | - |   |
-| | 4 | float | float | X | |
-| | 4 | float | float | Y | |
-| | 4 | float | Float | Z | |
-| | 4 | float | | Tension | |
-| | 4 | float | | Contunioty | |
-| | 4 | float | | Bias | |  
+| **9** | 4 | float | float | X | |
+| **10** | 4 | float | float | Y | |
+| **11** | 4 | float | Float | Z | |
+| **12** | 4 | float | | Tension | |
+| **13** | 4 | float | | Contunioty | |
+| **14** | 4 | float | | Bias | |  
 
 > Maxscript: 
   1. <controller>.position.keys.count
@@ -144,21 +148,21 @@ The Position keys subsection contains position keys.
 The Rotation keys subsection contains rotation keys. 
 
 ##### Table 7. Rotation keys subsection
-| Length | Type | 3ds max type | Description        | Value       |
-| :----- | :--  | :-- | :------------------------------------------- | :---------- |
-| 4 | integer | | The number of Rotation Keys | |
+| **№** | Length | Type | 3ds max type | Description        | Value       |
+| :-- | :----- | :--  | :-- | :------------------------------------------- | :---------- |
+| **1** | 4 | integer | | The number of Rotation Keys | |
 | **The following is the rotation keys array, repeated for the number of Rotation keys.** |
-| 4 | integer | | Unknown variable | |
-| 4 | integer | integer | Controller Type | 4 - Linear Rotation |
-| 4 | float | frames | Time | |
-| 4 | float | | Unknown variable | |
-| 4 | float | | Unknown variable | |
-| 4 | float | | Unknown variable | |
-| **Quaternion rotation values (x, y, z, w)** |
-| 4 | float | float | X | |
-| 4 | float | float | Y | |
-| 4 | float | float | Z | |
-| 4 | float | float | Angle | |   
+| **2** | 4 | integer | | Unknown variable | |
+| **3** | 4 | integer | integer | Controller Type | 4 - Linear Rotation |
+| **4** | 4 | float | frames | Time | |
+| **5** | 4 | float | | Unknown variable | |
+| **6** | 4 | float | | Unknown variable | |
+| **7** | 4 | float | | Unknown variable | |
+| _Quaternion rotation values (x, y, z, w)_ |
+| **8* | 4 | float | float | X | |
+| **9** | 4 | float | float | Y | |
+| **10** | 4 | float | float | Z | |
+| **11** | 4 | float | float | Angle | |   
 
 > Maxscript: 
   <controller>.rotation.keys.count  
