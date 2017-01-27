@@ -103,13 +103,13 @@ The Animation Properties subsection contains basic animation properties.
 
 > Maxscript: 
    
-The Position keys subsection contains position keys. 
+&nbsp; The Position keys subsection contains position keys. 
 
 ##### Table 6. Position keys subsection
 | | Length | Type | 3ds max type | Description                                  | Value       |
 | :-- |:----- | :-- | :------------ | :------------------------------------------- | :---------- | 
 | | 4 | integer | integer | The number of Position Keys | |
-| **The following is a Position keys array, repeated for the number of Animation Keys** |
+| **The following is the Position keys array, repeated for the number of Position Keys** |
 | | 4 | integer | | Controller Type | 3 - Linear Position, 5 - TCB Position |
 | **if (ControllerType = 3) 5 variables** |
 | | 4 | integer | | Unknown variable | |
@@ -139,7 +139,7 @@ The Rotation keys subsection contains rotation keys.
 | Length | Type | 3ds max type | Description        | Value       |
 | :----- | :--  | :-- | :------------------------------------------- | :---------- |
 | 4 | integer | | The number of Rotation Keys | |
-| **The following is a rotation keys array, repeated for the number of Rotation keys.** |
+| **The following is the rotation keys array, repeated for the number of Rotation keys.** |
 | 4 | integer | | Unknown variable | |
 | 4 | integer | integer | Controller Type | 4 - Linear Rotation |
 | 4 | float | frames | Time | |
