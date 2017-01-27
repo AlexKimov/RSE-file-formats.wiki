@@ -115,7 +115,7 @@ The Position keys subsection contains position keys.
 | **№** | Length | Type | 3ds max type | Description                                  | Value       |
 | :-- |:----- | :-- | :------------ | :------------------------------------------- | :---------- | 
 | **1** | 4 | integer | integer | The number of Position Keys | |
-| **2** | 4 | | | **The following is the Position keys array, repeated for the number of Position Keys** |
+| **2** |  | array | | **The following is the Position keys array, repeated for the number of Position Keys** |
 
 ##### Table 7. Position keys array subsection
 | **№** | Length | Type | 3ds max type | Description                                  | Value       |
