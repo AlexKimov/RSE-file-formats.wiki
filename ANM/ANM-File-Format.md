@@ -66,22 +66,22 @@ The Second section of the file contains animation data. The basic structure of t
 
 #### Section Header
 
-The Section Header contains the section properties: size, version, name.
+The Section Header contains the section properties: size in bytes, identification number, version and vehicle node name. Identification number and version are constant numbers.
 
 ##### Table 4. Section Header
 | Length | Type    | Description                                        | Value           |
 | :----- | :----   | :------------------------------------------------- | :-------------- |
-| 4      | integer | Section size.                                      | variable        |
-| 4      | integer | Unknown variable                                   |         | 
+| 4      | integer | Section size.                                      |        |
+| 4      | integer | Section ID.                                  |  50      | 
 | 4      | integer | "Version." string length.             | 8               |
 | 8      | string  | "Version." string.                                 | "Version."      | 
-| 4      | integer | Version value.                                     |         | 
-| 4      | integer | Name string length.         |         | 
-| 13     | string  | Name" string.                            | | 
+| 4      | integer | Version value.                                     |    1     | 
+| 4      | integer | Vehicle node name string length.         |         | 
+| 13     | string  | It is string contains a vehicle node name.                            | | 
  
 #### Animation Properties subsection
 
-The Animation Properties subsection contains rotation and position keys data. 
+The Animation Properties subsection contains basic animation properties. 
 
 ##### Table 5. Animation Properties
 | Length | Type     | 3ds max type |  Description         | Value       |
@@ -97,6 +97,9 @@ The Animation Properties subsection contains rotation and position keys data.
 | 1 | byte  |  |  Unknown variable | |
 | 1 | byte  |  |  Unknown variable | | 
 | 1 | byte  |  |  Unknown variable | | 
+
+> Maxscript: 
+   
 
 ##### Table 6. Position keys subsection
 | Length | Type | 3ds max type | Description                                  | Value       |
@@ -122,7 +125,8 @@ The Animation Properties subsection contains rotation and position keys data.
 | 4 | float | | Contunioty | |
 | 4 | float | | Bias | |  
 
->  <controller>.rotation.keys.count    
+> Maxscript: 
+  <controller>.rotation.keys.count    
 
 ##### Table 7. Rotation keys subsection
 | Length | Type | 3ds max type | Description        | Value       |
@@ -140,6 +144,9 @@ The Animation Properties subsection contains rotation and position keys data.
 | 4 | float | float | Y | |
 | 4 | float | float | Z | |
 | 4 | float | float | Angle | |   
+
+> Maxscript: 
+  <controller>.rotation.keys.count  
 
 ### ENDANM signature
 
