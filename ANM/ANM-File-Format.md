@@ -120,24 +120,24 @@ The Position keys subsection contains position keys.
 ##### Table 8. Position keys array subsection
 | **№** | Length | Type | 3ds max type | Description                                  | Value       |
 | :-- |:----- | :-- | :------------ | :------------------------------------------- | :---------- | 
-| **1** | 4 | integer | | Controller Type | 3 - Linear Position, 5 - TCB Position |
+|  | 4 | integer | | Controller Type | 3 - Linear Position, 5 - TCB Position |
 | **if ControllerType = 3 then next there are a 5 variables** |
-| **2** | 4 | integer | | Unknown variable | |
-| **3** | 4 | float | frames | Time | |
+| **1** | 4 | integer | | Unknown variable | |
+| **2** | 4 | float | frames | Time | |
 | _Position coordinates (x,y,z)_ | - | - | - |   |
-| **4** | 4 | float | float | X | |
-| **5** | 4 | float | float | Y | |
-| **6** | 4 | float | float | Z | |
+| **3** | 4 | float | float | X | |
+| **4** | 4 | float | float | Y | |
+| **5** | 4 | float | float | Z | |
 | **if (ControllerType = 5) then next there are a 8 variables** |
-| **7** | 4 | integer | | Unknown variable | |
-| **8** | 4 | float | frames | Time | |
+| **1** | 4 | integer | | Unknown variable | |
+| **2** | 4 | float | frames | Time | |
 | _Position coordinates (x,y,z)_ | - | - | - |   |
-| **9** | 4 | float | float | X | |
-| **10** | 4 | float | float | Y | |
-| **11** | 4 | float | Float | Z | |
-| **12** | 4 | float | | Tension | |
-| **13** | 4 | float | | Contunioty | |
-| **14** | 4 | float | | Bias | |  
+| **3** | 4 | float | float | X | |
+| **4** | 4 | float | float | Y | |
+| **5** | 4 | float | Float | Z | |
+| **6** | 4 | float | | Tension | |
+| **7** | 4 | float | | Contunioty | |
+| **8** | 4 | float | | Bias | |  
 
 #### Rotation keys subsection
 
