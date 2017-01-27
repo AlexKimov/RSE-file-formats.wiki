@@ -27,7 +27,7 @@ This document describes the structure of the ANM file format used by the **GRE**
 The **ANM** is animation data file used to store 3d object animation data. You can create the **ANM** files with an official developer plugin for 3DS Max 3..5. 
 
 ### Overall file structure
-The **ANM** file format have two sections and one signature as shown in the **ANM** file structure. 
+The **ANM** file format have two sections and one signature as shown in the **ANM** file structure . 
 
 #### Table 1. ANM file structure
 | №     | Section                   | Description                        | Links |  
@@ -54,15 +54,15 @@ The *file header* contains the basic properties of the **ANM** file. It is 21 by
 
 ### Animation keys Section
 
-The Second section of the file contains animation data. The basic structure of the Animation keys Section is shown in the [Table 3](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#overview).
+The Second section of the file contains animation data. The basic structure of the Animation keys Section is shown in the [Table 3](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-3-animation-keys-section-structure).
 
 ##### Table 3. Animation keys Section structure
 | Length | Description                                  | Links |
 | :----- | :--------------------------------- | :---- |
-| 4      | Section Header                      | see [Table 5](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#overview) |
-| 4      | Animation Properties                 | see [Table 6](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#overview) |
-| 4      | Position keys array                 | see [Table 7](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#overview) |
-| 4      | Rotation keys array                 | see [Table 8](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#overview) |
+| 4      | Section Header                      | see [Table 4](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-4-section-header) |
+| 4      | Animation Properties                 | see [Table 5](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-5-animation-properties) |
+| 4      | Position keys array                 | see [Table 6](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-6-position-keys-subsection) |
+| 4      | Rotation keys array                 | see [Table 7](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-7-rotation-keys-subsection) |
 
 #### Section Header
 
@@ -89,7 +89,7 @@ The Animation Properties subsection contains rotation and position keys data.
 | 4 | integer |  | Position OutOfRange Type | 0 - const, 1 - cycle, 3 - ping-pong | 
 | 4 | integer |  | Rotation OutOfRange Type | 0 - const, 1 - cycle, 3 - ping-pong |
 | 4 | integer |  |  Unknown variable | |
-| 4 | float |  |  | Unknown variable |
+| 4 | float |  |   Unknown variable | |
 | 2 | integer |  |  Unknown variable | |
 | 4 | integer |  |  Unknown variable  | |
 | 2 | integer |  |  Unknown variable | |
@@ -107,14 +107,14 @@ The Animation Properties subsection contains rotation and position keys data.
 | **if (ControllerType = 3) 5 variables** |
 | 4 | integer | | Unknown variable | |
 | 4 | float | frames | Time | |
-| **Position coordinates** |
+| **Position coordinates (x,y,z) ** |
 | 4 | float | float | X | |
 | 4 | float | float | Y | |
 | 4 | float | float | Z | |
 | **if (ControllerType = 5) 8 variables** |
 | 4 | integer | | Unknown variable | |
 | 4 | float | frames | Time | |
-| **if (ControllerType = 3) 5 variables** |
+| **Position coordinates (x,y,z)**  |
 | 4 | float | float | X | |
 | 4 | float | float | Y | |
 | 4 | float | Float | Z | |
