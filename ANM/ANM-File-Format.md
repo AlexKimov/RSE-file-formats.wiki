@@ -91,7 +91,7 @@ The _Section Header_ contains the section properties: size in bytes, identificat
 The Animation Properties subsection contains basic animation properties. 
 
 ##### Table 5. Animation Properties
-| **№** | | Length | Type     | 3ds max type |  Description         | Value       |
+| **№** | Length | Type     | 3ds max type |  Description         | Value       |
 | :-- | :----- | :------- | :------------- | :----------------------------- | :---------- |
 | **1** | 4 | integer |  | Position OutOfRange Type | 0 - const, 1 - cycle, 3 - ping-pong | 
 | **2**| 4 | integer |  | Rotation OutOfRange Type | 0 - const, 1 - cycle, 3 - ping-pong |
