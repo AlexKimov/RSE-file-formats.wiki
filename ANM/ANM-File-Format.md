@@ -19,7 +19,9 @@
 **2.**  [Overview](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#overview)
 
 **3.**  [Sections](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#sections)
-    
+  
+[Appendix A.]()(https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#appendix-a)
+  
 ## Introduction
 This document describes the structure of the ANM file format used by the **GRE**. The **GR** game **ANM** files are stored in "Motion" folder of the original game and have an extension of ".anm". 
 
@@ -137,10 +139,6 @@ The Position keys subsection contains position keys.
 | **13** | 4 | float | | Contunioty | |
 | **14** | 4 | float | | Bias | |  
 
-> Maxscript: 
-  1. <controller>.position.keys.count
-  2.      
-
 #### Rotation keys subsection
 
 The Rotation keys subsection contains rotation keys. 
@@ -163,7 +161,7 @@ The Rotation keys subsection contains rotation keys.
 | **11** | 4 | float | float | Angle | |   
 
 > Maxscript: 
-  <controller>.rotation.keys.count  
+
 
 ### ENDANM signature
 
@@ -174,3 +172,11 @@ The Rotation keys subsection contains rotation keys.
 | :----: | :--------------------------------------------: | 
 | 4      | EndPOB signature length. Equal to 7.           | 
 | 7      | EndPOB signature: always equal to 'EndANM.'.   | 
+
+## Appendix A. Maxscript examples
+
+| Macscript | Description                                    |
+| :----: | :--------------------------------------------: | 
+| ` <controller>.position.keys.count | to get the number of Position keys |
+`   <controller>.rotation.keys.count - 
+   to get the number of Rotation keys `      
