@@ -33,9 +33,9 @@ The **ANM** file format have two sections and one ending signature as shown in t
 #### Table 1. ANM file structure
 | №     | Section                   | Description                        | Links |  
 | :---- | :------------------------ | :--------------------------------- | :--- |  
-| **1** | File Header               | File properties                     | see [Table 2](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#overview) |
-| **2** | Animations section    | Animation data                     | see [Table 3](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#overview) |
-| **3** | ENDANM signature          | File end                  | see [Table 8](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#overview) |
+| **1** | File Header               | File properties                     | see [Table 2](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-2-file-header-structure) |
+| **2** | Animations section    | Animation data                     | see [Table 3](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-3-animations-section) |
+| **3** | ENDANM signature          | File end                  | see [Table 9](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-9-endanm-signature) |
 
 ## Sections
 
@@ -61,11 +61,15 @@ The second section of the file contains animation data. The basic structure of t
 | № | Description                                  | Links |
 | :----- | :--------------------------------- | :---- |
 | 1 | Nodes count | The number of nodes contain animation data (4 bytes integer) |  |  
-| **The following is an Animation data array, repeated for the number of Nodes count** | 
-| 224      | Section Header                      | see [Table 4](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-4-section-header) |
-|  3     | Animation Properties                 | see [Table 5](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-5-animation-properties) |
-|  4     | Position keys array                 | see [Table 6](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-6-position-keys-subsection) |
-|  5     | Rotation keys array                 | see [Table 7](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-7-rotation-keys-subsection) |
+| 1 | Animations array | It is an array of animation data, repeated for the number of Nodes count | see [Table 4](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-4-animations-data-structure) |
+
+##### Table 4. Animations array structure
+| № | Description                                  | Links |
+| :----- | :--------------------------------- | :---- |
+| 224      | Section Header                      | see [Table 5](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-5-section-header) |
+|  3     | Animation Properties                 | see [Table 6](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-6-animation-properties) |
+|  4     | Position keys array                 | see [Table 7](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-7-position-keys-subsection) |
+|  5     | Rotation keys array                 | see [Table 8](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-8-rotation-keys-subsection) |
 
 #### Section Header
 
@@ -103,7 +107,9 @@ The Animation Properties subsection contains basic animation properties.
 
 > Maxscript: 
    
-&nbsp; The Position keys subsection contains position keys. 
+#### Position keys subsection
+
+The Position keys subsection contains position keys. 
 
 ##### Table 6. Position keys subsection
 | | Length | Type | 3ds max type | Description                                  | Value       |
@@ -132,6 +138,8 @@ The Animation Properties subsection contains basic animation properties.
 > Maxscript: 
   1. <controller>.position.keys.count
   2.      
+
+#### Rotation keys subsection
 
 The Rotation keys subsection contains rotation keys. 
 
