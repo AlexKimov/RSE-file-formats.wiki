@@ -160,9 +160,6 @@ The Rotation keys subsection contains rotation keys.
 | **10** | 4 | float | float | Z | |
 | **11** | 4 | float | float | Angle | |   
 
-> Maxscript: 
-
-
 ### ENDANM signature
 
 *EndANM* signature is 11 bytes long. The structure of the signature is shown below.
