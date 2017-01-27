@@ -37,7 +37,7 @@ The **ANM** file format have two sections and one ending signature as shown in t
 | :---- | :------------------------ | :--------------------------------- | :--- |  
 | **1** | File Header               | File properties                     | see [Table 2](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-2-file-header-structure) |
 | **2** | Animations section    | Animation data                     | see [Table 3](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-3-animations-section) |
-| **3** | ENDANM signature          | File end                  | see [Table 11](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-11-endanm-signature) |
+| **3** | ENDANM signature          | File end                  | see [Table 11](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-11-endanm) |
 
 ## Sections
 
