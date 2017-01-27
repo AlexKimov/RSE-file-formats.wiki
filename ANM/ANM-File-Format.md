@@ -20,7 +20,7 @@
 
 **3.**  [Sections](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#sections)
   
-[Appendix A.]()(https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#appendix-a)
+[Appendix A.](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#appendix-a)
   
 ## Introduction
 This document describes the structure of the ANM file format used by the **GRE**. The **GR** game **ANM** files are stored in "Motion" folder of the original game and have an extension of ".anm". 
@@ -77,7 +77,7 @@ The second section of the file contains animation data. The basic structure of t
 
 The _Section Header_ contains the section properties: size in bytes, identification number, version and vehicle node name. Identification number and version are constant numbers.
 
-##### Table 4. Section Header
+##### Table 5. Section Header
 | **№** | Length | Type    | Description                                        | Value           |
 | :-- | :----- | :----   | :------------------------------------------------- | :-------------- |
 | **1** | 4      | integer | Section size.                                      |        |
@@ -92,7 +92,7 @@ The _Section Header_ contains the section properties: size in bytes, identificat
 
 The Animation Properties subsection contains basic animation properties. 
 
-##### Table 5. Animation Properties
+##### Table 6. Animation Properties
 | **№** | Length | Type     | 3ds max type |  Description         | Value       |
 | :-- | :----- | :------- | :------------- | :----------------------------- | :---------- |
 | **1** | 4 | integer |  | Position OutOfRange Type | 0 - const, 1 - cycle, 3 - ping-pong | 
@@ -111,13 +111,13 @@ The Animation Properties subsection contains basic animation properties.
 
 The Position keys subsection contains position keys. 
 
-##### Table 6. Position keys subsection
+##### Table 7. Position keys subsection
 | **№** | Length | Type | 3ds max type | Description                                  | Value       |
 | :-- |:----- | :-- | :------------ | :------------------------------------------- | :---------- | 
 | **1** | 4 | integer | integer | The number of Position Keys | |
 | **2** |  | array | | The following is the Position keys array, repeated for the number of Position Keys |
 
-##### Table 7. Position keys array subsection
+##### Table 8. Position keys array subsection
 | **№** | Length | Type | 3ds max type | Description                                  | Value       |
 | :-- |:----- | :-- | :------------ | :------------------------------------------- | :---------- | 
 | **1** | 4 | integer | | Controller Type | 3 - Linear Position, 5 - TCB Position |
@@ -143,7 +143,7 @@ The Position keys subsection contains position keys.
 
 The Rotation keys subsection contains rotation keys. 
 
-##### Table 7. Rotation keys subsection
+##### Table 9. Rotation keys subsection
 | **№** | Length | Type | 3ds max type | Description        | Value       |
 | :-- | :----- | :--  | :-- | :------------------------------------------- | :---------- |
 | **1** | 4 | integer | | The number of Rotation Keys | |
@@ -167,7 +167,7 @@ The Rotation keys subsection contains rotation keys.
 
 *EndANM* signature is 11 bytes long. The structure of the signature is shown below.
 
-##### Table 8. EndANM
+##### Table 10. EndANM
 | Length | Description                                    |
 | :----: | :--------------------------------------------: | 
 | 4      | EndPOB signature length. Equal to 7.           | 
@@ -175,8 +175,6 @@ The Rotation keys subsection contains rotation keys.
 
 ## Appendix A. Maxscript examples
 
-| Macscript | Description                                    |
-| :----: | :--------------------------------------------: | 
-| ` <controller>.position.keys.count | to get the number of Position keys |
-`   <controller>.rotation.keys.count - 
-   to get the number of Rotation keys `      
+`<controller>.position.keys.count` - to get the number of Position keys 
+
+`<controller>.rotation.keys.count` - to get the number of Rotation keys     
