@@ -104,8 +104,6 @@ The Animation Properties subsection contains basic animation properties.
 | **9**| 1 | byte  |  |  Unknown variable | |
 | **10**| 1 | byte  |  |  Unknown variable | | 
 | **11**| 1 | byte  |  |  Unknown variable | | 
-
-> Maxscript: 
    
 #### Position keys subsection
 
@@ -120,13 +118,13 @@ The Position keys subsection contains position keys.
 ##### Table 7. Position keys array subsection
 | **№** | Length | Type | 3ds max type | Description                                  | Value       |
 | :-- |:----- | :-- | :------------ | :------------------------------------------- | :---------- | 
-| 1 | 4 | integer | | Controller Type | 3 - Linear Position, 5 - TCB Position |
+| **1** | 4 | integer | | Controller Type | 3 - Linear Position, 5 - TCB Position |
 | **if (ControllerType = 3) 5 variables** |
 | **2** | 4 | integer | | Unknown variable | |
 | **3** | 4 | float | frames | Time | |
 | _Position coordinates (x,y,z)_ | - | - | - |   |
 | **4** | 4 | float | float | X | |
-| ****5 | 4 | float | float | Y | |
+| **5** | 4 | float | float | Y | |
 | **6** | 4 | float | float | Z | |
 | **if (ControllerType = 5) 8 variables** |
 | **7** | 4 | integer | | Unknown variable | |
