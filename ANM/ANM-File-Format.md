@@ -37,7 +37,7 @@ The **ANM** file format have two sections and one ending signature as shown in t
 | :---- | :------------------------ | :--------------------------------- | :--- |  
 | **1** | File Header               | File properties                     | see [Table 2](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-2-file-header-structure) |
 | **2** | Animations section    | Animation data                     | see [Table 3](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-3-animations-section) |
-| **3** | ENDANM signature          | File end                  | see [Table 9](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-9-endanm-signature) |
+| **3** | ENDANM signature          | File end                  | see [Table 11](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-11-endanm-signature) |
 
 ## Sections
 
@@ -70,8 +70,8 @@ The second section of the file contains animation data. The basic structure of t
 | :----- | :--------------------------------- | :---- |
 | **1**      | Section Header                      | see [Table 5](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-5-section-header) |
 | **2**     | Animation Properties                 | see [Table 6](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-6-animation-properties) |
-| **3**     | Position keys array                 | see [Table 7](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-7-position-keys-subsection) |
-| **4**     | Rotation keys array                 | see [Table 8](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-8-rotation-keys-subsection) |
+| **3**     | Position keys                  | see [Table 7](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-7-position-keys-subsection) |
+| **4**     | Rotation keys                 | see [Table 9](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-9-rotation-keys-subsection) |
 
 #### Section Header
 
@@ -111,13 +111,13 @@ The Animation Properties subsection contains basic animation properties.
 
 The Position keys subsection contains information about keys for the object's position animation. 
 
-##### Table 7. Position keys subsection
+##### Table 7. Position keys structure
 | **№** | Length | Type | 3ds max type | Description                                  | Value       |
 | :-- |:----- | :-- | :------------ | :------------------------------------------- | :---------- | 
 | **1** | 4 | integer | integer | The number of Position Keys | |
 | **2** |  | array | | The following is the Position keys array, repeated for the number of _Position Keys_ |
 
-##### Table 8. Position keys array subsection
+##### Table 8. Position keys array
 | **№** | Length | Type | 3ds max type | Description                                  | Value       |
 | :-- |:----- | :-- | :------------ | :------------------------------------------- | :---------- | 
 |  | 4 | integer | | Controller Type | 3 - Linear Position, 5 - TCB Position |
@@ -141,15 +141,15 @@ The Position keys subsection contains information about keys for the object's po
 
 #### Rotation keys subsection
 
-##### Table 7. Rotation keys subsection
+The Rotation keys subsection contains information about keys for the object's rotation animation. 
+
+##### Table 9. Rotation keys subsection
 | **№** | Length | Type | 3ds max type | Description                                  | Value       |
 | :-- |:----- | :-- | :------------ | :------------------------------------------- | :---------- | 
 | **1** | 4 | integer | integer | The number of Roatation Keys | |
 | **2** |  | array | | The following is the Rotation keys array, repeated for the number of _Rotation Keys_ |
 
-The Rotation keys subsection contains rotation keys. 
-
-##### Table 9. Rotation keys subsection
+##### Table 10. Rotation keys array
 | **№** | Length | Type | 3ds max type | Description        | Value       |
 | :-- | :----- | :--  | :-- | :------------------------------------------- | :---------- |
 | **1** | 4 | integer | | Unknown variable | |
@@ -159,16 +159,16 @@ The Rotation keys subsection contains rotation keys.
 | **5** | 4 | float | | Unknown variable | |
 | **6** | 4 | float | | Unknown variable | |
 | _Quaternion rotation values (x, y, z, w)_ |
-| **1* | 4 | float | float | X | |
+| **1** | 4 | float | float | X | |
 | **2** | 4 | float | float | Y | |
 | **3** | 4 | float | float | Z | |
 | **4** | 4 | float | float | Angle | |   
 
 ### ENDANM signature
 
-*EndANM* signature is 11 bytes long. The structure of the signature is shown below.
+*EndANM* signature is 11 bytes long. The structure is shown below.
 
-##### Table 10. EndANM
+##### Table 11. EndANM
 | Length | Description                                    |
 | :----: | :--------------------------------------------: | 
 | 4      | EndPOB signature length. Equal to 7.           | 
