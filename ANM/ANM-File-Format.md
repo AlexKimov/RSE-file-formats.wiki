@@ -70,8 +70,8 @@ The second section of the file contains animation data. The basic structure of t
 | :----- | :--------------------------------- | :---- |
 | **1**      | Section Header                      | see [Table 5](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-5-section-header) |
 | **2**     | Animation Properties                 | see [Table 6](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-6-animation-properties) |
-| **3**     | Position keys                  | see [Table 7](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-7-position-keys-subsection) |
-| **4**     | Rotation keys                 | see [Table 9](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-9-rotation-keys-subsection) |
+| **3**     | Position keys                  | see [Table 7](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-7-position-keys-structure) |
+| **4**     | Rotation keys                 | see [Table 9](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format#table-9-rotation-keys-structure) |
 
 #### Section Header
 
@@ -97,15 +97,16 @@ The Animation Properties subsection contains basic animation properties.
 | :-- | :----- | :------- | :------------- | :----------------------------- | :---------- |
 | **1** | 4 | integer |  | Position OutOfRange Type | 0 - const, 1 - cycle, 3 - ping-pong | 
 | **2**| 4 | integer |  | Rotation OutOfRange Type | 0 - const, 1 - cycle, 3 - ping-pong |
-| **3**| 4 | integer |  |  Unknown variable | |
-| **4**| 4 | float |  |   Unknown variable | |
-| **5**| 2 | integer |  |  Unknown variable | |
-| **6**| 4 | integer |  |  Unknown variable  | |
-| **7**| 2 | integer |  |  Unknown variable | |
-| **8**| 4 | integer |  |  Unknown variable | |  
-| **9**| 1 | byte  |  |  Unknown variable | |
-| **10**| 1 | byte  |  |  Unknown variable | | 
-| **11**| 1 | byte  |  |  Unknown variable | | 
+| **3**| 4 | integer |  |  Unknown constant. | 0 |
+| **4**| 2 | integer |  |  Unknown constant. | 0 |
+| **5**| 2 | integer |  |  Unknown constant. | 65535 |
+| **6**| 2 | integer |  |  Unknown constant. | 32639 |
+| **7**| 2 | integer |  |  Unknown constant. | 128 |
+| **8**| 4 | float |  | Unknown constant.  | 4800 |
+| **3**| 4 | integer |  |  Unknown constant. | 0 |
+| **9**| 1 | byte  |  |  Unknown constant. | 0 |
+| **10**| 1 | byte  |  |  Unknown constant. | 0  | 
+| **11**| 1 | byte  |  |  Unknown variable. |  | 
    
 #### Position keys subsection
 
@@ -122,14 +123,14 @@ The Position keys subsection contains information about keys for the object's po
 | :-- |:----- | :-- | :------------ | :------------------------------------------- | :---------- | 
 |  | 4 | integer | | Controller Type | 3 - Linear Position, 5 - TCB Position |
 | **if ControllerType = 3 then next there are a 5 variables** |
-| **1** | 4 | integer | | Unknown variable | |
+| **1** | 4 | integer | | Unknown constant. | 0 |
 | **2** | 4 | float | frames | Time | |
 | _Position coordinates (x,y,z)_ | - | - | - |   |
 | **3** | 4 | float | float | X | |
 | **4** | 4 | float | float | Y | |
 | **5** | 4 | float | float | Z | |
 | **if (ControllerType = 5) then next there are a 8 variables** |
-| **1** | 4 | integer | | Unknown variable | |
+| **1** | 4 | integer | | Unknown constant. | 0 |
 | **2** | 4 | float | frames | Time | |
 | _Position coordinates (x,y,z)_ | - | - | - |   |
 | **3** | 4 | float | float | X | |
@@ -146,13 +147,13 @@ The Rotation keys subsection contains information about keys for the object's ro
 ##### Table 9. Rotation keys subsection
 | **№** | Length | Type | 3ds max type | Description                                  | Value       |
 | :-- |:----- | :-- | :------------ | :------------------------------------------- | :---------- | 
-| **1** | 4 | integer | integer | The number of Roatation Keys | |
+| **1** | 4 | integer | integer | The number of Rotation Keys | |
 | **2** |  | array | | The following is the Rotation keys array, repeated for the number of _Rotation Keys_ |
 
 ##### Table 10. Rotation keys array
 | **№** | Length | Type | 3ds max type | Description        | Value       |
 | :-- | :----- | :--  | :-- | :------------------------------------------- | :---------- |
-| **1** | 4 | integer | | Unknown variable | |
+| **1** | 4 | integer | | Unknown variable | 0 |
 | **2** | 4 | integer | integer | Controller Type | 4 - Linear Rotation |
 | **3** | 4 | float | frames | Time | |
 | **4** | 4 | float | | Unknown variable | |
