@@ -414,7 +414,7 @@ EndModel signature is 13 bytes long.
 | :------- | :----   | :------------------------------------------------- | :-- |
 | 4 | | Header  | see [Table 31](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-31-header)  |
 | 4 | integer |  Vertexes count | |  
-| 4 | array | Weights array | see [Table 32](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-32-weights-array)  |
+| 4 | array | Weights array | see [Table 32](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-32-vertex-weights-array)  |
 
 **Bones array** is an array, repeated for the Bones count (21). It contains information about animation bones. It is as follows:
 
@@ -427,7 +427,7 @@ EndModel signature is 13 bytes long.
 | 4 |  integer |  Body name string length | 
 | | string |  Body name string | 
 
-##### Table 32. Vertex weight array
+##### Table 32. Vertex weights array
 | Length   | Type    | Description                  | 
 | :------- | :----   | :--------------------------- | 
 | 4 |  integer |  Vertexes Count | 
