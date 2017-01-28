@@ -27,23 +27,25 @@ The **BMF** is character animation data file used to store bones animation data.
 #### Table 1. BMF file structure
 | Length | Type     | Description                                  | Value       |
 | :----- | :--      | :------------------------------------------- | :---------- |
-| 4      | float  | Unknown variable           |            |
-| 4      | integer  | Keys count          |            |
-| 4      | integer  | Bones Count          | 21 - chr standard bones count          |
+| 4      | float  | Animation time in seconds           |            |
+| 4      | integer  | Frames count          |            |
+| 4      | integer  | Bones Count          | 21   |
 |       | array  | Bones animation data array          |          |
+
+> Default number of the animation bones in the game is 21.
 
 #### Table 2. Bones animation data array
 | Length | Type     | Description                                  | Value       |
 | :----- | :--      | :------------------------------------------- | :---------- |
-| 4      | integer  | Name string Length           |            |
-| 4      | string  | Name string         |            |
+| 4      | integer  | Bone name string length           |            |
+| 4      | string  | Bone name string         |            |
 | 4      | integer  | Position keys Count          |            |
-| **Bone position keys array** |
+| **The following is the Position keys array (x,y,z), repeated for the number of _Position Keys_** |
 | 4      | float  | X         |            |
 | 4      | float  | Y         |            |
 | 4      | float  | Z        |            |
 | 4      | integer  | Rotation keys Count           |            |
-| **Bone rotation keys array** |
+| **The following is the Rotation keys array (quats), repeated for the number of _Rotation Keys_** |
 | 4      | float  | X         |            |
 | 4      | float  | Y         |            |
 | 4      | float  | Z        |            |
