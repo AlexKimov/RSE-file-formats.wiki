@@ -321,12 +321,12 @@ Objects array is an array, repeated for the Object count. It contains informatio
 **Color map array** is an array, repeated for the *Vertex Count*. It contains information about color map, which applied on a faces without a texture assigned. 
 
 ##### Table 24. Color map array
-| Length   | Type  | 3Ds Max type | Description      | Value | 
-| :------- | :---- | :---  | :--------------- | :---- | 
-| 4 |      float | integer  | Red (0..255) | 0..1 |
-| 4 |      float | integer   | Green (0..255) | 0..1 |  
-| 4 |      float | integer   | Blue (0..255) | 0..1 |
-| 4 |      float | integer   | Unknown const | 1 |
+| №   | Length   | Type  | 3Ds Max type | Description      | Value | 
+| :--- | :------- | :---- | :---  | :--------------- | :---- | 
+| **1** | 4 |      float | integer  | Red (0..255) | 0..1 |
+| **2** | 4 |      float | integer   | Green (0..255) | 0..1 |  
+| **3** | 4 |      float | integer   | Blue (0..255) | 0..1 |
+| **4** | 4 |      float | integer   | Unknown const | 1 |
 
 The sections is ends with the unknown constant equal 0.
 
@@ -340,14 +340,14 @@ The sections is ends with the unknown constant equal 0.
 EndModel signature is 13 bytes long.
 
 ##### Table 26. Color map array
-| Length | Description                                      | 
-| :----: | :----------------------------------------------: | 
-| 4      | EndModel signature length. Equal to 9.           | |
-| 9      | EndModel signature: always equal to 'EndModel'.  | |
+| №     | Length | Description                                      | 
+| :--- | :----: | :----------------------------------------------: | 
+| **1** | 4      | EndModel signature length. Equal to 9.           | |
+| **2** | 9      | EndModel signature: always equal to 'EndModel'.  | |
 
 ### Bones section
 
-##### Table 27. GeometryList section structure
+##### Table 27. Bones section structure
 | №     | Section                  | Links |
 | :---- | :----------------------- |  :-- | 
 | **1** | Header | see [Table 28](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-28-bones-array-structure)  |    
@@ -355,96 +355,94 @@ EndModel signature is 13 bytes long.
 | **3** | Weight table      | see [Table 30](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-30-weight-table-structure) |
 
 ##### Table 28. Header
-| Length   | Type    | Description                                        | Value           |
-| :------- | :----   | :------------------------------------------------- | :-------------- |
-| 4 |  integer |  ID | 37 |
-| 4 |  integer|  Version string length | 8  |
-| variable  | string |  Version string | "Version."  |
-| 4 |  integer |  Version value | 5 |
-| 4 |  integer | Bone name string length |  |  
-| | string |  Bone name string | see [Table 29](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-29-default-bones-names)   | 
+| №     | Length   | Type    | Description                                        | Value           |
+| :---- | :------- | :----   | :------------------------------------------------- | :-------------- |
+| **1** | 4 |  integer |  ID | 37 |
+| **2** | 4 |  integer|  Version string length | 8  |
+| **3** |   | string |  Version string | "Version."  |
+| **4** | 4 |  integer |  Version value | 5 |
+| **5** | 4 |  integer | Bone name string length |  |  
+| **6** | | string |  Bone name string | see [Table 29](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-29-default-bones-names)   | 
 
 ##### Table 29. Default bones names
-| №   | Name    | 
+| **№ **  | Name    | 
 | :------- | :----   | 
-| 1 |  SpineRoot | 
-| 2 |  SpineLow | 
-| 3 |  SpineMid | 
-| 4 |  SpineTop | 
-| 5 |  Neck2 | 
-| 6 |  Neck | 
-| 7 |  RBicep | 
-| 8 |  Head | 
-| 9 |  RForearm | 
-| 10 |  RHand | 
-| 11 |  LBicep | 
-| 12 |  LForearm | 
-| 13 |  LHand | 
-| 14 |  RThigh | 
-| 15 |  RCalf | 
-| 16 |  RFoot | 
-| 17 |  RToe | 
-| 18 |  LThigh | 
-| 19 |  LCalf | 
-| 20 |  LFoot | 
-| 21 |  LToe |  
+| **1** |  SpineRoot | 
+| **2** |  SpineLow | 
+| **3** |  SpineMid | 
+| **4** |  SpineTop | 
+| **5** |  Neck2 | 
+| **6** |  Neck | 
+| **7** |  RBicep | 
+| **8** |  Head | 
+| **9** |  RForearm | 
+| **10** |  RHand | 
+| **11** |  LBicep | 
+| **12** |  LForearm | 
+| **13** |  LHand | 
+| **14** |  RThigh | 
+| **15** |  RCalf | 
+| **16** |  RFoot | 
+| **17** |  RToe | 
+| **18** |  LThigh | 
+| **19** |  LCalf | 
+| **20** |  LFoot | 
+| **21** |  LToe |  
 
 **Bones array** is an array, repeated for the Bones count (21). It contains information about animation bones. It is as follows:
 
 ##### Table 30. Bones array structure
 
-| Length   | Type    | Description                                        | Value           |
-| :------- | :----   | :------------------------------------------------- | :-------------- |
+| №   | Length   | Type    | Description                                        | Value           |
+| :--- | :------- | :----   | :------------------------------------------------- | :-------------- |
 | **Position coordinates (x,y,z)** |
-| 4 |  float |  X |  |
-| 4 |  float |  Y |  |
-| 4 |  float |  Z |  |
+| **1** | 4 |  float |  X |  |
+| **2** | 4 |  float |  Y |  |
+| **3** | 4 |  float |  Z |  |
 | **Rotation coordinates (quats)** |
-| 4 |  float |  X |  |
-| 4 |  float |  Y |  |
-| 4 |  float |  Z |  |
-| 4 |  float |  Angle |  | 
-| 4 | integer | Unknown constant | 0 |
-| 4 | integer | Bone connections | 0..3 |
+| **1** | 4 |  float |  X |  |
+| **2** | 4 |  float |  Y |  |
+| **3** | 4 |  float |  Z |  |
+| **4** | 4 |  float |  Angle |  | 
+| **1** | 4 | integer | Unknown constant | 0 |
+| **2** | 4 | integer | Bone connections | 0..3 |
 
 **Weight table** contains information about character model vertexes weights. It is as follows:
 
 ##### Table 31. Weight table structure
-| Length   | Type    | Description                                        | Links |           
-| :------- | :----   | :------------------------------------------------- | :-- |
-| 4 | | Header  | see [Table 32](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-32-header)  |
-| 4 | integer |  Vertexes count | |  
-| 4 | array | Weights array | see [Table 33](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-33-vertex-weights-array)  |
-
-**Bones array** is an array, repeated for the Bones count (21). It contains information about animation bones. It is as follows:
+| **№** | Length   | Type    | Description                                        | Links |           
+| :-- | :------- | :----   | :------------------------------------------------- | :-- |
+| **1** | 4 | | Header  | see [Table 32](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-32-header)  |
+| **2** | 4 | integer |  Vertexes count | see [Table 33](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-33-vertex-weights-array) |  
+| **3** | 4 | array | Weights array | see [Table 33](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-33-vertex-weights-array)  |
 
 ##### Table 32. Header
-| Length   | Type    | Description                 | Value           |
-| :------- | :----   | :-------------------------- | :-------------- |
-| 4 |  integer |  String length |  
-| | string | Modifier name string |  
-| 4 |  integer |  Unknown constant | 1 |
-| 4 |  integer |  Body name string length | 
-| | string |  Body name string | 
+| **№** | Length   | Type    | Description                 | Value           |
+| :-- | :------- | :----   | :-------------------------- | :-------------- |
+| **1** | 4 |  integer |  String length |  
+| **2** | | string | Modifier name string |  
+| **3** | 4 |  integer |  Unknown constant | 1 |
+| **4** | 4 |  integer |  Body name string length | 
+| **5** | | string |  Body name string | 
+
+**Vertex weights array** is an array, repeated for the Vertexes count. It is as follows:
 
 ##### Table 33. Vertex weights array
-| Length   | Type    | Description                  | 
-| :------- | :----   | :--------------------------- | 
-| 4 |  integer |  Vertexes Count | 
-| **Vertex weight array repeated for the Vertexes Count** |
-| 4 |  integer |  Vertex Index |
-| 4 |  integer |  Bones Count |
+| **№** | Length   | Type    | Description                  | 
+| :-- | :------- | :----   | :--------------------------- | 
+| **1** | 4 |  integer |  Vertex Index |
+| **2** | 4 |  integer |  Bones Count |
 | **if BonesCount > 0 then there is an array, repeated for the Bones Count**  |
-| 4 |  integer |  Bone name string length |  
-| | string |  Bone name string |  
-| 4 |  float |  Weight |
+| **1** | 4 |  integer |  Bone name string length |  
+| **2** | | string |  Bone name string |  
+| **3** | 4 |  float |  Weight |
 
 ## EndModel Signature
 
 EndModel signature is 13 bytes long.
 
 ##### Table 34.
-| Length | Description                                       |
-| :----- | :------------------------------------------------ | 
-| 4      | EndModel signature length. Equal to 9.            | 
-| 9      | EndModel signature: always equal to 'EndModel'.   | 
+| **№** | Length | Description                                       |
+| :-- | :----- | :------------------------------------------------ | 
+| **1** | 4      | EndModel signature length. Equal to 9.            | 
+| **2** | 9      | EndModel signature: always equal to 'EndModel'.   | 
