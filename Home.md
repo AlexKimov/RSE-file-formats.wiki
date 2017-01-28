@@ -12,7 +12,7 @@ To get (download) the specification pages you can either:
 **3D model files**
 * [POB file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/POB-File-Format) | 70%
 * [QOB file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/QOB-File-Format) | **90%**
-* [CHR file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format) | **89%**
+* [CHR file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format) | **95%**
 
 **Level**
 
@@ -25,4 +25,4 @@ To get (download) the specification pages you can either:
 
 **Texture files**
 
-* [RSB file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format) | **90%**
+* [RSB file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format) | **95%**
