@@ -44,10 +44,10 @@ The **CHR** file format is divided into two major sections and two signatures as
 | №     | Section                   | Description                        | Links | 
 | :---- | :------------------------ | :--------------------------------- | :-- |   
 | **1** | File Header (signature )  | File header                        | see [Table 2](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-2-file-header-structure)|
-| **2** | MaterialList Section      | Materials and textures information | see [Table ](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#) |
-| **3** | GeometryList Section      | Geometry objects data              | see [Table ](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#) | 
-| **3** | Bones Section            | Animations data             | see [Table ](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#) |
-| **4** | EndCHR signature          |                                    | see [Table ](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#) |
+| **2** | MaterialList Section      | Materials and textures information | see [Table 3](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-3-materiallist-section-structure) |
+| **3** | GeometryList Section      | Geometry objects data              | see [Table 13](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-13-geometrylist-section-structure) | 
+| **3** | Bones Section            | Animations data             | see [Table 27](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-27-bones-section-structure) |
+| **4** | EndCHR signature          |                                    | see [Table 34](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-34) |
 
 ##### Notes
 > The file header has a fixed length; the other three sections are variable in length.
