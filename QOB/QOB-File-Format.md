@@ -28,13 +28,13 @@
 
 
 ## Introduction
-This document describes the structure of the *QOB file format* used by the **GRE**. **GR** game's **QOB** files are stored in "Model" folder and has an extension of ".qob". 
+This document describes the structure of the *QOB file format* used by the **GRE**. **GR** game **QOB** files are stored in "Model" folder and has an extension of ".qob". 
 
 ## Overview
-The **QOB** file contains the information about simple and static in-game 3D objects: guns and equipment, grass, some effects (muzle flash, rain drops) and other. This includes information about materials, textures, 3d geometry, and additional data for a game engine, such as helper points position. The **QOB** files can store only one game object, which will be named as a filename in game. You can create **QOB** files with an official developer plugin for 3DS MAX 3-5 version. 
+The **QOB** file contains the information about simple and static in-game 3D objects: guns and equipment, grass, some effects (muzle flash, rain drops) and other. This includes information about materials, textures, 3d geometry, and additional data for a game engine, such as helper points position. The **QOB** files can store only one game object, which will be named as a filename in game. You can create **QOB** files with an official developer plugin for 3DS MAX 3..5 version. 
 
 ##### Notes
-> Despite they are similar, there is a difference between **POB** and **QOB** file types. **QOB** files doesn't support object tagging and animation.
+> **QOB** files doesn't contain object's animation data.
 
 ### Overall file structure
 
@@ -46,7 +46,7 @@ The **QOB** file format is divided into two major sections and two signatures as
 | **1** | File Header (signature )  | File header                        | 
 | **2** | MaterialList Section      | Materials and textures information |
 | **3** | GeometryList Section      | Geometry objects data              | 
-| **3** | Points Section            | Geometry objects data              | 
+| **3** | Points Section            | Points data              | 
 | **4** | EndQOB signature          |                                    |
 
 ##### Notes
@@ -69,22 +69,24 @@ The **QOB** file header is 15 bytes long.
 
 ### MaterialList section 
 
-##### Table 4. MaterialList section structure
-| №     | Section                  | Description         | 
-| :---- | :----------------------- | :------------------ |    
-| **1** | Header                   |                     |
-| **2** | Materials subsection     | Object materials    | 
-| **3** | Textures subsection      | Object textures     | 
+The MaterialList section contains information about object's materials and textures.
+
+##### Table 3. MaterialList section structure
+| №     | Section                  | Description         |  Links | 
+| :---- | :----------------------- | :------------------ | :-- |    
+| **1** | Header                   |                     | see [Table 4](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-4-materiallist-header) |
+| **2** | Materials subsection     | Object materials    | see [Materials](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#1.1-materials-subsection) |
+| **3** | Textures subsection      | Object textures     | see [Textures](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#1.2-textures-subsection) |
 
 #### MaterialList section header
 
 MaterialList section header is 41 bytes long. It is structured as follows:
 
-##### Table 3. MaterialList section structure
+##### Table 4. MaterialList header
 | Length | Type    | Description                                        | Value           |
 | :----- | :----   | :------------------------------------------------- | :-------------- |
 | 4      | integer | MaterialList section size.                         | variable        |
-| 4      | integer | Unknown value.                                     | 8               | 
+| 4      | integer | ID                                     | 8               | 
 | 4      | integer | "Version." string length. Equal to 8.              | 8               |
 | 8      | string  | "Version." string.                                 | "Version."      | 
 | 4      | integer | Version value.                                     | 3                | 
@@ -93,292 +95,291 @@ MaterialList section header is 41 bytes long. It is structured as follows:
 
 #### 1.1 Materials subsection
 
-##### Table 4. Materials subsection structure
-| Length   | Type    | Description                   | 
-| :------- | :----   | :---------------------------- | 
-| 4        | integer | Materials Count        | 
-| variable | array   | Materials Array        | 
+##### Table 5. Materials subsection structure
+| Length   | Type    | Description                   | Links |
+| :------- | :----   | :---------------------------- | :--- | 
+| 4        | integer | Materials Count        | |
+| variable | array   | Materials Array        | see [Table 6](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-6-materials-array) |
 
 Materials Array is an array, repeated for the Object materials count. It is as follows:
 
-##### Table 5. Materials Array
-| Section             | 
-| :------------------ | 
-| Header              | 
-| Material properties | 
+##### Table 6. Materials Array
+| Section             | Links |
+| :------------------ | :--- | 
+| Header              | see [Table 7](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-7-header) |
+| Material properties | see [Table 8](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-8-material-properties) |
 
 Materials Array Header is variable in length. It is structured as follows: 
 
-##### Table 6. Header
+##### Table 7. Header
 | Length   | Type    | Description                                        | Value           |
 | :------- | :----   | :------------------------------------------------- | :-------------- |
 | 4        | integer | Section size.                                      |                 |
-| 4        | integer | Unknown value.                                     | 8                | 
+| 4        | integer | ID value.                                     | 8                | 
 | 4        | integer | "Version." string length. Equal to 8.              | 8               |
 | 8        | string  | "Version." string.                                 | "Version."      | 
 | 4        | integer | Version value.                                     | 3                | 
 | 4        | integer | Material Name string length.                       |                 |
 | variable | string  | Material Name string.                              |                 | 
 
-Material properties subsection contains information about material from 3Ds Max.
-
-##### Table 7. Material properties
-| Length | Type    | Description                                        | Value |
-| :----- | :----   | :------------------------------------------------- | :---- |
-| 4      | float   | Opacity                                            |  0..1  |
-| 4      | float   | Faceted                                            | 0 - on, 3 - unset  |
-| Ambient Color Map                                                     | 0..1  |
-| 4      | float   | Red                                                | 0..1   | 
-| 4      | float   | Green                                              | 0..1   | 
-| 4      | float   | Blue                                               | 0..1   | 
-| 4      | integer      | Unknown Value                                 | 1  |  
-| Diffuse Color Map                                                     | 0..1   | 
-| 4      | float   | Red                                                | 0..1   | 
-| 4      | float   | Green                                              | 0..1    | 
-| 4      | float   | Blue                                               | 0..1   | 
-| 4      | integer      | Unknown Value                                 | 1  |    
-| Specular Color Map                                                    | 0..1   |
-| 4      | float   | Red                                                | 0..1   | 
-| 4      | float   | Green                                              | 0..1   | 
-| 4      | float   | Blue                                               | 0..1   | 
-| 4      | MN      | Unknown Value                                      | 1  |   
-| 4      | integer | Specular level                                     |   |
-| 1      | byte  | 2-Side                                               | 0, 1 - on  |
+##### Table 8. Material properties
+| Length | Type    | 3dsMax type | Description                                        | Value |
+| :----- | :----   | :-- | :------------------------------------------------- | :---- |
+| 4      | float   | integer | Opacity (0-100)                                           |  0..1  |
+| 4      | integer   | integer |  Faceted                                           | 0 - on, 3 - unset  |
+| **Ambient Color Map values**                                                     | 0..1  |
+| 4      | float   | integer |  Red (0-255)                                               | 0..1   | 
+| 4      | float   | integer |  Green (0-255)                                                | 0..1   | 
+| 4      | float   | integer |  Blue (0-255)                                                  | 0..1   | 
+| 4      | float   |       | Unknown constant                                   | 1  |  
+| **Diffuse Color Map values**                                                     | 0..1   | 
+| 4      | float   | integer |  Red (0-255)                                                  | 0..1   | 
+| 4      | float   | integer  |  Green (0-255)                                                | 0..1    | 
+| 4      | float   | integer  |  Blue (0-255)                                                  | 0..1   | 
+| 4      | float   |  |     | Unknown constant                                    | 1  |    
+| **Specular Color Map values**                                                    | 0..1   |
+| 4      | float   | integer |  Red  (0-255)                                               | 0..1   | 
+| 4      | float   | integer |  Green (0-255)                                              | 0..1   | 
+| 4      | float   | integer |  Blue (0-255)                                               | 0..1   | 
+| 4      | float |  |  Unknown constant                                       | 1  |   
+| 4      | float | integer |  Specular level                                     | 0..1  |
+| 1      | integer  | integer |  2-Side                                               | 0 - off, 1 - on  |
 
 #### 1.2 Textures subsection
 
-##### Table 8. Textures subsection structure
-| Length   | Type    | Description                | 
-| :------- | :----   | :------------------------- | 
-| 4        | integer | Textures count      | 
-| variable | array   | Textures Array List | 
+##### Table 9. Textures subsection structure
+| Length   | Type    | Description                | Links |
+| :------- | :----   | :------------------------- | :--- |
+| 4        | integer | Textures count      |  |
+| variable | array   | Textures Array List | see [Table ](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-10-textures-array) |
 
-Textures Array is a array, repeated for the Object textures count. It is as follows:
+Textures Array is an array, repeated for the Object textures count. It is as follows:
 
-##### Table 9. Textures Array
-| Size | Section             | 
-| :--  | :------------------ | 
-|      | Header              |
-| 12   | Texture properties  | 
+##### Table 10. Textures Array
+| Section             | Links |
+| :------------------ | :--- |
+| Header              | see [Table 11](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-11-header) |
+| Texture properties  | see [Table 12](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-12-texture-properties) |
 
 Textures Array Header is variable in length. It is structured as follows: 
 
-##### Table 10. Header
+##### Table 11. Header
 | Length   | Type    | Description                                        | Value        |
 | :------- | :----   | :------------------------------------------------- | :----------- |
 | 4        | integer | Section size.                                      |              |
-| 4        | integer | Unknown value.                                     | 38             | 
+| 4        | integer | ID                                     | 38             | 
 | 4        | integer | "Version." string length. Equal to 8.              | 8            |
 | 8        | string  | "Version." string.                                 | "Version."   | 
 | 4        | integer | Version value.                                     |  2            | 
 | 4        | integer | Texture Name string length.                        |              |
 | variable | string  | Texture Name string.                               |              | 
 
-Textures properties subsection contains information about texture from 3Ds Max.
-
-##### Table 11. Texture properties
-| Length   | Type    | Description                    | |
-| :-----   | :----   | :----------------------------- | :-- |
-| 1        | byte    |  Unknown value.                | 0  |
-| Texture filename                                    |  |
-| 4        | integer | Length of the filename string. |   |
-| variable | string  | Texture filename.              |  | 
-| 4        | integer | Advanced transparency type.    | 0 - subtractive, 2 - additive, 3 - filter |
-| 4        | integer | Tiled                          | 1 - u tiled only, 2 - v tiled only, 3 - none |                                                 
-| 4        | float   | Self-illumination              | 0..1  | 
+##### Table 12. Texture properties
+| Length   | Type    | 3Ds Max type |  Description                    | Value |
+| :-----   | :----   | :--- | :----------------------------- | :-- |
+| 1        | byte    | |  Unknown const.                | 0  |
+| 4        | integer | | Length of the filename string. |   |
+| variable | string  | | Texture filename.              |  | 
+| 4        | integer | integer | Advanced transparency type.    | 0 - subtractive, 2 - additive, 3 - filter |
+| 4        | integer | integer | Tiled                          | 1 - u tiled only, 2 - v tiled only, 3 - none |                                                 
+| 4        | float   | integer | Self-illumination (0-100)             | 0..1  | 
 
 ### GeometryList section 
 
-##### Table 12. GeometryList section structure
-| №     | Section                  | Description                 | 
-| :---- | :----------------------- | :-------------------------- |    
-| **1** | Header                   |                             |
-| **1** | Object Count             |                             |
-| **2** | Geometry data array      |                 | 
+##### Table 13. GeometryList section structure
+| №     | Type    | Section                  | Links | 
+| :---- | :-- | :-----------------------  | :-- |   
+| **1** |  | Header                   | see [Table 13](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-13-geometrylist-section-header) |
+| **2** | integer | Object Count          |  |
+| **3** | array  | Objects array    | see [Table 14](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-14-objects-array-structure) |
 
 #### GeometryList section header
 
 GeometryList section header is 41 bytes long.
 
-##### Table 13. GeometryList section header
+##### Table 14. GeometryList section header
 | Length | Type    | Description                                         | Value         |
 | :----- | :------ | :-------------------------------------------------- | :------------ |
 | 4      | integer | GeometryList section size.                          |               |
-| 4      | integer | Unknown value.                                      | 7               |
+| 4      | integer | ID                                      | 7               |
 | 4      | integer | "Version." string length. Equal to 8.               | 8             |
 | 8      | string  | "Version." string.                                  | Version.      |
 | 4      | integer | Version value.                                      | 1              |
 | 4      | integer | "GeometryList." string length. Equal to 11.         | 11            |
 | 13     | string  | "GeometryList." string.                             | GeometryList. |
 
-Object array is an array, repeated for the Object count. It contains information about verticies coordinates, texture coordinates, face and texture indexes, normals and color map. *Object itself it is a group of separate objects stored in an array.*
+Objects array is an array, repeated for the Object count. It contains information about verticies coordinates, texture coordinates, face and texture indexes, normals and texture color map. *Object itself it is a group of separated 3d models stored in an array.*
 
-It is as follows:
-
-##### Table 15. Object array structure
-| Length   | Type    | Description                | 
-| :------- | :----   | :------------------------- | 
-| variable |         | Header                     | 
-| 4        | integer | Unknown value              | 
-| Object verticies                                | 
-| 4        | integer | Vertex Count               |
-| variable | array   | Vertex array               |
-| Coordinates, normals, indexes, color map data    |
-| 4        | integer | Objects Count        | 
-| variable | array   | Objects data array | 
+##### Table 15. Objects array structure
+| Length   | Type    | Description                | Links |
+| :------- | :----   | :------------------------- | :-- |
+| variable |         | Header                     | see [Table 16](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-16-header) | 
+| 2        | integer | Unknown const           | 0  |
+| 4        | integer | Vertex Count               |  |
+| variable | array   | Vertex array               | see [Table 17](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-17-vertex-array-structure) |
+| 4        | integer | 3D models count        |  | 
+| variable | array   | Models array | see [Table 18](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-18-objects-data-array-structure) | 
 
 ##### Table 16. Header
 | Length   | Type    | Description                                        | Value           |
 | :------- | :----   | :------------------------------------------------- | :-------------- |
 | 4        | integer | Section size.                                      |                 |
-| 4        | integer | Unknown value.                                     | 4                | 
-| 4        | integer | "Version." string length. Equal to 8.              | 8               |
+| 4        | integer | ID.                                     | 4                | 
+| 4        | integer | "Version." string length.            | 8               |
 | 8        | string  | "Version." string.                                 | "Version."      | 
 | 4        | integer | Version value.                                     | 8                | 
 | 4        | integer | Object Name string length.                         |                 |
 | variable | string  | Object Name string.                                |                 |
 
-Vertex array is an array, repeated for the Vertex Count. It contains information about verticies coordinates. 
+*Vertex array* is an array, repeated for the Vertex Count. It contains information about verticies coordinates. It is as follows:
 
-It is as follows:
+##### Table 17. Vertex array structure
+| Length | Type   | 3ds Max type | Description   |
+| :----- | :----  | :-- | :------------ | 
+| 4      | float  | float | X coordinate  |
+| 4      | float  | float | Y coordinate  |
+| 4      | float  | float | Z coordinate  |
 
-##### Table 17. Vertex array
-| Length | Type   | Description                                        |
-| :----- | :----  | :------------------------------------------------- | 
-| 4      | float  | X coordinate                                       |
-| 4      | float  | Y coordinate                                       |
-| 4      | float  | Z coordinate                                       |
+*Models array* is an array, repeated for the *3D models Count*. It contains information about texture coordinates, face and texture indexes, normals and color map. It is as follows:
 
-*Objects data array* is an array, repeated for the *Objects Count*. It contains information about texture coordinates, face and texture indexes, normals and color map.
+##### Table 18. Models array structure
+| Length   | Type    | 3ds Max type | Description                | Value        | Links |
+| :------- | :----   | :------ | :------------------------- | :----------- | :-- |
+| **Properties** | |
+| 1 | integer |  | Unknown const | 1 | |   
+| 1 | integer | integer | DetailedDarkmap | 0 - off, 1 - on | |   
+| 1 | integer | integer | DetailTexture | 0 - off, 1 - on |  |  
+| 4 | integer | integer | Index of a material | |   | 
+| 1 | integer | | isTextured | 0 - no, 1 - yes |  | 
+| **if isTextured > 0 then there is one more variable** |  |
+| 4 | integer | integer | Index of a texture | |  |
+| **if isTextured > 0 and DetailTexture > 0 there is one more variable** | 
+| 4 | integer | integer | Index of a DetailTexture | |  |  
+|**MAPs, If value is 4294967295 then it means empty value** | 
+| 4 | integer | integer | Unknown variable   |  |  | 
+| 4 | integer | integer | SelfIlluminationMap Index | |   | 
+| 4 | integer | integer | SpecularMap Index | |  |
+| 4 | integer | integer | BumpMap Index | |    |
+| 4 | integer | integer | ReflectionMap Index | |  |
+| 4 | integer | | MapCount | |  |
+| 4 | integer | integer | Faces Count | | |
+|  | array | | Normals1 | see [Table 19](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-19-normals1-array) | 
+|  | array | | Face indexes  | see [Table 20](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-20-face-indexes-array) |
+|  | array | | Texture indexes | see [Table 21](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-21-texture-indexes-array) | 
+| 4 | integer | integer | Vertex Count | | 
+| 4 | integer | integer | Texture Count | | 
+|  | array | | Normals2 | see [Table 22](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-22-normals2-array) |  
+| If Texture Count > 0 then there is an array of the Texture coordinates |
+|  | array | |  Texture coordinates | see [Table 23](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-23-texture-coordinates-array) | 
+|  | array | |  Color map | see [Table 24](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-24-color-map-array) | 
 
-It is as follows:
+**Normals1 array** is an array, repeated for the *Face Count*. It contains information about normals coordinates. 
 
-##### Table 18. Objects data array
-| Length   | Type    | Description                                        | Value        |
-| :------- | :----   | :------------------------------------------------- | :----------- |
-| **Properties** |
-| 1 | byte | Unknown variable | 1 |   
-| 1 | byte | DetailedDarkmap | 0, 1 |   
-| 1 | byte | DetailTexture | 0, 1 |   
-| 4 | integer | MaterialIndex | |   
-| 1 | byte | isTextured | 0, 1 |  
-| **if isTextured > 0 one more vars** | 
-| 4 | integer | TextureIndex | | 
-| **if (DetailTexture > 0) two more vars** | 
-| 4 | integer | DetailTextureIndex | |   
-| 4 | integer | Unknown variable   | 1 | 
-|** MAP** |  
-| 4 | integer | SelfIlluminationMap Index | |   
-| 4 | integer | SpecularMap Index | | 
-| 4 | integer | BumpMap Index | |   
-| 4 | integer | ReflectionMap Index | | 
-| 4 | integer | MapCount | | 
-|  |
-| 4 | integer | Face Count | |
-|  | array | Normals1 | | 
-|  | array | Face indexes  | |
-|  | array | Texture indexes | | 
-| 4 | integer | Vertex Count | | 
-| 4 | integer | Texture Count | | 
-|  | array | Normals2 | |  
-| If TextureCount > 0 adding Texture coordinates |
-|  | array | Texture coordinates | | 
-|  | array | Color map | | 
+##### Table 19. Normals1 array
+| Length   | 3ds Max type | Type    | Description                                        | 
+| :------- | :--- | :----   | :------------------------------------------------- |
+| 4 |      float | float  | X coordinate |
+| 4 |      float | float  | Y coordinate |
+| 4 |      float | float  | Z coordinate |
+| 4 |      float | float  | Distance from model origin to face, sign defines direction of normal vector |
 
-**Normals1** array is an array, repeated for the *Face Count*. It contains information about normals coordinates. 
+**Face indexes array** is an array, repeated for the *Face Count*. It contains information about face indexes of a *triangle polygon*. 
 
-##### Table 18. Normals1 array
-| Length   | Type    | Description                                        | 
-| :------- | :----   | :------------------------------------------------- |
-| 4 |      float    | X |
-| 4 |      float    | Y |
-| 4 |      float    | Z |
-| 4 |      float    | Distance from object origin to face, sign defines direction of normal vector |
+##### Table 20. Face indexes array
+| Length   | 3ds Max type | Type    | Description                                        | 
+| :------- | :---- | :----   | :------------------------------------------------- |
+| 2 | integer | integer | First point index |
+| 2 | integer | integer  | Second point index |
+| 2 | integer | integer | Third point index |
 
-**Face indexes** array is an array, repeated for the *Face Count*. It contains information about face indexes of a *triangle polygon*. 
+**Texture indexes array** is an array, repeated for the *Face Count*. It contains information about texture indexes of a *triangle polygon*.  
 
-##### Table 18. Face indexes array
-| Length   | Type    | Description                                        | 
-| :------- | :----   | :------------------------------------------------- |
-| 2 | integer | First point index |
-| 2 | integer | Second point index |
-| 2 | integer | Third point index |
+##### Table 21. Texture indexes array
+| Length   | 3ds Max type | Type    | Description                                        | 
+| :------- | :---- | :----   | :------------------------------------------------- | 
+| 2 | integer | integer  | First point index |
+| 2 | integer | integer  | Second point index |
+| 2 | integer | integer  | Third point index |
 
-**Texture indexes** array is an array, repeated for the *Face Count*. It contains information about texture indexes of a *triangle polygon*.  
+**???** **Normals2 array** is an array, repeated for the *Vertex Count*. It is another array that contains information about normals coordinates. 
 
-##### Table 18. Texture indexes array
-| Length   | Type    | Description                                        | 
-| :------- | :----   | :------------------------------------------------- | 
-| 2 | integer | First point index |
-| 2 | integer | Second point index |
-| 2 | integer | Third point index |
+##### Table 22. Normals2 array
+| Length   | 3ds Max type | Type    | Description                                        | 
+| :------- | :--- | :----   | :------------------------------------------------- | 
+| 4 |      float | float   | X |
+| 4 |      float | float    | Y |
+| 4 |      float | float    | Z |
 
-**???** **Normals2** array is an array, repeated for the *Vertex Count*. It contains information about normals coordinates. 
+**Texture coordinates array** is an array, repeated for the *(Vertex Count)\*(TextureCount)*. It contains information about Texture coordinates. 
 
-##### Table 18. Normals2 array
-| Length   | Type    | Description                                        | 
-| :------- | :----   | :------------------------------------------------- | 
-| 4 |      float    | X |
-| 4 |      float    | Y |
-| 4 |      float    | Z |
+##### Table 23. Texture coordinates array
+| Length   | 3ds Max type |Type    | Description                                        | 
+| :------- | :-- | :----   | :------------------------------------------------- | 
+| 4 |      float |      float    | U |
+| 4 |      float |      float    | V |
 
-**Texture coordinates** array is an array, repeated for the *(Vertex Count)\*(TextureCount)*. It contains information about Texture coordinates. 
+**Color map array** is an array, repeated for the *Vertex Count*. It contains information about color map, which applied on a faces without a texture assigned. 
 
-##### Table 18. Texture coordinates array
-| Length   | Type    | Description                                        | 
-| :------- | :----   | :------------------------------------------------- | 
-| 4 |      float    | U |
-| 4 |      float    | V |
-
-**Color map** array is an array, repeated for the *Vertex Count*. It contains information about faces (without a texture) color map. 
-
-##### Table 18. Color map array
-| Length   | Type    | Description                                        | 
-| :------- | :----   | :------------------------------------------------- | 
-| 4 |      float    | Red |
-| 4 |      float    | Green |  
-| 4 |      float    | Blue |
-| 4 |      float    | Unknown variable |
+##### Table 24. Color map array
+| №   | Length   | Type  | 3Ds Max type | Description      | Value | 
+| :--- | :------- | :---- | :---  | :--------------- | :---- | 
+| **1** | 4 |      float | integer  | Red (0..255) | 0..1 |
+| **2** | 4 |      float | integer   | Green (0..255) | 0..1 |  
+| **3** | 4 |      float | integer   | Blue (0..255) | 0..1 |
+| **4** | 4 |      float | integer   | Unknown const | 1 |
           
 ### Points section
 
-##### Table 19. Points section structure
+##### Table 2. Points section structure
 
-The last section contains information about tagging points using by the GRE. 
+The last section contains information about tagging points using by the **GRE**. 
 
-| Length   | Type    | Description                | 
-| :------- | :------ | :------------------------- |
-| 4 |  float | Points Count | 
-|  |   array | Points Array                     | 
+##### Table 25. Points Array
+| №   | Length   | Type    | Description                | 
+| :--- | :------- | :------ | :------------------------- |
+| **1** | 4 |  float | Points Count | 
+| **2** |  |   array | Points Array                     | 
 
-Transformation matrix is the same one from 3ds Max. Points Array is an array, repeated for the Points Count.
+**Points Array** is an array of the *3ds Max* object's transformation matrices, repeated for the *Points Count*.
 
-##### Table 20. Transformation matrix
+##### Table 26. Points Array
+| №   | Length   | Type    | Description                | 
+| :--- | :------- | :------ | :------------------------- |
+| **1** | 4  | integer | Point name length |
+| **2** |   | string | Point name |
+| **X Axis** |
+| **1** | 4  | float | X |
+| **2** | 4  | float | y |
+| **3** | 4  | float | z |
+| **Y Axis** |
+| **1** | 4  | float | X |
+| **2** | 4  | float | y |
+| **3** | 4  | float | z |
+| **Z Axis** |
+| **1** | 4  | float | X |
+| **2** | 4  | float | y |
+| **3** | 4  | float | z |
+| **Position coordinates (x,y,z)** |
+| **1** | 4  | float | X |
+| **2** | 4  | float | y |
+| **3** | 4  | float | z |
 
-| Length   | Type    | Description                | 
-| :------- | :------ | :------------------------- |
-| X Axis |
-| 4  | float | X |
-| 4  | float | y |
-| 4  | float | z |
-| Y Axis |
-| 4  | float | X |
-| 4  | float | y |
-| 4  | float | z |
-| Z Axis |
-| 4  | float | X |
-| 4  | float | y |
-| 4  | float | z |
-| Position |
-| 4  | float | X |
-| 4  | float | y |
-| 4  | float | z |
+##### Table 27. Points names
+| №   | Name | Description |
+| :--- | :---- | :---- |
+| **1** | RightHandPoint | Character right wrist point |
+| **2** | LeftHandPoint  | Character left wrist point |
+| **3** | MuzzleFlashPoint | Muzzle of the gun point |
+| **4** | BackBlastPoint | Rocket launcher back blast point |
+| **5** | BrassEjectionPoint | Brass fly out point |
+| **5** | HolsterPoint | Gun position on the back of the Character |
         
 ### EndQOB
 
 EndQOB signature is 13 bytes long.
 
-| Length | Description                                       |
-| :----- | :------------------------------------------------ | 
-| 4      | EndQOB signature length. Equal to 7.            | 
-| 7      | EndQOB signature: always equal to 'EndQOB.'.   | 
+##### Table 28.
+| №  | Length | Description                                       |
+| :---| :----- | :------------------------------------------------ | 
+| **1** | 4      | EndQOB signature length. Equal to 7.            | 
+| **2** | 7      | EndQOB signature: always equal to 'EndQOB.'.   | 
