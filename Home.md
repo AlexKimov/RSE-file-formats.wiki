@@ -9,7 +9,7 @@ To get (download) the specification pages you can either:
 * (not available) Click on the "**Download ZIP**" button (above, on the right) to get the zip archive of the latest version;
 
 ## Current progress
-##### 3D model files
+### 3D model files
 
 * POB file description | **95%**
 
@@ -23,13 +23,13 @@ To get (download) the specification pages you can either:
 
     **view:** [english](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format) | [русский](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/) 
 
-##### Level
+### Level
 
 * MAP file description | **89%** 
  
     **view:** [english](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/MAP-File-Format) | [русский](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/)
 
-##### Animation files
+### Animation files
 
 * ANM file description | **95%**
 
@@ -39,7 +39,7 @@ To get (download) the specification pages you can either:
 
     **view:** [english](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/BMF-File-Format) | [русский](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/)
 
-##### Texture files
+#### Texture files
 
 * RSB file description | **95%**
 
