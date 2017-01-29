@@ -212,32 +212,49 @@ Textures Array Header is variable in length. It is structured as follows:
 GeometryList section header is 41 bytes long.
 
 ##### Table 14. GeometryList section header
-| Length | Type    | Description                                         | Value         |
-| :----- | :------ | :-------------------------------------------------- | :------------ |
-| 4      | integer | GeometryList section size.                          |               |
-| 4      | integer | ID                                      | 7               |
-| 4      | integer | "Version." string length. Equal to 8.               | 8             |
-| 8      | string  | "Version." string.                                  | Version.      |
-| 4      | integer | Version value.                                      | 1              |
-| 4      | integer | "GeometryList." string length. Equal to 11.         | 11            |
-| 13     | string  | "GeometryList." string.                             | GeometryList. |
+| №     | Length | Type    | Description                                         | Value         |
+| :---| :----- | :------ | :-------------------------------------------------- | :------------ |
+| **1** | 4      | integer | GeometryList section size.                          |               |
+| **2** | 4      | integer | ID                                      | 7               |
+| **3** | 4      | integer | "Version." string length. Equal to 8.               | 8             |
+| **4** | 8      | string  | "Version." string.                                  | Version.      |
+| **5** | 4      | integer | Version value.                                      | 1              |
+| **6** | 4      | integer | "GeometryList." string length. Equal to 11.         | 11            |
+| **7** | 13     | string  | "GeometryList." string.                             | GeometryList. |
 
 Objects array is an array, repeated for the Object count. It contains information about verticies coordinates, texture coordinates, face and texture indexes, normals and texture color map. *Object itself it is a group of separated 3d models stored in an array.*
 
 ##### Table 15. Objects array structure
-| Length   | Type    | Description                | Links |
-| :------- | :----   | :------------------------- | :-- |
-| variable |         | Header                     | see [Table 16](#table-16-header) | 
-| 2        | integer | Unknown const           | 0  |
-| 4        | integer | Vertex Count               |  |
-| variable | array   | Vertex array               | see [Table 17](#table-17-vertex-array-structure) |
-| 4        | integer | 3D models count        |  | 
-| variable | array   | Models array | see [Table 18](#table-18-objects-data-array-structure) | 
-|  |  | Points subsection | see [Points](#points-subsection) | 
-|  |  | Collision objects subsection | see [Collisions](#collision-objects-subsection) | 
-|  |  | Polygons subsection | see [Polygons](#poligons-subsection) |
+| №    |  Description                | Links |
+| :--- | :------------------------- | :-- |
+| **1** | Section Header                     | see [Table 16](#table-16-section-header) | 
+| **2** | Object section Header                     | see [Table 16.1](#table-16.1-object-section-header) | 
+| **3** | Objects subsection           | see [Collisions](#table-15.1-objects-subsection-structure)   |
+| **4** | Points subsection | see [Points](#points-subsection) | 
+| **5** | Collision objects subsection | see [Collisions](#collision-objects-subsection) | 
+| **6** | Polygons subsection | see [Polygons](#poligons-subsection) |
 
-##### Table 16. Header
+##### Table 15.1 Objects subsection structure
+| №    | Length   | Type    | Description                                        | Links           |
+| :-- | :------- | :----   | :------------------------------------------------- | :-------------- |
+| **1** | Section Header    | see [Table 16](#table-16-header) | section substructure
+| **3** | 4        | integer | Vertex Count               |  |
+| **4** | variable | array   | Vertex array               | see [Table 17](#table-17-vertex-array-structure) |
+| **5** | 4        | integer | 3D models count        |  | 
+| **6** | variable | array   | Models array | see [Table 18](#table-18-objects-data-array-structure) | 
+
+##### Table 16. Section Header
+| Length   | Type    | Description                                        | Value           |
+| :------- | :----   | :------------------------------------------------- | :-------------- |
+| 4        | integer | Section size.                                      |                 |
+| 4        | integer | ID.                                     | 4                | 
+| 4        | integer | "Version." string length.            | 8               |
+| 8        | string  | "Version." string.                                 | "Version."      | 
+| 4        | integer | Version value.                                     | 8                | 
+| 4        | integer | Object Name string length.                         |                 |
+| variable | string  | Object Name string.                                |                 |
+
+##### Table 16.1 Object Section Header
 | Length   | Type    | Description                                        | Value           |
 | :------- | :----   | :------------------------------------------------- | :-------------- |
 | 4        | integer | Section size.                                      |                 |
