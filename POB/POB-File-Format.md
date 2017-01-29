@@ -20,12 +20,13 @@
 
 **3.**  [Sections](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/POB-File-Format#sections)
 
-  **3.1** [File Header](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/POB-File-Format#file-header) 
+&nbsp;&nbsp;**3.1** [File Header](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/POB-File-Format#file-header) 
 
-  **3.2** [MaterialList Section](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/POB-File-Format#materiallist-section) 
+&nbsp;&nbsp;**3.2** [MaterialList Section](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/POB-File-Format#materiallist-section) 
 
-  **3.3** [GeometryList Section](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/POB-File-Format#geometrylist-section)
+&nbsp;&nbsp;**3.3** [GeometryList Section](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/POB-File-Format#geometrylist-section)
 
+&nbsp;&nbsp;**3.4** [ObjectList Section](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/POB-File-Format#objectlist-section)
 
 ## Introduction
 This document describes the structure of the POB file format used by the **GRE** (Ghost Recon engine). **GR** (Ghost Recon) game **POB** files are stored in the "Model" folder and has an extension of ".pob". 
