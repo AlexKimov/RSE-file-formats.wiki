@@ -344,7 +344,7 @@ Objects array is an array, repeated for the Object count. It contains informatio
 #### Points subsection
 
 ##### Table 25. Points subsection structure
-| №   | Length   | Type  |  | Description      | Links | 
+| №   | Length   | Type   | Description      | Links | 
 | :--- | :------- | :----  | :--------------- | :-- | 
 | **1** | 4 |  integer | Points Count |  |
 | **2** |  |     array integer   | Point array | see [Table 26]() |
@@ -352,7 +352,7 @@ Objects array is an array, repeated for the Object count. It contains informatio
 **Points array** is an array, repeated for the *Points Count*. It contains information about tagged helper points (e.g. ^leftwheel#anchor will be leftwheelanchor in the file) grouped with the object. It is as follows:
 
 ##### Table 26. Points array
-| №   | Length   | Type  |  | Description      | Links | 
+| №   | Length   | Type  |  Description      | Links | 
 | :--- | :------- | :----  | :--------------- | :-- | 
 | **1** | 4 |  integer | Points Count |  |
 | **2** | 4 |      integer   | Point Name length |  |
@@ -361,7 +361,7 @@ Objects array is an array, repeated for the Object count. It contains informatio
 
 ##### Table 27. Points names format
 | №   | Name  | Name (in the file) | Description |
-| :--- | :------- | :--- |
+| :--- | :------- | :--- | :--- |
 | **1** | ^leftwheel#anchor | leftwheelanchor | left wheels point |
 | **2** | ^rightwheel#anchor | rightwheelanchor | right wheels point |
 | **3** | ^eject# | eject | eject point |
@@ -375,7 +375,7 @@ Objects array is an array, repeated for the Object count. It contains informatio
 #### Collision objects subsection
 
 ##### Table 28. Collision objects subsection structure
-| №   | Length   | Type  |  | Description      | Links | 
+| №   | Length   | Type  |   Description      | Links | 
 | :--- | :------- | :----  | :--------------- | :-- | 
 | **1** | 4 |  integer | Vertices Count |  |
 | **2** |  |  array | Vertices array | see [Table 29]() |
@@ -385,7 +385,7 @@ Objects array is an array, repeated for the Object count. It contains informatio
 **Vertices array** is an array, repeated for the *Vertices Count *.
 
 ##### Table 29. Vertices array
-| №   | Length   | Type  |  | Description      |  
+| №   | Length   | Type   | Description      |  
 | :--- | :------- | :----  | :--------------- |
 | **1** | 4 |      float  | X |
 | **2** | 4 |      float  | Y |
@@ -394,7 +394,7 @@ Objects array is an array, repeated for the Object count. It contains informatio
 **Normals array** is an array, repeated for the *Faces Count*.
 
 ##### Table 30. Normals array
-| №   | Length   | Type  |  | Description      |
+| №   | Length   | Type   | Description      |
 | :--- | :------- | :----  | :--------------- | 
 | **1** | 4 |      float  | X coordinate |
 | **2** | 4 |      float  | Y coordinate |
@@ -404,19 +404,21 @@ Objects array is an array, repeated for the Object count. It contains informatio
 #### Objects subsection
 
 ##### Table 31. Objects subsection structure
-| №   | Length   | Type  |  | Description      | Links | 
+| №   | Length   | Type   | Description      | Links | 
 | :--- | :------- | :----  | :--------------- | :-- | 
 | **1** | 4 |  integer | Objects Count |  |
 | **2** | 4 |  integer | Objects array, repeated for the *Objects Count*| see [Table 32]()  |
 
 ##### Table 32. Objects array structure
+| №   | Length   | Type   | Description      | Links | 
+| :--- | :------- | :----  | :--------------- | :-- | 
 | **1** | 4 |  integer | Polygons Count |  |
 | **2** | 4 |  integer | Polygons array, repeated for the *Polygons Count* | see [Table 33]() |
 | **3** | 4 |  integer | Objects Count |  |
 | **4** | 4 |  integer | non-rendered objects array, repeated for the Objects Count | see [Table 35]() |
 
 ##### Table 33. Polygons array
-| №   | Length   | Type  |  | Description      | Links | 
+| №   | Length   | Type  |  Description      | Links | 
 | :--- | :------- | :----  | :--------------- | :-- | 
 | **1** | 4 |  integer | Polygon Name Length |  |
 | **2** |  |  string | Polygon Name string |  |
@@ -458,14 +460,14 @@ Objects array is an array, repeated for the Object count. It contains informatio
 | **27** | BakedClay |
 
 ##### Table 35. non-rendered objects array structure
-| №   | Length   | Type  |  | Description      | Links | 
+| №   | Length   | Type    | Description      | Links | 
 | :--- | :------- | :----  | :--------------- | :-- |
 | **1** | 4 |  integer | Polygon properties |  see [Table 36]()  |
 | **1** | 4 |  integer | Face count |   |
 | **2** | 4 |  integer | Face indexes array, repeated for the Face count |  see [Table 37]()  |
 
 ##### Table 36. Polygon properties
-| №   | Length   | Type  |  | Description      | Links | 
+| №   | Length   | Type    | Description      | Links | 
 | :--- | :------- | :----  | :--------------- | :-- | 
 | **1** | 4 |  integer | Polygon Name Length |  |
 | **2** |  |  string | Polygon Name string |  |
@@ -476,7 +478,7 @@ Objects array is an array, repeated for the Object count. It contains informatio
 | **7** |  |   |  Surface property | see [Table 34]()  |
 
 ##### Table 37. Face indexes array
-| №   | Length   | Type  |  | Description      | 
+| №   | Length   | Type    | Description      | 
 | :--- | :------- | :----  | :--------------- |
 | **1** | 2 |  integer  | First point index |
 | **2** | 2 | integer  | Second point index |
@@ -487,6 +489,7 @@ Objects array is an array, repeated for the Object count. It contains informatio
 
 EndModel signature is 13 bytes long.
 
+##### Table 38
 | Length | Description                                      |
 | :----: | :----------------------------------------------: | 
 | 4      | EndModel signature length. Equal to 9.           | 
@@ -494,7 +497,7 @@ EndModel signature is 13 bytes long.
 
 ### 3. ObjectList section 
 
-##### Table 38. ObjectList section structure
+##### Table 39. ObjectList section structure
 | №     | Length | Type | Section                  | Description         | 
 | :---- | :-- | :-- | :----------------------- | :------------------ |    
 | **1** | |    | Header                   |                     |
