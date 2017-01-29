@@ -61,12 +61,12 @@ The **POB** file format is divided into four major sections and three signatures
 The fist file section contains the basic file properties. The POB header is 21 bytes long.
 
 ##### Table 2. File header structure
-| Length | Type     | Description                                  | Value       |
-| :----- | :--      | :------------------------------------------- | :---------- |
-| 4      | integer  | File signature length. Equal to 9.           | 9           |
-| 9      | string   | File signature: always equal to 'BeginPOB.'. | "BeginPOB." |
-| 4      | datetime | File creation date.                          | variable    |
-| 4      | datetime | File modified date.                          | variable    |
+| №  | Length | Type     | Description                                  | Value       |
+| :--- | :----- | :--      | :------------------------------------------- | :---------- |
+| **1** | 4      | integer  | File signature length. Equal to 9.           | 9           |
+| **2** | 9      | string   | File signature: always equal to 'BeginPOB.'. | "BeginPOB." |
+| **3** | 4      | datetime | File creation date.                          | variable    |
+| **4** | 4      | datetime | File modified date.                          | variable    |
 
 ##### Notes
 > The file signature is unique file identifier helps game engine to auto-detect the file type on load. Most of GR game files have there unique signatures.  
@@ -76,10 +76,10 @@ The fist file section contains the basic file properties. The POB header is 21 b
 BeginModel signature is 15 bytes long. Main file sections start right after this signature.
 
 ##### Table 3. BeginModel structure
-| Length | Type    | Description                                          | Value         |
-| :----: | :----   | :--------------------------------------------------- | :------------ |
-| 4      | integer | BeginModel signature length. Equal to 11.            | 11            |
-| 11     | string  | BeginModel signature: always equal to 'BeginModel.'. | "BeginModel." |
+| №  | Length | Type    | Description                                          | Value         |
+| :--| :----: | :----   | :--------------------------------------------------- | :------------ |
+| **1** | 4      | integer | BeginModel signature length. Equal to 11.            | 11            |
+| **2** | 11     | string  | BeginModel signature: always equal to 'BeginModel.'. | "BeginModel." |
 
 ### MaterialList section 
 
@@ -97,67 +97,67 @@ The MaterialList section contains information about object's materials and textu
 MaterialList section header is 41 bytes long. It is structured as follows:
 
 ##### Table 4. MaterialList header
-| Length | Type    | Description                                        | Value           |
-| :----- | :----   | :------------------------------------------------- | :-------------- |
-| 4      | integer | MaterialList section size.                         | variable        |
-| 4      | integer | ID                                     | 8               | 
-| 4      | integer | "Version." string length. Equal to 8.              | 8               |
-| 8      | string  | "Version." string.                                 | "Version."      | 
-| 4      | integer | Version value.                                     | 3                | 
-| 4      | integer | "MaterialList." string length. Equal to 11.        | 13              | 
-| 13     | string  | "MaterialList." string.                            | "MaterialList." | 
+| №     || Length | Type    | Description                                        | Value           |
+| :--- | :----- | :----   | :------------------------------------------------- | :-------------- |
+| **1** | 4      | integer | MaterialList section size.                         | variable        |
+| **2** | 4      | integer | ID                                     | 8               | 
+| **3** | 4      | integer | "Version." string length. Equal to 8.              | 8               |
+| **4** | 8      | string  | "Version." string.                                 | "Version."      | 
+| **5** | 4      | integer | Version value.                                     | 3                | 
+| **6** | 4      | integer | "MaterialList." string length. Equal to 11.        | 13              | 
+| **7** | 13     | string  | "MaterialList." string.                            | "MaterialList." | 
 
 #### 1.1 Materials subsection
 
 ##### Table 5. Materials subsection structure
-| Length   | Type    | Description                   | Links |
-| :------- | :----   | :---------------------------- | :--- | 
-| 4        | integer | Materials Count        | |
-| variable | array   | Materials Array        | see [Table 6](#table-6-materials-array) |
+| №  | Length   | Type    | Description                   | Links |
+| :-- | :------- | :----   | :---------------------------- | :--- | 
+| **1** | 4        | integer | Materials Count        | |
+| **2** | variable | array   | Materials Array        | see [Table 6](#table-6-materials-array) |
 
 Materials Array is an array, repeated for the Object materials count. It is as follows:
 
 ##### Table 6. Materials Array
-| Section             | Links |
-| :------------------ | :--- | 
-| Header              | see [Table 7](#table-7-header) |
-| Material properties | see [Table 8](#table-8-material-properties) |
+| №  | Section             | Links |
+| :--- | :------------------ | :--- | 
+| **1** | Header              | see [Table 7](#table-7-header) |
+| **2** | Material properties | see [Table 8](#table-8-material-properties) |
 
 Materials Array Header is variable in length. It is structured as follows: 
 
 ##### Table 7. Header
-| Length   | Type    | Description                                        | Value           |
-| :------- | :----   | :------------------------------------------------- | :-------------- |
-| 4        | integer | Section size.                                      |                 |
-| 4        | integer | ID value.                                     | 8                | 
-| 4        | integer | "Version." string length. Equal to 8.              | 8               |
-| 8        | string  | "Version." string.                                 | "Version."      | 
-| 4        | integer | Version value.                                     | 3                | 
-| 4        | integer | Material Name string length.                       |                 |
-| variable | string  | Material Name string.                              |                 | 
+| №  | Length   | Type    | Description                                        | Value           |
+| :--- | :------- | :----   | :------------------------------------------------- | :-------------- |
+| **1** | 4        | integer | Section size.                                      |                 |
+| **2** | 4        | integer | ID value.                                     | 8                | 
+| **3** | 4        | integer | "Version." string length. Equal to 8.              | 8               |
+| **4** | 8        | string  | "Version." string.                                 | "Version."      | 
+| **5** | 4        | integer | Version value.                                     | 3                | 
+| **6** | 4        | integer | Material Name string length.                       |                 |
+| **7** |  | string  | Material Name string.                              |                 | 
 
 ##### Table 8. Material properties
-| Length | Type    | 3dsMax type | Description                                        | Value |
-| :----- | :----   | :-- | :------------------------------------------------- | :---- |
-| 4      | float   | integer | Opacity (0-100)                                           |  0..1  |
-| 4      | integer   | integer |  Faceted                                           | 0 - on, 3 - unset  |
+| №  | Length | Type    | 3dsMax type | Description                                        | Value |
+| :--- | :----- | :----   | :-- | :------------------------------------------------- | :---- |
+| **1** | 4      | float   | integer | Opacity (0-100)                                           |  0..1  |
+| **2** | 4      | integer   | integer |  Faceted                                           | 0 - on, 3 - unset  |
 | **Ambient Color Map values**                                                     | 0..1  |
-| 4      | float   | integer |  Red (0-255)                                               | 0..1   | 
-| 4      | float   | integer |  Green (0-255)                                                | 0..1   | 
-| 4      | float   | integer |  Blue (0-255)                                                  | 0..1   | 
-| 4      | float   |       | Unknown constant                                   | 1  |  
+| **1** | 4      | float   | integer |  Red (0-255)                                               | 0..1   | 
+| **2** | 4      | float   | integer |  Green (0-255)                                                | 0..1   | 
+| **3** | 4      | float   | integer |  Blue (0-255)                                                  | 0..1   | 
+| **4** | 4      | float   |       | Unknown constant                                   | 1  |  
 | **Diffuse Color Map values**                                                     | 0..1   | 
-| 4      | float   | integer |  Red (0-255)                                                  | 0..1   | 
-| 4      | float   | integer  |  Green (0-255)                                                | 0..1    | 
-| 4      | float   | integer  |  Blue (0-255)                                                  | 0..1   | 
-| 4      | float   |  |     | Unknown constant                                    | 1  |    
+| **1** | 4      | float   | integer |  Red (0-255)                                                  | 0..1   | 
+| **2** | 4      | float   | integer  |  Green (0-255)                                                | 0..1    | 
+| **3** | 4      | float   | integer  |  Blue (0-255)                                                  | 0..1   | 
+| **4** | 4      | float   |  |     | Unknown constant                                    | 1  |    
 | **Specular Color Map values**                                                    | 0..1   |
-| 4      | float   | integer |  Red  (0-255)                                               | 0..1   | 
-| 4      | float   | integer |  Green (0-255)                                              | 0..1   | 
-| 4      | float   | integer |  Blue (0-255)                                               | 0..1   | 
-| 4      | float |  |  Unknown constant                                       | 1  |   
-| 4      | float | integer |  Specular level                                     | 0..1  |
-| 1      | integer  | integer |  2-Side                                               | 0 - off, 1 - on  |
+| **1** | 4      | float   | integer |  Red  (0-255)                                               | 0..1   | 
+| **2** | 4      | float   | integer |  Green (0-255)                                              | 0..1   | 
+| **3** | 4      | float   | integer |  Blue (0-255)                                               | 0..1   | 
+| **4** | 4      | float |  |  Unknown constant                                       | 1  |   
+| **5** | 4      | float | integer |  Specular level                                     | 0..1  |
+| **6** | 1      | integer  | integer |  2-Side                                               | 0 - off, 1 - on  |
 
 #### 1.2 Textures subsection
 
@@ -228,102 +228,112 @@ Objects array is an array, repeated for the Object count. It contains informatio
 | №    |  Description                | Links |
 | :--- | :------------------------- | :-- |
 | **1** | Section Header                     | see [Table 16](#table-16-section-header) | 
-| **2** | Object section Header                     | see [Table 16.1](#table-16.1-object-section-header) | 
-| **3** | Objects subsection           | see [Collisions](#table-15.1-objects-subsection-structure)   |
-| **4** | Points subsection | see [Points](#points-subsection) | 
-| **5** | Collision objects subsection | see [Collisions](#collision-objects-subsection) | 
-| **6** | Polygons subsection | see [Polygons](#poligons-subsection) |
+| **2** | Header    | see [Table 17](#table-17-header) | section substructure
+| **3** | Header    | see [Table 17](#table-17-header) | section substructure
+| **4** | Object properties           | see [Objects](#table-18-objects-subsection)   |
+| **5** | Points subsection | see [Points](#points-subsection) | 
+| **6** | Collision objects subsection | see [Collisions](#collision-objects-subsection) | 
+| **7** | Polygons subsection | see [Polygons](#poligons-subsection) |
 
-##### Table 15.1 Objects subsection structure
-| №    | Length   | Type    | Description                                        | Links           |
-| :-- | :------- | :----   | :------------------------------------------------- | :-------------- |
-| **1** | Section Header    | see [Table 16](#table-16-header) | section substructure
-| **3** | 4        | integer | Vertex Count               |  |
-| **4** | variable | array   | Vertex array               | see [Table 17](#table-17-vertex-array-structure) |
-| **5** | 4        | integer | 3D models count        |  | 
-| **6** | variable | array   | Models array | see [Table 18](#table-18-objects-data-array-structure) | 
+#### Headers and properties
 
 ##### Table 16. Section Header
-| Length   | Type    | Description                                        | Value           |
-| :------- | :----   | :------------------------------------------------- | :-------------- |
-| 4        | integer | Section size.                                      |                 |
-| 4        | integer | ID.                                     | 4                | 
-| 4        | integer | "Version." string length.            | 8               |
-| 8        | string  | "Version." string.                                 | "Version."      | 
-| 4        | integer | Version value.                                     | 8                | 
-| 4        | integer | Object Name string length.                         |                 |
-| variable | string  | Object Name string.                                |                 |
+| № | Length   | Type    | Description                                        | Value           |
+| :--- | :------- | :----   | :------------------------------------------------- | :-------------- |
+| **1** | 4        | integer | Section size.                                      |                 |
+| **2** | 4        | integer | ID.                                     | 4                | 
+| **3** | 4        | integer | "Version." string length.            | 8               |
+| **4** | 8        | string  | "Version." string.                                 | "Version."      | 
+| **5** | 4        | integer | Version value.                                     | 8                | 
+| **6** | 4        | integer | Object Name string length.                         |                 |
+| **7** | | string  | Object Name string.                                |                 |
 
-##### Table 16.1 Object Section Header
-| Length   | Type    | Description                                        | Value           |
-| :------- | :----   | :------------------------------------------------- | :-------------- |
-| 4        | integer | Section size.                                      |                 |
-| 4        | integer | ID.                                     | 4                | 
-| 4        | integer | "Version." string length.            | 8               |
-| 8        | string  | "Version." string.                                 | "Version."      | 
-| 4        | integer | Version value.                                     | 8                | 
-| 4        | integer | Object Name string length.                         |                 |
-| variable | string  | Object Name string.                                |                 |
+##### Table 17. Header
+| № | Length   | Type    | Description                                        | Value           |
+| :--- | :------- | :----   | :------------------------------------------------- | :-------------- |
+| **1** | 4        | integer | Section size.                                      |                 |
+| **2** | 4        | integer | ID.                                     | 4                | 
+| **3** | 4        | integer | "Version." string length.            | 8               |
+| **4** | 8        | string  | "Version." string.                                 | "Version."      | 
+| **5** | 4        | integer | Version value.                                     | 8                | 
+| **6** | 4        | integer | Object Name string length.                         |                 |
+| **7** |  | string  | Object Name string.   | |
+
+##### Table 18. Object properties
+| № | Length   | Type    | Description                                        | Value           |
+| :--- | :------- | :----   | :------------------------------------------------- | :-------------- |
+| **1** | 2        | integer | Dark Map                                      |    0 - no, 1 - yes   |
+| **2** | 2        | integer | Cast Shadow                                      |  0 - no, 1 - yes   |
+
+#### Objects subsection
+
+##### Table 19. Objects subsection structure
+| №    | Length   | Type    | Description                                        | Links           |
+| :-- | :------- | :----   | :------------------------------------------------- | :-------------- |
+| **1** | 4        | integer | Vertex Count               |  |
+| **2** | variable | array   | Vertex array               | see [Table 19](#table-19-vertex-array-structure) |
+| **3** | 4        | integer | 3D models count        |  | 
+| **4** | variable | array   | Models array | see [Table 20](#table-20-objects-data-array-structure) | 
 
 *Vertex array* is an array, repeated for the Vertex Count. It contains information about verticies coordinates. It is as follows:
 
-##### Table 17. Vertex array structure
-| Length | Type   | 3ds Max type | Description   |
-| :----- | :----  | :-- | :------------ | 
-| 4      | float  | float | X coordinate  |
-| 4      | float  | float | Y coordinate  |
-| 4      | float  | float | Z coordinate  |
+##### Table 20. Vertex array structure
+| №    | Length | Type   | 3ds Max type | Description   |
+| :-- | :----- | :----  | :-- | :------------ | 
+| **1** | 4      | float  | float | X coordinate  |
+| **2** | 4      | float  | float | Y coordinate  |
+| **3** | 4      | float  | float | Z coordinate  |
 
 *Models array* is an array, repeated for the *3D models Count*. It contains information about texture coordinates, face and texture indexes, normals and color map. It is as follows:
 
-##### Table 18. Models array structure
-| Length   | Type    | Description                | Value        | Links |
-| :------- | :----   | :------------------------- | :----------- | :-- |
-| 1 |  |  | Properties | see [Table 18.1](#table-18.1-properties) |  | 
-|  | array | Normals1 | see [Table 19](#table-19-normals1-array) | 
-|  | array | Face indexes  | see [Table 20](#table-20-face-indexes-array) |
-|  | array | Texture indexes | see [Table 21](#table-21-texture-indexes-array) | 
-| 4 | integer | Vertex Count | | 
-| 4 | integer | Texture Count | | 
-|  | array | Normals2 | see [Table 22](#table-22-normals2-array) |  
-| If Texture Count > 0 then there is an array of the Texture coordinates |
-|  | array |  Texture coordinates | see [Table 23](#table-23-texture-coordinates-array) | 
-|  | array |  Color map | see [Table 24](#table-24-color-map-array) | 
+##### Table 21. Models array structure
+| №   | Length   | Type    | Description                | Value        | Links |
+| :-- | :------- | :----   | :------------------------- | :----------- | :-- |
+| **1** | 1 |   | Properties | see [Table 22](#table-22-properties) |  | 
+| **1** | 4 | integer | integer | Faces Count | | |
+| **2** |  | array | Normals1 array | see [Table 24](#table-24-normals1-array) | 
+| **3** |  | array | Face indexes array  | see [Table 25](#table-25-face-indexes-array) |
+| **4** |  | array | Texture indexes array | see [Table 26](#table-26-texture-indexes-array) | 
+| **5** | 4 | integer | Vertex Count | | 
+| **6** | 4 | integer | Texture Count | | 
+| **7** |  | array | Normals2 | see [Table 27](#table-27-normals2-array) |  
+| **8** | If Texture Count > 0 then there is an array of the Texture coordinates |
+| **9** |  | array |  Texture coordinates | see [Table 28](#table-28-texture-coordinates-array) | 
+| **10** |  | array |  Color map | see [Table 29](#table-29-color-map-array) | 
 
-##### Table 18.1 Properties
-| Length   | Type    | 3ds Max type | Description                | Value        | Links |
-| :------- | :----   | :------ | :------------------------- | :----------- | :-- |
-| 1 | integer |  | Unknown const | 1 | |   
-| 1 | integer | integer | Detailed Darkmap | 0 - off, 1 - on | |   
-| 1 | integer | integer | Detail Texture | 0 - off, 1 - on |  |  
-| 4 | integer | integer | Index of a material | |   | 
-| 1 | integer | | isTextured | 0 - no, 1 - yes |  | 
+##### Table 22. Properties
+| №  | Length   | Type    | 3ds Max type | Description                | Value        | Links |
+| :-- | :------- | :----   | :------ | :------------------------- | :----------- | :-- |
+| **1** | 1 | integer |  | Unknown const | 1 | |   
+| **2** | 1 | integer | integer | Detailed Darkmap | 0 - off, 1 - on | |   
+| **3** | 1 | integer | integer | Detail Texture | 0 - off, 1 - on |  |  
+| **4** | 4 | integer | integer | Index of a material | |   | 
+| **5** | 1 | integer | | isTextured | 0 - no, 1 - yes |  | 
 | **if isTextured > 0 then there is one more variable** |  |
-| 4 | integer | integer | Index of a texture | |  |
+| **1** | 4 | integer | integer | Index of a texture | |  |
 | **if isTextured > 0 and DetailTexture > 0 +1 variable** | 
-| 4 | integer | integer | Index of a Detail Texture | |  |  
+| **1** | 4 | integer | integer | Index of a Detail Texture | |  |  
 |**MAPs** | 
-| 4 | integer | integer | Unknown variable   |  |  | 
-| 4 | integer | integer | SelfIlluminationMap Index | |   | 
-| 4 | integer | integer | SpecularMap Index | |  |
-| 4 | integer | integer | BumpMap Index | |    |
-| 4 | integer | integer | ReflectionMap Index | |  |
-| 4 | integer | | MapCount | |  |
-| 4 | integer | integer | Faces Count | | |
+| **1** | 4 | integer | integer | Unknown variable   |  |  | 
+| **2** | 4 | integer | integer | SelfIlluminationMap Index | |   | 
+| **3** | 4 | integer | integer | SpecularMap Index | |  |
+| **4** | 4 | integer | integer | BumpMap Index | |    |
+| **5** | 4 | integer | integer | ReflectionMap Index | |  |
+| **6** | 4 | integer | | MapCount | |  |
 
 **Normals1 array** is an array, repeated for the *Face Count*. It contains information about normals coordinates. 
 
-##### Table 19. Normals1 array
-| Length   | 3ds Max type | Type    | Description                                        | 
-| :------- | :--- | :----   | :------------------------------------------------- |
-| 4 |      float | float  | X coordinate |
-| 4 |      float | float  | Y coordinate |
-| 4 |      float | float  | Z coordinate |
-| 4 |      float | float  | Distance from model origin to face, sign defines direction of normal vector |
+##### Table 23. Normals1 array
+| №  | Length   | 3ds Max type | Type    | Description                                        | 
+| :-- | :------- | :--- | :----   | :------------------------------------------------- |
+| **1** | 4 |      float | float  | X coordinate |
+| **2** | 4 |      float | float  | Y coordinate |
+| **3** | 4 |      float | float  | Z coordinate |
+| **4** | 4 |      float | float  | Distance from model origin to face, sign defines direction of normal vector |
 
 **Face indexes array** is an array, repeated for the *Face Count*. It contains information about face indexes of a *triangle polygon*. 
 
-##### Table 20. Face indexes array
+##### Table 24. Face indexes array
 | Length   | 3ds Max type | Type    | Description                                        | 
 | :------- | :---- | :----   | :------------------------------------------------- |
 | 2 | integer | integer | First point index |
@@ -332,7 +342,7 @@ Objects array is an array, repeated for the Object count. It contains informatio
 
 **Texture indexes array** is an array, repeated for the *Face Count*. It contains information about texture indexes of a *triangle polygon*.  
 
-##### Table 21. Texture indexes array
+##### Table 25. Texture indexes array
 | Length   | 3ds Max type | Type    | Description                                        | 
 | :------- | :---- | :----   | :------------------------------------------------- | 
 | 2 | integer | integer  | First point index |
@@ -341,7 +351,7 @@ Objects array is an array, repeated for the Object count. It contains informatio
 
 **???** **Normals2 array** is an array, repeated for the *Vertex Count*. It is another array that contains information about normals coordinates. 
 
-##### Table 22. Normals2 array
+##### Table 26. Normals2 array
 | Length   | 3ds Max type | Type    | Description                                        | 
 | :------- | :--- | :----   | :------------------------------------------------- | 
 | 4 |      float | float   | X |
@@ -350,7 +360,7 @@ Objects array is an array, repeated for the Object count. It contains informatio
 
 **Texture coordinates array** is an array, repeated for the *(Vertex Count)\*(TextureCount)*. It contains information about Texture coordinates. 
 
-##### Table 23. Texture coordinates array
+##### Table 27. Texture coordinates array
 | Length   | 3ds Max type |Type    | Description                                        | 
 | :------- | :-- | :----   | :------------------------------------------------- | 
 | 4 |      float |      float    | U |
@@ -358,7 +368,7 @@ Objects array is an array, repeated for the Object count. It contains informatio
 
 **Color map array** is an array, repeated for the *Vertex Count*. It contains information about color map, which applied on a faces without a texture assigned. 
 
-##### Table 24. Color map array
+##### Table 28. Color map array
 | №   | Length   | Type  | 3Ds Max type | Description      | Value | 
 | :--- | :------- | :---- | :---  | :--------------- | :---- | 
 | **1** | 4 |      float | integer  | Red (0..255) | 0..1 |
@@ -368,7 +378,7 @@ Objects array is an array, repeated for the Object count. It contains informatio
 
 #### Points subsection
 
-##### Table 25. Points subsection structure
+##### Table 29. Points subsection structure
 | №   | Length   | Type   | Description      | Links | 
 | :--- | :------- | :----  | :--------------- | :-- | 
 | **1** | 4 |  integer | Points Count |  |
@@ -376,7 +386,7 @@ Objects array is an array, repeated for the Object count. It contains informatio
 
 **Points array** is an array, repeated for the *Points Count*. It contains information about tagged helper points (e.g. ^leftwheel#anchor will be leftwheelanchor in the file) grouped with the object. It is as follows:
 
-##### Table 26. Points array
+##### Table 30. Points array
 | №   | Length   | Type  |  Description      | Links | 
 | :--- | :------- | :----  | :--------------- | :-- | 
 | **1** | 4 |  integer | Points Count |  |
@@ -384,7 +394,7 @@ Objects array is an array, repeated for the Object count. It contains informatio
 | **3** |  |      string   | Point Name | see [Table 27]() |
 | **4** |  |       |  Transformation matrix | see [Table]() |
 
-##### Table 27. Points names format
+##### Table 31. Points names format
 | №   | Name  | Name (in the file) | Description |
 | :--- | :------- | :--- | :--- |
 | **1** | ^leftwheel#anchor | leftwheelanchor | left wheels point |
@@ -399,7 +409,7 @@ Objects array is an array, repeated for the Object count. It contains informatio
 
 #### Collision objects subsection
 
-##### Table 28. Collision objects subsection structure
+##### Table 32. Collision objects subsection structure
 | №   | Length   | Type  |   Description      | Links | 
 | :--- | :------- | :----  | :--------------- | :-- | 
 | **1** | 4 |  integer | Vertices Count |  |
@@ -409,7 +419,7 @@ Objects array is an array, repeated for the Object count. It contains informatio
 
 **Vertices array** is an array, repeated for the *Vertices Count *.
 
-##### Table 29. Vertices array
+##### Table 33. Vertices array
 | №   | Length   | Type   | Description      |  
 | :--- | :------- | :----  | :--------------- |
 | **1** | 4 |      float  | X |
@@ -418,7 +428,7 @@ Objects array is an array, repeated for the Object count. It contains informatio
 
 **Normals array** is an array, repeated for the *Faces Count*.
 
-##### Table 30. Normals array
+##### Table 34. Normals array
 | №   | Length   | Type   | Description      |
 | :--- | :------- | :----  | :--------------- | 
 | **1** | 4 |      float  | X coordinate |
@@ -428,21 +438,21 @@ Objects array is an array, repeated for the Object count. It contains informatio
 
 #### Poligons subsection
 
-##### Table 31. Poligons subsection structure
+##### Table 35. Poligons subsection structure
 | №   | Length   | Type   | Description      | Links | 
 | :--- | :------- | :----  | :--------------- | :-- | 
 | **1** | 4 |  integer | Objects Count |  |
 | **2** | 4 |  integer | Objects array, repeated for the *Objects Count*| see [Table 32]()  |
 
-##### Table 32. Objects array structure
+##### Table 36. Objects array structure
 | №   | Length   | Type   | Description      | Links | 
 | :--- | :------- | :----  | :--------------- | :-- | 
 | **1** | 4 |  integer | Polygons Count |  |
-| **2** | 4 |  integer | Polygons array, repeated for the *Polygons Count* | see [Table 33]() |
+| **2** | 4 |  integer | Polygons array, repeated for the *Polygons Count* | see [Table 33](#table-33-polygons-array) |
 | **3** | 4 |  integer | Objects Count |  |
-| **4** | 4 |  integer | non-rendered objects array, repeated for the Objects Count | see [Table 35]() |
+| **4** | 4 |  integer | non-rendered objects array, repeated for the Objects Count | see [Table 35](table-35-#non-rendered-object-array-structure) |
 
-##### Table 33. Polygons array
+##### Table 37. Polygons array
 | №   | Length   | Type  |  Description      | Links | 
 | :--- | :------- | :----  | :--------------- | :-- | 
 | **1** | 4 |  integer | Polygon Name Length |  |
@@ -451,9 +461,9 @@ Objects array is an array, repeated for the Object count. It contains informatio
 | **4** | 1 |  integer | Carving Boundary | 1 - Carving Boundary  2 - cannot carve |
 | **5** | 1 |  integer | Unknown constant | 0 |
 | **6** | 1 |  integer |  Unknown constant |  |
-| **7** |  |   |  Surface property | see [Table 34]()  |
+| **7** |  |   |  Surface property | see [Table 34](#table-34-surface-property-types)  |
 
-##### Table 34. Surface property types
+##### Table 38. Surface property types
 | №   | Name  |
 | :--- | :------- |
 | **1** | Carpet |
@@ -484,14 +494,14 @@ Objects array is an array, repeated for the Object count. It contains informatio
 | **26** | DeepSand |
 | **27** | BakedClay |
 
-##### Table 35. non-rendered objects array structure
+##### Table 39. non-rendered objects array structure
 | №   | Length   | Type    | Description      | Links | 
 | :--- | :------- | :----  | :--------------- | :-- |
-| **1** | 4 |  integer | Polygon properties |  see [Table 36]()  |
+| **1** | 4 |  integer | Polygon properties |  see [Table 36](#table-36-polygon-properties)  |
 | **1** | 4 |  integer | Face count |   |
-| **2** | 4 |  integer | Face indexes array, repeated for the Face count |  see [Table 37]()  |
+| **2** | 4 |  integer | Face indexes array, repeated for the Face count |  see [Table 37](#table-37-face-indexes-array)  |
 
-##### Table 36. Polygon properties
+##### Table 40. Polygon properties
 | №   | Length   | Type    | Description      | Links | 
 | :--- | :------- | :----  | :--------------- | :-- | 
 | **1** | 4 |  integer | Polygon Name Length |  |
@@ -500,9 +510,9 @@ Objects array is an array, repeated for the Object count. It contains informatio
 | **4** | 1 |  integer | Carving Boundary | 1 - Carving Boundary  2 - cannot carve |
 | **5** | 1 |  integer | Unknown constant | 0 |
 | **6** | 1 |  integer |  Unknown constant |  |
-| **7** |  |   |  Surface property | see [Table 34]()  |
+| **7** |  |   |  Surface property | see [Table 34](#table-34-surface-property-types)  |
 
-##### Table 37. Face indexes array
+##### Table 41. Face indexes array
 | №   | Length   | Type    | Description      | 
 | :--- | :------- | :----  | :--------------- |
 | **1** | 2 |  integer  | First point index |
@@ -514,7 +524,7 @@ Objects array is an array, repeated for the Object count. It contains informatio
 
 EndModel signature is 13 bytes long.
 
-##### Table 38
+##### Table 42
 | Length | Description                                      |
 | :----: | :----------------------------------------------: | 
 | 4      | EndModel signature length. Equal to 9.           | 
@@ -522,26 +532,26 @@ EndModel signature is 13 bytes long.
 
 ### ObjectList section 
 
-##### Table 39. ObjectList section structure
-| №     | Length | Type | Section                  | Description         | 
+##### Table 43. ObjectList section structure
+| №     | Length | Type | Section name                  | Description         | 
 | :---- | :-- | :-- | :----------------------- | :------------------ |    
 | **1** | |    | Header                   |                     |
-| **2** | 4 | integer | Root nodes count      | Root nodes count. It is equal 1 always.    |
+| **2** | 4 | integer | Root nodes count      | Root nodes count. It is equal 1.    |
 | **2** |  |  | Root Node Header         | Objects hierarchy   |
 | **3** | |     | Nodes array              | Objects hierarchy   | 
 
-##### Table 39. Header structure
+##### Table 44. Header structure
 | Length | Type | Description                                         |
 | :----: | :-- | :-------------------------------------------------: | 
 | 4      | integer | ObjectListList section size.                        | 
-| 4      | integer | MN - unknown value.                                 | 
+| 4      | integer | ID.                                 | 
 | 4      | integer | "Version." string length. Equal to 8.               | 
 | 8      | string | "Version." string.                                  | 
 | 4      | integer | Version value.                                      | 
 | 4      | integer | "ObjectList." string length. Equal to 11.           | 
 | 11     | string | "ObjectList." string.                               |
 
-##### Table 40. Root node Header structure
+##### Table 45. Root node Header structure
 | Length | Description                                         |
 | :----: | :-------------------------------------------------: | 
 | 4      | Section size.                        | 
@@ -552,13 +562,13 @@ EndModel signature is 13 bytes long.
 | 4      | Root node Name string length.           | 
 | 11     | Root node Name string.                               |
 
-##### Table 41. Nodes array structure
+##### Table 46. Nodes array structure
 | №     | Section                  | Description         | 
 | :---- | :----------------------- | :------------------ |    
 | **1** | Node Header              |                     |
 | **2** | Node properties                     | Node properties    | 
 
-##### Table . Node Header structure
+##### Table 47. Node Header structure
 | Length | Description                                         |
 | :----: | :-------------------------------------------------: | 
 | 4      | Section size.                        | 
@@ -571,7 +581,7 @@ EndModel signature is 13 bytes long.
 
 Node properties is based on Node type.
 
-##### Table 42. Node types
+##### Table 48. Node types
 | №     | ID | Type                 | Description         | 
 | :---- | :-- | :------------------- | :------------------ | 
 | **1** | 46 | Helper Point node |  |
@@ -582,13 +592,14 @@ Node properties is based on Node type.
 | **6** | 51 | Particle node |  |
 | **7** | 52 | Forest node |  |
 | **8** | 53 | Light node |  |
+| **9** | 54 | Projected Light node |  |
 
-##### Table . Empty node properties
+##### Table 49. Empty node properties
 | Length   | Type    | Description                        | Value        |
 | :------- | :----   | :--------------------------------- | :----------- |
 | 4      | byte | Empty node           |  0 | 
 
-##### Table 43. Group node properties
+##### Table 50. Group node properties
 | Length   | Type    | Description                        | Value        |
 | :------- | :----   | :--------------------------------- | :----------- |
 | 4      | integer | Node Name string length.           | 
@@ -597,7 +608,7 @@ Node properties is based on Node type.
 |  4    | integer | Child nodes Count                                |
 |  48    | array | Child Nodes array |
 
-##### Table 44. Light node properties
+##### Table 51. Light node properties
 | Length   | Type    | Description                        | Value        |
 | :------- | :----   | :--------------------------------- | :----------- |
 |  48    | | Transformation matrix                               |
@@ -623,7 +634,7 @@ Node properties is based on Node type.
 |  4    | integer | Child nodes Count                               |
 |     | array | Child Nodes array |
 
-##### Table 45. Forest node properties
+##### Table 52. Forest node properties
 | Length   | Type    | Description                        | Value        |
 | :------- | :----   | :--------------------------------- | :----------- |
 | 4      | integer | Node Name string length.           | |
@@ -655,7 +666,7 @@ Node properties is based on Node type.
 |  4    | integer | Child nodes Count                               |
 |      | array | Child Nodes array |
 
-##### Table 46. Animation node properties
+##### Table 53. Animation node properties
 | Length   | Type    | Description                        | Value        |
 | :------- | :----   | :--------------------------------- | :----------- |
 | 4      | integer | Node Name string length.           | 
@@ -708,7 +719,7 @@ Node properties is based on Node type.
 |  4    | integer | Child nodes Count                               |
 |      | array | Child Nodes array |
 
-##### Table 47. Particle node properties
+##### Table 54. Particle node properties
 | Length   | Type    | Description                        | Value        |
 | :------- | :----   | :--------------------------------- | :----------- |
 |  48    | | Transformation matrix
