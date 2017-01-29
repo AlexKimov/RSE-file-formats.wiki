@@ -20,7 +20,7 @@
 
 **3.**  [Sections](#sections)
 
-&nbsp;&nbsp;**3.1** [File Header](#file-header) 
+&nbsp;&nbsp;**3.1** [File Header Section](#file-header-section) 
 
 &nbsp;&nbsp;**3.2** [MaterialList Section](#materiallist-section) 
 
@@ -41,13 +41,13 @@ The **POB** file format is divided into four major sections and three signatures
 ##### Table 1. POB file structure
 | №     | Section                   | Description                        | Links |
 | :---- | :------------------------ | :--------------------------------- | :-- |   
-| **1** | File Header Section    | File header                        | see [Table 2]() |
-| **2** | BeginModel Signature      | -                                  | see [Table ]() | 
-| **3** | 1. MaterialList Section   | Materials and textures information | see [Table ]() |
-| **4** | 2. GeometryList Section   | Geometry objects data              | see [Table ]() |
-| **5** | EndModel Signature        |  -                                 | see [Table ]() |
-| **6** | 3. ObjectList Section     | Objects (nodes) hierarchy          | see [Table ]() |
-| **7** | EndPOB signature          | -                                  | see [Table ]() |
+| **1** | File Header Section    | File header                        | see [Table 2](#file-header-structure) |
+| **2** | BeginModel Signature      | -                                  |  | 
+| **3** | 1. MaterialList Section   | Materials and textures information | see [Table 3](#materiallist-section-structure) |
+| **4** | 2. GeometryList Section   | Geometry objects data              | see [Table 13](#geometrylist-section-structure) |
+| **5** | EndModel Signature        |  -                                 |  |
+| **6** | 3. ObjectList Section     | Objects (nodes) hierarchy          | see [Table 39](#objectlist-section-structure) |
+| **7** | EndPOB signature          | -                                  |  |
 
 ##### Notes
 > The file header has a fixed length; the other three sections are variable in length.
@@ -88,9 +88,9 @@ The MaterialList section contains information about object's materials and textu
 ##### Table 3. MaterialList section structure
 | №     | Section                  | Description         |  Links | 
 | :---- | :----------------------- | :------------------ | :-- |    
-| **1** | Header                   |                     | see [Table 4](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-4-materiallist-header) |
-| **2** | Materials subsection     | Object materials    | see [Materials](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#1.1-materials-subsection) |
-| **3** | Textures subsection      | Object textures     | see [Textures](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#1.2-textures-subsection) |
+| **1** | Header                   |                     | see [Table 4](#table-4-materiallist-header) |
+| **2** | Materials subsection     | Object materials    | see [Materials](#1.1-materials-subsection) |
+| **3** | Textures subsection      | Object textures     | see [Textures](#1.2-textures-subsection) |
 
 #### MaterialList section header
 
@@ -113,15 +113,15 @@ MaterialList section header is 41 bytes long. It is structured as follows:
 | Length   | Type    | Description                   | Links |
 | :------- | :----   | :---------------------------- | :--- | 
 | 4        | integer | Materials Count        | |
-| variable | array   | Materials Array        | see [Table 6](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-6-materials-array) |
+| variable | array   | Materials Array        | see [Table 6](#table-6-materials-array) |
 
 Materials Array is an array, repeated for the Object materials count. It is as follows:
 
 ##### Table 6. Materials Array
 | Section             | Links |
 | :------------------ | :--- | 
-| Header              | see [Table 7](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-7-header) |
-| Material properties | see [Table 8](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-8-material-properties) |
+| Header              | see [Table 7](#table-7-header) |
+| Material properties | see [Table 8](#table-8-material-properties) |
 
 Materials Array Header is variable in length. It is structured as follows: 
 
@@ -165,15 +165,15 @@ Materials Array Header is variable in length. It is structured as follows:
 | №  | Length   | Type    | Description                | Links |
 | :-- | :------- | :----   | :------------------------- | :--- |
 | **1** | 4        | integer | Textures count      |  |
-| **2** | variable | array   | Textures Array List | see [Table ](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-10-textures-array) |
+| **2** | variable | array   | Textures Array List | see [Table ](#table-10-textures-array) |
 
 Textures Array is an array, repeated for the Object textures count. It is as follows:
 
 ##### Table 10. Textures Array
 | № | Section             | Links |
 | :-- | :------------------ | :--- |
-| **1** | Header              | see [Table 11](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-11-header) |
-| **2** | Texture properties  | see [Table 12](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-12-texture-properties) |
+| **1** | Header              | see [Table 11](#table-11-header) |
+| **2** | Texture properties  | see [Table 12](#table-12-texture-properties) |
 
 Textures Array Header is variable in length. It is structured as follows: 
 
@@ -203,9 +203,9 @@ Textures Array Header is variable in length. It is structured as follows:
 ##### Table 13. GeometryList section structure
 | №     | Type    | Section                  | Links | 
 | :---- | :-- | :-----------------------  | :-- |   
-| **1** |  | Header                   | see [Table 13](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-13-geometrylist-section-header) |
+| **1** |  | Header                   | see [Table 13](#table-13-geometrylist-section-header) |
 | **2** | integer | Object Count          |  |
-| **3** | array  | Objects array    | see [Table 14](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-14-objects-array-structure) |
+| **3** | array  | Objects array    | see [Table 14](#table-14-objects-array-structure) |
 
 #### GeometryList section header
 
@@ -227,12 +227,12 @@ Objects array is an array, repeated for the Object count. It contains informatio
 ##### Table 15. Objects array structure
 | Length   | Type    | Description                | Links |
 | :------- | :----   | :------------------------- | :-- |
-| variable |         | Header                     | see [Table 16](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-16-header) | 
+| variable |         | Header                     | see [Table 16](#table-16-header) | 
 | 2        | integer | Unknown const           | 0  |
 | 4        | integer | Vertex Count               |  |
-| variable | array   | Vertex array               | see [Table 17](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-17-vertex-array-structure) |
+| variable | array   | Vertex array               | see [Table 17](#table-17-vertex-array-structure) |
 | 4        | integer | 3D models count        |  | 
-| variable | array   | Models array | see [Table 18](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-18-objects-data-array-structure) | 
+| variable | array   | Models array | see [Table 18](#table-18-objects-data-array-structure) | 
 
 ##### Table 16. Header
 | Length   | Type    | Description                                        | Value           |
@@ -277,15 +277,15 @@ Objects array is an array, repeated for the Object count. It contains informatio
 | 4 | integer | integer | ReflectionMap Index | |  |
 | 4 | integer | | MapCount | |  |
 | 4 | integer | integer | Faces Count | | |
-|  | array | | Normals1 | see [Table 19](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-19-normals1-array) | 
-|  | array | | Face indexes  | see [Table 20](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-20-face-indexes-array) |
-|  | array | | Texture indexes | see [Table 21](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-21-texture-indexes-array) | 
+|  | array | | Normals1 | see [Table 19](#table-19-normals1-array) | 
+|  | array | | Face indexes  | see [Table 20](#table-20-face-indexes-array) |
+|  | array | | Texture indexes | see [Table 21](#table-21-texture-indexes-array) | 
 | 4 | integer | integer | Vertex Count | | 
 | 4 | integer | integer | Texture Count | | 
-|  | array | | Normals2 | see [Table 22](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-22-normals2-array) |  
+|  | array | | Normals2 | see [Table 22](#table-22-normals2-array) |  
 | If Texture Count > 0 then there is an array of the Texture coordinates |
-|  | array | |  Texture coordinates | see [Table 23](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-23-texture-coordinates-array) | 
-|  | array | |  Color map | see [Table 24](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-24-color-map-array) | 
+|  | array | |  Texture coordinates | see [Table 23](#table-23-texture-coordinates-array) | 
+|  | array | |  Color map | see [Table 24](#table-24-color-map-array) | 
 
 **Normals1 array** is an array, repeated for the *Face Count*. It contains information about normals coordinates. 
 
