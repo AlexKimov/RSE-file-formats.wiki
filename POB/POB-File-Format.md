@@ -533,12 +533,12 @@ EndModel signature is 13 bytes long.
 ### ObjectList section 
 
 ##### Table 43. ObjectList section structure
-| №     | Length | Type | Section name                  | Description         | Links | 
+| №     | Length | Type | Description         | Links | 
 | :---- | :-- | :-- | :----------------------- | :------------------ | :-- |    
-| **1** | |    | Header                   |                     | see [Table 44](#table-44-header-structure) |
-| **2** | 4 | integer | Root nodes count      | Root nodes count. It is equal 1.    | |
-| **2** |  |  | Root Node Header         | Header  | see [Table 34](#table-45-root-node-header-structure) |
-| **3** | |     | Nodes section              | Objects hierarchy   | see [Table 34](#table-46-nodes-section-structure) |
+| **1** | |    | Header                        | see [Table 44](#table-44-header-structure) |
+| **2** | 4 | integer | Root nodes count. It is equal 1.    | |
+| **2** |  |  | Root Node Header           | see [Table 34](#table-45-root-node-header-structure) |
+| **3** | |     | Nodes section          | see [Table 34](#table-46-nodes-section-structure) |
 
 ##### Table 44. Header structure
 | Length | Type | Description                                         |
