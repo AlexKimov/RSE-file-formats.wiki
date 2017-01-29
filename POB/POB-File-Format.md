@@ -541,98 +541,135 @@ EndModel signature is 13 bytes long.
 | **3** | |     | Nodes section          | see [Table 34](#table-46-nodes-section-structure) |
 
 ##### Table 44. Header structure
-| Length | Type | Description                                         |
-| :----: | :-- | :-------------------------------------------------: | 
-| 4      | integer | Section size.                        | 
-| 4      | integer | ID.                                 | 
-| 4      | integer | "Version." string length. Equal to 8.               | 
-| 8      | string | "Version." string.                                  | 
-| 4      | integer | Version value.                                      | 
-| 4      | integer | "ObjectList." string length. Equal to 11.           | 
-| 11     | string | "ObjectList." string.                               |
+| №   | Length | Type | Description                                         |
+| :---- | :----: | :-- | :------------------------------------------------- | 
+| **1** | 4      | integer | Section size.                        | 
+| **2** | 4      | integer | ID.                                 | 
+| **3** | 4      | integer | "Version." string length. Equal to 8.               | 
+| **4** | 8      | string | "Version." string.                                  | 
+| **5** | 4      | integer | Version value.                                      | 
+| **6** | 4      | integer | "ObjectList." string length. Equal to 11.           | 
+| **7** | 11     | string | "ObjectList." string.                               |
 
 ##### Table 45. Root node Header structure
-| Length | Description                                         |
-| :----: | :-------------------------------------------------: | 
-| 4      | Section size.                        | 
-| 4      | Node type ID                                 | 
-| 4      | "Version." string length.               | 
-| 8      | "Version." string.                                  | 
-| 4      | Version value.                                      | 
-| 4      | Root node Name string length.           | 
-| 11     | Root node Name string.                               |
+| №   | Length | Description                                         |
+| :-- | :----: | :-------------------------------------------------: | 
+| **1** | 4      | Section size.                        | 
+| **2** | 4      | Node type ID                                 | 
+| **3** | 4      | "Version." string length.               | 
+| **4** | 8      | "Version." string.                                  | 
+| **5** | 4      | Version value.                                      | 
+| **6** | 4      | Root node Name string length.           | 
+| **7** | 11     | Root node Name string.                               |
 
 ##### Table 46. Nodes section structure
-| №     | Section                  | Description         | 
-| :---- | :----------------------- | :------------------ |    
-| **1** | Node Header              |                     |
-| **2** | Node properties                     | Node properties    | 
+| №     | Section                  | Description         | Links | 
+| :---- | :----------------------- | :------------------ | :-- |   
+| **1** | Node Header              |                     | see [Table 47](#table-47-node-Header-structure) |
+| **2** | Node properties          | Node properties    | see [Nodes](#node-properties) | 
 
 ##### Table 47. Node Header structure
-| Length | Description                                         |
-| :----: | :-------------------------------------------------: | 
-| 4      | Section size.                        | 
-| 4      | Node type ID                                 | 
-| 4      | "Version." string length.               | 
-| 8      | "Version." string.                                  | 
-| 4      | Version value.                                      | 
-| 4      | Node Name string length.           | 
-| 11     | Node Name string.                               |
+| Length | Type | Description                                         | Links |
+| :----: | :--- | :-----------------------------------------------: | :-- |
+| 4      | integer | Section size.                        |  |
+| 4      | integer |  ID                                 |  see [Nodes](#node-types) |
+| 4      | integer |  "Version." string length.               | 8 |
+| 8      | string |  "Version." string.                                  | Version. | 
+| 4      | integer |  Version value.                                      |  |
+|     | integer |  Node Name string length.           | |
+|      | string |  Node Name string.                   | |
 
-Node properties is based on Node type.
+### Node properties 
 
-##### Table 48. Node types
-| №     | ID | Type                 | Description         | 
-| :---- | :-- | :------------------- | :------------------ | 
-| **1** | 46 | Helper Point node |  |
-| **2** | 47 | Group node |  |
-| **3** | 48 | Billboard node |  |
-| **4** | 49 | LOD node |  |
-| **5** | 50 | Animation node |  |
-| **6** | 51 | Particle node |  |
-| **7** | 52 | Forest node |  |
-| **8** | 53 | Light node |  |
-| **9** | 54 | Projected Light node |  |
+Node properties depend on the Node type. 
+
+##### Table 48. Node types 
+| №     | ID | Type                 | Description         | Links | 
+| :---- | :-- | :------------------- | :------------------ | :-- | 
+| **1** | 46 | Empty node |  | see [Table 49](#table-49-empty-node-properties) |
+| **2** | 47 | Group node | Node named with  <n> tag | see [Table 50](table-50-group-node-properties) |
+| **3** | 48 | Billboard node | Node named with <bn> tag | see [](#) |
+| **4** | 49 | LOD node | Node named with <lodn> tag | see [](#) |
+| **5** | 50 | Animation node | Node with the animations | see [Table 53](#table-53-animation-node-properties) |
+| **6** | 51 | Particle node | Node with particle effects  | see [Nodes](#table-54-particle-node-properties) |
+| **7** | 52 | Forest node | Node with a trees | see [Table 52](#table-52-forest-node-properties) |
+| **8** | 53 | Light node | Light node | see [Table 51](#Table-51-Light-node-properties) |
+| **9** | 54 | Projected Light node |  Node, which has light with projected texture assigned | see [Table 51](#Table-51-Light-node-properties) |
 
 ##### Table 49. Empty node properties
-| Length   | Type    | Description                        | Value        |
-| :------- | :----   | :--------------------------------- | :----------- |
-| 4      | byte | Empty node           |  0 | 
+| №   | Length   | Type    | Description                        | Value        |
+| :-- | :------- | :----   | :--------------------------------- | :----------- |
+| **1** | 1      | integer | Empty node           |  0 | 
 
 ##### Table 50. Group node properties
-| Length   | Type    | Description                        | Value        |
-| :------- | :----   | :--------------------------------- | :----------- |
-| 4      | integer | Node Name string length.           | 
-|      | string | Node Name string.                               |
-|  48    | | Transformation matrix                               |
-|  4    | integer | Child nodes Count                                |
-|  48    | array | Child Nodes array |
+| №  | Length   | Type    | Description                        | Links        |
+| :-- | :------- | :----   | :--------------------------------- | :----  |
+| **1** | 4      | integer | Tagging string length.          |  |
+| **2** |      | string | Tagging string.                    |  |
+| **3** |  48    | | Transformation matrix                     |  |
+| **4** |  4    | integer | Child nodes Count                  |  |
+| **5** |      |  | Child Nodes | see [Table ](#child-nodes) |
 
 ##### Table 51. Light node properties
-| Length   | Type    | Description                        | Value        |
-| :------- | :----   | :--------------------------------- | :----------- |
-|  48    | | Transformation matrix                               |
-| 4      | integer | Unknown variable          | | 
-| 4      | integer | Unknown variable            |  | 
-| 4      | integer | Unknown variable          | | 
-| 4      | integer |Unknown variable            | | 
-| 4      | float |Unknown variable            | | 
-| 4      | float |Unknown variable            | | 
-| 4      | float |Unknown variable            | | 
-| 4      | float |Unknown variable            | | 
-| 4      | float |Unknown variable            | | 
-| 4      | float |Unknown variable            | | 
-| 4      | float |Unknown variable            | | 
-| 4      | float |Unknown variable            | | 
-| 4      | float |Unknown variable            | | 
-| 4      | float |Unknown variable            | | 
-| 4      | float |Unknown variable            | | 
-| 4      | float |Unknown variable            | | 
-| 4      | float |Unknown variable            | | 
-| 4      | float |Unknown variable            | |
-| 1     | byte |Unknown variable            | |     
-|  4    | integer | Child nodes Count                               |
-|     | array | Child Nodes array |
+| №  | Length   | Type    | Description                        | Value | Links        |
+| :-- | :------- | :----   | :--------------------------------- | :-- | :----------- |
+| **1** |  48    | | Transformation matrix                         |      |  |
+| **1** |  4    | integer |  Light Type | see [Table 52](#light-types)  |
+| **Diffuse Color**  |
+| **1** | 4 |      float | integer  | Red (0..255) | 0..1 | |
+| **2** | 4 |      float | integer   | Green (0..255) | 0..1 |  | 
+| **3** | 4 |      float | integer   | Blue (0..255) | 0..1 | |
+| **4** | 4 |      float | integer   | Unknown constant | 1 | |
+| **Ambient Color**  |
+| **1** | 4 |      float | integer  | Red (0..255) | 0..1 | |
+| **2** | 4 |      float | integer   | Green (0..255) | 0..1 |   |
+| **3** | 4 |      float | integer   | Blue (0..255) | 0..1 | |
+| **4** | 4 |      float | integer   | Unknown constant | 1 | |
+| **Color** |
+| **1** | 4 |      float | integer  | Red (0..255) | 0..1 | |
+| **2** | 4 |      float | integer   | Green (0..255) | 0..1 |   |
+| **3** | 4 |      float | integer   | Blue (0..255) | 0..1 | |
+| **4** | 4 |      float | integer   | Unknown constant | 1 | |
+| **SpotLight Properties** |
+| **1** | 4      | float | Multiplier            | |  |
+| **2** | 4      | float | HotSpotSize            | |  |
+| **3** | 4      | float | FalloffSize            | |  |
+| **Far Attenuation** |
+| **1** | 4      | float | Start            | |  |
+| **2** | 4      | float | End            | |  |
+| **1** | 1     | byte | Shadows            | 0 - off, 1 - on |   |   
+| **if (Light Type=8) Projected Light properties** |
+| **1** | 4      | integer  | Unknown constant            | 0 | |
+| **2** | 4      | float | Light Type            | 2 - omni, 1 - directional, 0 - spot  | |
+| **3** | 4      | integer  | Unknown constant            | 0 | |
+| **4** | 4      | integer  | Unknown constant            | 0 | |
+| **5** | 4      | integer  | Unknown constant            | 1 | |
+| **6** | 4      | float | AspectRatio            | | |
+| **Rectangilar Beam Size** |
+| **1** | 4      | float | Width            | | |
+| **2** | 4      | float | Length            | | |
+| **1** | 4      | integer | String length            | | |
+| **2** | 4      | string | Projected Texture name string            | | |
+| **1** |  4    | integer | Child nodes Count             |                   |
+| **2** |     | array | Child Nodes array |  | see [Table ](#child-nodes) |
+
+##### Table 52. Light types
+| №   |  Description                        | id |
+| :-- |  :--------------------------------- | :-- |
+| **1** | directional | 1 | 
+| **2** | Omni | 2 | 
+| **3** | Spot | 5 |
+| **4** | free directional light | 6 |
+| **5** | projected | 8 |
+
+
+ 
+      struct {
+        UINT Length;
+        char TextureFileName[Length]; 
+      } ProjectorMap;
+     } 
+
 
 ##### Table 52. Forest node properties
 | Length   | Type    | Description                        | Value        |
