@@ -9,20 +9,38 @@ To get (download) the specification pages you can either:
 * (not available) Click on the "**Download ZIP**" button (above, on the right) to get the zip archive of the latest version;
 
 ## Current progress
-**3D model files**
-* [POB file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/POB-File-Format) | 70%
-* [QOB file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/QOB-File-Format) | **95%**
-* [CHR file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format) | **95%**
+##### 3D model files
 
-**Level**
+* POB file description | **95%**
 
-* [MAP file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/MAP-File-Format) | 0%
+    **view:** [english](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/POB-File-Format) | [русский](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/) 
 
-**Animation files**
+* QOB file description | **95%**
+ 
+    **view:** [english](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/QOB-File-Format) | [русский](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/) 
 
-* [ANM file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format) | **95%**
-* [BMF file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/BMF-File-Format) | **95%**
+* CHR file description | **95%**
 
-**Texture files**
+    **view:** [english](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format) | [русский](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/) 
 
-* [RSB file description](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format) | **95%**
+##### Level
+
+* MAP file description | **89%** 
+ 
+    **view:** [english](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/MAP-File-Format) | [русский](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/)
+
+##### Animation files
+
+* ANM file description | **95%**
+
+    **view:** [english](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/ANM-File-Format) | [русский](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/)
+
+* BMF file description | **95%**
+
+    **view:** [english](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/BMF-File-Format) | [русский](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/)
+
+##### Texture files
+
+* RSB file description | **95%**
+
+    **view:** [english](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format) | [русский](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/)
