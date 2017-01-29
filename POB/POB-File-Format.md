@@ -14,17 +14,17 @@
 
 ## Table of contents
 
-**1.**  [Introduction](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/POB-File-Format#introduction)
+**1.**  [Introduction](#introduction)
 
-**2.**  [Overview](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/POB-File-Format#overview)
+**2.**  [Overview](#overview)
 
-**3.**  [Sections](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/POB-File-Format#sections)
+**3.**  [Sections](#sections)
 
-&nbsp;&nbsp;**3.1** [File Header](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/POB-File-Format#file-header) 
+&nbsp;&nbsp;**3.1** [File Header](#file-header) 
 
-&nbsp;&nbsp;**3.2** [MaterialList Section](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/POB-File-Format#materiallist-section) 
+&nbsp;&nbsp;**3.2** [MaterialList Section](#materiallist-section) 
 
-&nbsp;&nbsp;**3.3** [GeometryList Section](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/POB-File-Format#geometrylist-section)
+&nbsp;&nbsp;**3.3** [GeometryList Section](#geometrylist-section)
 
 &nbsp;&nbsp;**3.4** [ObjectList Section](#objectlist-section)
 
