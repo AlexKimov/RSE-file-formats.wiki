@@ -525,25 +525,25 @@ Objects array is an array, repeated for the Object count. It contains informatio
 EndModel signature is 13 bytes long.
 
 ##### Table 42
-| Length | Description                                      |
-| :----: | :----------------------------------------------: | 
-| 4      | EndModel signature length. Equal to 9.           | 
-| 9      | EndModel signature: always equal to 'EndModel'.  | 
+| №   | Length | Description                                      |
+| :--- | :----: | :----------------------------------------------: | 
+| **1** | 4      | EndModel signature length. Equal to 9.           | 
+| **2** | 9      | EndModel signature: always equal to 'EndModel'.  | 
 
 ### ObjectList section 
 
 ##### Table 43. ObjectList section structure
-| №     | Length | Type | Section name                  | Description         | 
-| :---- | :-- | :-- | :----------------------- | :------------------ |    
-| **1** | |    | Header                   |                     |
-| **2** | 4 | integer | Root nodes count      | Root nodes count. It is equal 1.    |
-| **2** |  |  | Root Node Header         | Objects hierarchy   |
-| **3** | |     | Nodes array              | Objects hierarchy   | 
+| №     | Length | Type | Section name                  | Description         | Links | 
+| :---- | :-- | :-- | :----------------------- | :------------------ | :-- |    
+| **1** | |    | Header                   |                     | see [Table 44](#table-44-header-structure) |
+| **2** | 4 | integer | Root nodes count      | Root nodes count. It is equal 1.    | |
+| **2** |  |  | Root Node Header         | Header  | see [Table 34](#table-45-root-node-header-structure) |
+| **3** | |     | Nodes section              | Objects hierarchy   | see [Table 34](#table-46-nodes-section-structure) |
 
 ##### Table 44. Header structure
 | Length | Type | Description                                         |
 | :----: | :-- | :-------------------------------------------------: | 
-| 4      | integer | ObjectListList section size.                        | 
+| 4      | integer | Section size.                        | 
 | 4      | integer | ID.                                 | 
 | 4      | integer | "Version." string length. Equal to 8.               | 
 | 8      | string | "Version." string.                                  | 
@@ -562,7 +562,7 @@ EndModel signature is 13 bytes long.
 | 4      | Root node Name string length.           | 
 | 11     | Root node Name string.                               |
 
-##### Table 46. Nodes array structure
+##### Table 46. Nodes section structure
 | №     | Section                  | Description         | 
 | :---- | :----------------------- | :------------------ |    
 | **1** | Node Header              |                     |
