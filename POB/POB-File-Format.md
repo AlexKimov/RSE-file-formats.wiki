@@ -233,6 +233,9 @@ Objects array is an array, repeated for the Object count. It contains informatio
 | variable | array   | Vertex array               | see [Table 17](#table-17-vertex-array-structure) |
 | 4        | integer | 3D models count        |  | 
 | variable | array   | Models array | see [Table 18](#table-18-objects-data-array-structure) | 
+|  |  | Points subsection | see [Points](#points-subsection) | 
+|  |  | Collision objects subsection | see [Collisions](#collision-objects-subsection) | 
+|  |  | Polygons subsection | see [Polygons](#poligons-subsection) |
 
 ##### Table 16. Header
 | Length   | Type    | Description                                        | Value           |
@@ -257,19 +260,32 @@ Objects array is an array, repeated for the Object count. It contains informatio
 *Models array* is an array, repeated for the *3D models Count*. It contains information about texture coordinates, face and texture indexes, normals and color map. It is as follows:
 
 ##### Table 18. Models array structure
+| Length   | Type    | Description                | Value        | Links |
+| :------- | :----   | :------------------------- | :----------- | :-- |
+| 1 |  |  | Properties | see [Table 18.1](#table-18.1-properties) |  | 
+|  | array | Normals1 | see [Table 19](#table-19-normals1-array) | 
+|  | array | Face indexes  | see [Table 20](#table-20-face-indexes-array) |
+|  | array | Texture indexes | see [Table 21](#table-21-texture-indexes-array) | 
+| 4 | integer | Vertex Count | | 
+| 4 | integer | Texture Count | | 
+|  | array | Normals2 | see [Table 22](#table-22-normals2-array) |  
+| If Texture Count > 0 then there is an array of the Texture coordinates |
+|  | array |  Texture coordinates | see [Table 23](#table-23-texture-coordinates-array) | 
+|  | array |  Color map | see [Table 24](#table-24-color-map-array) | 
+
+##### Table 18.1 Properties
 | Length   | Type    | 3ds Max type | Description                | Value        | Links |
 | :------- | :----   | :------ | :------------------------- | :----------- | :-- |
-| **Properties** | |
 | 1 | integer |  | Unknown const | 1 | |   
-| 1 | integer | integer | DetailedDarkmap | 0 - off, 1 - on | |   
-| 1 | integer | integer | DetailTexture | 0 - off, 1 - on |  |  
+| 1 | integer | integer | Detailed Darkmap | 0 - off, 1 - on | |   
+| 1 | integer | integer | Detail Texture | 0 - off, 1 - on |  |  
 | 4 | integer | integer | Index of a material | |   | 
 | 1 | integer | | isTextured | 0 - no, 1 - yes |  | 
 | **if isTextured > 0 then there is one more variable** |  |
 | 4 | integer | integer | Index of a texture | |  |
-| **if isTextured > 0 and DetailTexture > 0 there is one more variable** | 
-| 4 | integer | integer | Index of a DetailTexture | |  |  
-|**MAPs, If value is 4294967295 then it means empty value** | 
+| **if isTextured > 0 and DetailTexture > 0 +1 variable** | 
+| 4 | integer | integer | Index of a Detail Texture | |  |  
+|**MAPs** | 
 | 4 | integer | integer | Unknown variable   |  |  | 
 | 4 | integer | integer | SelfIlluminationMap Index | |   | 
 | 4 | integer | integer | SpecularMap Index | |  |
@@ -277,15 +293,6 @@ Objects array is an array, repeated for the Object count. It contains informatio
 | 4 | integer | integer | ReflectionMap Index | |  |
 | 4 | integer | | MapCount | |  |
 | 4 | integer | integer | Faces Count | | |
-|  | array | | Normals1 | see [Table 19](#table-19-normals1-array) | 
-|  | array | | Face indexes  | see [Table 20](#table-20-face-indexes-array) |
-|  | array | | Texture indexes | see [Table 21](#table-21-texture-indexes-array) | 
-| 4 | integer | integer | Vertex Count | | 
-| 4 | integer | integer | Texture Count | | 
-|  | array | | Normals2 | see [Table 22](#table-22-normals2-array) |  
-| If Texture Count > 0 then there is an array of the Texture coordinates |
-|  | array | |  Texture coordinates | see [Table 23](#table-23-texture-coordinates-array) | 
-|  | array | |  Color map | see [Table 24](#table-24-color-map-array) | 
 
 **Normals1 array** is an array, repeated for the *Face Count*. It contains information about normals coordinates. 
 
@@ -402,9 +409,9 @@ Objects array is an array, repeated for the Object count. It contains informatio
 | **3** | 4 |      float  | Z coordinate |
 | **4** | 4 |      float  | Distance from model origin to face, sign defines direction of normal vector |
 
-#### Objects subsection
+#### Poligons subsection
 
-##### Table 31. Objects subsection structure
+##### Table 31. Poligons subsection structure
 | №   | Length   | Type   | Description      | Links | 
 | :--- | :------- | :----  | :--------------- | :-- | 
 | **1** | 4 |  integer | Objects Count |  |
