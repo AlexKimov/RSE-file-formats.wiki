@@ -648,10 +648,11 @@ Node properties depend on the Node type.
 | **Rectangilar Beam Size** |
 | **1** | 4      | float | Width            | | |
 | **2** | 4      | float | Length            | | |
+| **Projected texture** |
 | **1** | 4      | integer | String length            | | |
-| **2** | 4      | string | Projected Texture name string            | | |
+| **2** |       | string | Projected Texture name string            | | |
 | **1** |  4    | integer | Child nodes Count             |                   |
-| **2** |     | array | Child Nodes array |  | see [Table ](#child-nodes) |
+| **2** |     | array | Child Nodes array, repeated for Child nodes Count |  | see [Child nodes](#child-nodes) |
 
 ##### Table 52. Light types
 | №   |  Description                        | id |
@@ -662,38 +663,29 @@ Node properties depend on the Node type.
 | **4** | free directional light | 6 |
 | **5** | projected | 8 |
 
-
- 
-      struct {
-        UINT Length;
-        char TextureFileName[Length]; 
-      } ProjectorMap;
-     } 
-
-
 ##### Table 52. Forest node properties
-| Length   | Type    | Description                        | Value        |
-| :------- | :----   | :--------------------------------- | :----------- |
-| 4      | integer | Node Name string length.           | |
-|      | string | Node Name string.                               |
-|  48    | | Transformation matrix                               |
+| №  | Length   | Type    | Description                        | Value        |
+| :-- | :------- | :----   | :--------------------------------- | :----------- |
+| **1** | 4      | integer | Tagging string length.          |  |
+| **2** |      | string | Tagging string.                    |  |
+| **3** |  48   | **1**  | | Transformation matrix                               |
 |FOREST SQUARE |
-| 4      | float | X          | |
-| 4      | float | Y           | |
-| 4      | float | Z           |  |
-| 4      | float | X          | |
-| 4      | float | Y           | |
-| 4      | float | Z           |  |
-| 4      | integer | GroupsCount           | | 
-| |
+| **1** | 4      | float | X          | |
+| **2** | 4      | float | Y           | |
+| **3** | 4      | float | Z           |  |
+| **4** | 4      | float | X          | |
+| **5** | 4      | float | Y           | |
+| **6** | 4      | float | Z           |  |
+| **7** | 4      | integer | GroupsCount           | | 
+| **8** | |
 |FOREST SQUARE |
-| 4      | float | X          | |
-| 4      | float | Y           | |
-| 4      | float | Z           |  |
-| 4      | float | X          | |
-| 4      | float | Y           | |
-| 4      | float | Z           |  |
-| 4      | integer | GroupsCount           | | 
+| **1** | 4      | float | X          | |
+| **2** | 4      | float | Y           | |
+| **3** | 4      | float | Z           |  |
+| **4** | 4      | float | X          | |
+| **5** | 4      | float | Y           | |
+| **6** | 4      | float | Z           |  |
+| **6** | 4      | integer | GroupsCount           | | 
 |  48    | | Transformation matrix                               |
 | 4      | integer | LODModelNameCount          | |
 |     |

@@ -43,4 +43,4 @@ To get (download) the specification pages you can either:
 
 * RSB file description | **95%**
 
-    **view:** [english](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format) | [русский](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/)
+    **view:** [english](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format) | [русский](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format-RUS)
