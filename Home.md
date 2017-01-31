@@ -39,7 +39,7 @@ To get (download) the specification pages you can either:
 
     **view:** [english](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/BMF-File-Format) | [русский](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/)
 
-#### Texture files
+### Texture files
 
 * RSB file description | **95%**
 
