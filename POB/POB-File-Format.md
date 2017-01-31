@@ -97,7 +97,7 @@ The MaterialList section contains information about object's materials and textu
 MaterialList section header is 41 bytes long. It is structured as follows:
 
 ##### Table 4. MaterialList header
-| №     || Length | Type    | Description                                        | Value           |
+| №     | Length | Type    | Description                                        | Value           |
 | :--- | :----- | :----   | :------------------------------------------------- | :-------------- |
 | **1** | 4      | integer | MaterialList section size.                         | variable        |
 | **2** | 4      | integer | ID                                     | 8               | 
