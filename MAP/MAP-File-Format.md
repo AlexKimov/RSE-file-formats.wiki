@@ -518,15 +518,186 @@ Objects array is an array, repeated for the Object count. It contains informatio
 | **3** | 2 |  integer  | Third point index |
 | **4** | 2 |  integer  | Unknown variable |
 
-### EndModel Signature
+### PortalList section 
 
-EndModel signature is 13 bytes long.
+##### Table 42. PortalList section structure
+| №     | Length | Type | Description         | Links | 
+| :---- | :-- | :-- | :----------------------- | :------------------ | :-- |    
+| **1** | |    | Header                        | see [Table 43](#table-43-portallist-section-structure) |
+| **2** | 4 | integer | Portals count    | |
+| **2** |  |  | Portals Array          | see [Table 44](#table-44-portal-array-structure) |
 
-##### Table 42
-| №   | Length | Description                                      |
-| :--- | :----: | :----------------------------------------------: | 
-| **1** | 4      | EndModel signature length. Equal to 9.           | 
-| **2** | 9      | EndModel signature: always equal to 'EndModel'.  | 
+##### Table 43. PortalList Section Header
+| № | Length   | Type    | Description                                        | Value           |
+| :--- | :------- | :----   | :------------------------------------------------- | :-------------- |
+| **1** | 4        | integer | Section size.                                      |                 |
+| **2** | 4        | integer | ID.                                     |                 | 
+| **3** | 4        | integer | "Version." string length.            | 8               |
+| **4** | 8        | string  | "Version." string.                                 | "Version."      | 
+| **5** | 4        | integer | Version value.                                     |                 | 
+| **6** | 4        | integer | PortalList string length.                         |      11           |
+| **7** | | string  | PortalList string.                                |    "PortalList."             |
+
+##### Table 44. Portal array structure
+| № | Length   | Type    | Description                                        | Value           |
+| :--- | :------- | :----   | :------------------------------------------------- | :-------------- |
+| **Header** |
+| **1** | 4        | integer | Section size.                                      |                 |
+| **2** | 4        | integer | ID.                                     |                 | 
+| **3** | 4        | integer | "Version." string length.            | 8               |
+| **4** | 8        | string  | "Version." string.                                 | "Version."      | 
+| **5** | 4        | integer | Version value.                                     |                 | 
+| **6** | 4        | integer | Portal Name string length.                         |                 |
+| **7** | | string  | Portal Name string.                                |                 | 
+| **Properties** |
+| **1** | 4        | integer | Vertexes Count                                    |                 |
+| **Vertex array, repeated for Vertexes Count** |
+| **1** | 4 |      float  | X coordinate | |
+| **2** | 4 |      float  | Y coordinate | |
+| **3** | 4 |      float  | Z coordinate | |
+| **1** | 4        | integer | Room Number 
+| **2** | 4        | integer | Opposite Room Number 
+| **3** | 1        | integer | Unknown const | 0 |
+
+
+### OccluderList section 
+
+##### Table 45. OccluderList section structure
+| №     | Length | Type | Description         | Links | 
+| :---- | :-- | :-- | :----------------------- | :------------------ | :-- |    
+| **1** | |    | Header                        | see [Table 46](#table-46-occluderlist-ection-structure) |
+| **2** | 4 | integer | Occluders count    | |
+| **2** |  |  | Occluders Array          | see [Table 47](#table-47-occluder-array-structure) |
+
+##### Table 46. OccluderList Section Header
+| № | Length   | Type    | Description                                        | Value           |
+| :--- | :------- | :----   | :------------------------------------------------- | :-------------- |
+| **1** | 4        | integer | Section size.                                      |                 |
+| **2** | 4        | integer | ID.                                     |                 | 
+| **3** | 4        | integer | "Version." string length.            | 8               |
+| **4** | 8        | string  | "Version." string.                                 | "Version."      | 
+| **5** | 4        | integer | Version value.                                     |                 | 
+| **6** | 4        | integer | OccluderList string length.                         |    13             |
+| **7** | | string  | OccluderList string.                                |     "OccluderList."            |
+
+##### Table 47. Occluder array structure
+| № | Length   | Type    | Description                                        | Value           |
+| :--- | :------- | :----   | :------------------------------------------------- | :-------------- |
+| **Header** |
+| **1** | 4        | integer | Section size.                                      |                 |
+| **2** | 4        | integer | ID.                                     |                 | 
+| **3** | 4        | integer | "Version." string length.            | 8               |
+| **4** | 8        | string  | "Version." string.                                 | "Version."      | 
+| **5** | 4        | integer | Version value.                                     |                 | 
+| **6** | 4        | integer | Occluder Name string length.                         |                 |
+| **7** | | string  | Occluder Name string.                                |                 | 
+| **Properties** |
+| **1** | 4        | integer | Vertexes Count                                    |                 |
+| **Vertex array, repeated for Vertexes Count** |
+| **1** | 4 |      float  | X coordinate | |
+| **2** | 4 |      float  | Y coordinate | |
+| **3** | 4 |      float  | Z coordinate | |
+| **1** | 2        | integer | Unknown variable             |                        |      
+| **2** | 4        | integer | Unknown variable              |                        |      
+| **3** | 1        | integer | Unknown variable             |                         | 
+| **4** | 1        | integer | Unknown variable              |                        |            
+
+### LightList section 
+
+##### Table 48. LightList section structure
+| №     | Length | Type | Description         | Links | 
+| :---- | :-- | :-- | :----------------------- | :------------------ | :-- |    
+| **1** | |    | Header                        | see [Table 49](#table-49-lightlist-section-header) |
+| **2** | 4 | integer | Light count    | |
+| **2** |  |  | Light Array          | see [Table 50](#table-50-light-array-structure) |
+
+##### Table 49. LightList Section Header
+| № | Length   | Type    | Description                                        | Value           |
+| :--- | :------- | :----   | :------------------------------------------------- | :-------------- |
+| **1** | 4        | integer | Section size.                                      |                 |
+| **2** | 4        | integer | ID.                                     |                 | 
+| **3** | 4        | integer | "Version." string length.            | 8               |
+| **4** | 8        | string  | "Version." string.                                 | "Version."      | 
+| **5** | 4        | integer | Version value.                                     |                 | 
+| **6** | 4        | integer | lightList string length.                         |    9             |
+| **7** | | string  | LightList string.                                |     "LightList."            |
+
+##### Table 50. Light array structure
+| № | Length   | Type    | Description                                        | Value           |
+| :--- | :------- | :----   | :------------------------------------------------- | :-------------- |
+| **Header** |
+| **1** | 4        | integer | Section size.                                      |                 |
+| **2** | 4        | integer | ID.                                     |                 | 
+| **3** | 4        | integer | "Version." string length.            | 8               |
+| **4** | 8        | string  | "Version." string.                                 | "Version."      | 
+| **5** | 4        | integer | Version value.                                     |                 | 
+| **6** | 4        | integer | light Name string length.                         |                 |
+| **7** | | string  | light Name string.                                |                 | 
+| **Properties** |
+| **1** | 4 | integer | Count                   |     |
+| **2** | 4 | integer | LightType                    |  0 - ambient, 6 - sun   |
+| **1** | 4 | float | Angle                   |     |
+| **1** | 4 | float | Unknown variable                   |     |
+| **1** | 4 | float | Unknown variable                   |     |
+| **1** | 4 | float | Unknown variable                   |     |
+| **1** | 4 | float | Unknown variable                   |     |
+| **1** | 4 | float | Atennuation                   |     |
+| **1** | 4 | float | Unknown variable                   |     |
+| **Direction** |
+| **1** | 4 | float | Unknown variable                   |     |
+| **2** | 4 | float | Unknown variable                   |     |
+| **3** | 4 | float | Unknown variable                   |     |
+| **4** | 4 | float | Unknown variable                   |     |
+| **5** | 4 | float | Unknown variable                   |     |
+| **6** | 4 | float | Unknown variable                   |     |
+| **7** | 4 | float | Unknown variable                   |     |
+| **Position** |
+| **1** | 4 | float | X                   |     |
+| **2** | 4 | float | Y                   |     |
+| **3** | 4 | float | Z                  |     |
+| **1** | 4 | float | Unknown variable                   |     |
+| **2** | 4 | float | Unknown variable                   |     |
+| **3** | 4 | float | Unknown variable                   |     |
+| **4** | 4 | float | Unknown variable                   |     |
+| **5** | 4 | float | Unknown variable                   |     |
+| **1** | 1 | integer | AlwaysOn                   |     |
+| **Color** |
+| **1** | 4 | float | Red                   |     |
+| **2** | 4 | float | Green                   |     |
+| **3** | 4 | float | Blue                  |     |
+| **1** | 4 | float | Unknown variable                   |     |
+| **2** | 1 | integer | Unknown variable                   |     |
+| **3** | 1 | integer | CastShadows                  |     |
+| **4** | 1 | integer | Unknown variable                   |     |
+| **5** | 1 | integer | Negative                   |     |
+| **6** | 4 |  integer | Name Length |  |
+| **7** |  |  string | Name string |  |
+| **8** | 4 |  integer | ProjectedTexture string Length |  |
+| **9** |  |  string | Projected string Texture |  |
+| **10** | 4 | integer | LinearAttenuation                   |     |
+| **11** | 1 | integer | Unknown variable                   |     |
+| **12** | 1 | integer | DecayOn                  |     |
+| **13** | 4 | FLOAT | DecayStart                   |     |
+| **14** | 4 | BYTE | DynLightActors                   |     |
+
+### VFogList section 
+
+##### Table . VFogList section structure
+| №     | Length | Type | Description         | Links | 
+| :---- | :-- | :-- | :----------------------- | :------------------ | :-- |    
+| **1** | |    | Header                        | see [Table ](#table--vfoglist-section-header) |
+| **2** | 4 | integer | VFog Count    | |
+
+##### Table . VFogList Section Header
+| № | Length   | Type    | Description                                        | Value           |
+| :--- | :------- | :----   | :------------------------------------------------- | :-------------- |
+| **1** | 4        | integer | Section size.                                      |                 |
+| **2** | 4        | integer | ID.                                     |                 | 
+| **3** | 4        | integer | "Version." string length.            | 8               |
+| **4** | 8        | string  | "Version." string.                                 | "Version."      | 
+| **5** | 4        | integer | Version value.                                     |                 | 
+| **6** | 4        | integer | VFogList string length.                         |    13             |
+| **7** | | string  | VFogList string.                                |     "VFogList."            |
 
 ### ObjectList section 
 
@@ -625,8 +796,8 @@ Node properties depend on the Node type.
 | **4** | 4 |      float | integer   | Unknown constant | 1 | |
 | **Color** |
 | **1** | 4 |      float | integer  | Red (0..255) | 0..1 | |
-| **2** | 4 |      float | integer   | Green (0..255) | 0..1 |   |
 | **3** | 4 |      float | integer   | Blue (0..255) | 0..1 | |
+| **2** | 4 |      float | integer   | Green (0..255) | 0..1 |   |
 | **4** | 4 |      float | integer   | Unknown constant | 1 | |
 | **SpotLight Properties** |
 | **1** | 4      | float | Multiplier            | |  |
@@ -922,13 +1093,118 @@ Transformation matrix is the same one from 3ds Max.
 | 4  | float | y |
 | 4  | float | z |
         
+### RoomList section 
 
-### EndMAP Signature
+##### Table 48. RoomList section structure
+| №     | Length | Type | Description         | Links | 
+| :---- | :-- | :-- | :----------------------- | :------------------ | :-- |    
+| **1** | |    | Header                        | see [Table 49](#table-49-lightlist-section-header) |
+| **2** | 4 | integer | Room count    | |
+| **2** |  |  | Room Array          | see [Table 50](#table-50-light-array-structure) |
 
-EndMAP signature is 39 bytes long.
+##### Table 49. RoomList Section Header
+| № | Length   | Type    | Description                                        | Value           |
+| :--- | :------- | :----   | :------------------------------------------------- | :-------------- |
+| **1** | 4        | integer | Section size.                                      |                 |
+| **2** | 4        | integer | ID.                                     |                 | 
+| **3** | 4        | integer | "Version." string length.            | 8               |
+| **4** | 8        | string  | "Version." string.                                 | "Version."      | 
+| **5** | 4        | integer | Version value.                                     |                 | 
+| **6** | 4        | integer | RoomList string length.                         |    8             |
+| **7** | | string  | RoomList string.                                |     "RoomList."            |
 
-##### Table 
-| Length | Description                                    |
-| :----: | :--------------------------------------------: | 
-| 4      | EndMAP signature length. Equal to 7.           | 
-| 7      | EndMAP signature: always equal to 'EndMAP.'.    | 
+##### Table 50. Room array structure
+| № | Length   | Type    | Description                                        | Value           |
+| :--- | :------- | :----   | :------------------------------------------------- | :-------------- |
+| **Header** |
+| **2** | 4        | integer | ID.                                     |    12             | 
+| **3** | 4        | integer | "Version." string length.            | 8               |
+| **4** | 8        | string  | "Version." string.                                 | "Version."      | 
+| **5** | 4        | integer | Version value.                                     |                 | 
+| **6** | 4        | integer | Room Name string length.                         |                 |
+| **7** | | string  | Room Name string.                                |                 | 
+| **Properties** |
+| **1** | 1 | integer | Unknown variable                    |     |
+| **2** | 4 | integer | Unknown variable                    |     |
+| **3** | 4 | integer | Shermanlevel count                    |     |
+| **Sherman level array, repeated for the Shermanlevel count **|
+| **1** | 4 | integer | Shermanlevel count                    |     |
+| **2** | 4 | integer | Name string length.   |  |
+| **3** |   | string | Name string string.              | |
+| **4** | 4 | integer | Count    | |  
+| **5** | 48 | | Transformation matrix     | |  
+| **Coordinates array, repeated for the Count** |  
+| **1** | 4 |      float  | X coordinate | |
+| **2** | 4 |      float  | Y coordinate | |
+| **3** | 4 |      float  | Z coordinate | |
+| **4** | 4 |      float  | X coordinate | |
+| **5** | 4 |      float  | Y coordinate | |
+| **6** | 4 |      float  | Z coordinate | |  
+| **7** | 4 | integer | Unknown variable   | |       
+| **8** | 4 | float | | **3** | 4 | integer | Count    | |
+| **9** | 1 | integer | Unknown variable   | | 
+| **End of the Coordinates array** |
+| **End of the Sherman level array** |
+| **1** | 4 | integer | Unknown variable    | |
+| **2** | 4 | float | Unknown variable | |
+| **3** | 4 | float | Unknown variable | |
+| **4** | 4 | integer | Unknown variable    | |
+| **5** | 4 | integer | Unknown variable    | |
+
+
+### TransitionList section 
+
+##### Table 48. TransitionList section structure
+| №     | Length | Type | Description         | Links | 
+| :---- | :-- | :-- | :----------------------- | :------------------ | :-- |    
+| **1** | |    | Header                        | see [Table 49](#table-49-lightlist-section-header) |
+| **2** | 4 | integer | Transition count    | |
+| **2** |  |  | Transition Array          | see [Table 50](#table-50-light-array-structure) |
+
+##### Table 49. TransitionList Section Header
+| № | Length   | Type    | Description                                        | Value           |
+| :--- | :------- | :----   | :------------------------------------------------- | :-------------- |
+| **1** | 4        | integer | Section size.                                      |                 |
+| **2** | 4        | integer | ID.                                     |                 | 
+| **3** | 4        | integer | TransitionList string length.                         |    15             |
+| **4** | | string  | TransitionList string.                                |     "TransitionList."            |
+
+##### Table 50. Transition array structure
+| № | Length   | Type    | Description                                        | Value           |
+| :--- | :------- | :----   | :------------------------------------------------- | :-------------- |
+| **1** | 4 | integer | Name string length.   |  |
+| **2** |   | string | Name string string.              | |
+| **Coordinates** |  
+| **1** | 4 |      float  | X1 coordinate | |
+| **2** | 4 |      float  | Y1 coordinate | |
+| **3** | 4 |      float  | Z1 coordinate | |
+| **4** | 4 |      float  | X2 coordinate | |
+| **5** | 4 |      float  | Y2 coordinate | |
+| **6** | 4 |      float  | Z2 coordinate | |  
+
+### PlanningLevelList section 
+
+##### Table 48. PlanningLevelList section structure
+| №     | Length | Type | Description         | Links | 
+| :---- | :-- | :-- | :----------------------- | :------------------ | :-- |    
+| **1** | |    | Header                        | see [Table 49](#table-49-lightlist-section-header) |
+| **2** | 4 | integer | PlanningLevel count    | |
+| **3** |  |  | PlanningLevel Array          | see [Table 50](#table-50-light-array-structure) |
+
+##### Table 49. PlanningLevelList Section Header
+| № | Length   | Type    | Description                                        | Value           |
+| :--- | :------- | :----   | :------------------------------------------------- | :-------------- |
+| **1** | 4        | integer | Section size.                                      |                 |
+| **2** | 4        | integer | ID.                                     |                 | 
+| **3** | 4        | integer | PlanningLevelList string length.                         |    17             |
+| **4** | | string  | PlanningLevelList string.                                |     "PlanningLevelList."            |
+
+##### Table 50. PlanningLevel array structure
+| № | Length   | Type    | Description                                        | Value           |
+| :--- | :------- | :----   | :------------------------------------------------- | :-------------- |
+| **1** | 4 | float | Unknown variable   |  |
+| **2** | 4  | float | Unknown variable              | |
+| **3** | 4  | float | Room Count             | |
+| **Room array, repeated for the Room count** |
+| **1** | 4 | integer | Name string length.   |  |
+| **2** |   | string | Name string string.              | |
