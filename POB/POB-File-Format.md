@@ -32,7 +32,7 @@
 This document describes the structure of the POB file format used by the **GRE** (Ghost Recon engine). **GR** (Ghost Recon) game **POB** files are stored in the "Model" folder and has an extension of ".pob". 
 
 ## Overview
-The **POB** file contains the information about static, dynamic (animated) and moving in-game 3D objects: vehicles, aviation, military equipment, effect particles. For example, tanks or helicopters, guns, boats and explosion effects are stored in this type of game files. It includes information about materials, textures, 3d geometry, object's animations and additional data for a game engine, such as object tagging. The **POB** file can store only one tagged in-game object, e.g. one tank T82 or one machinegun. You can create the **POB** files with official developer plugin for 3DS MAX 3-5 version. 
+The **POB** file contains the information about static, dynamic (animated) and moving in-game 3D objects: vehicles, aviation, military equipment, effect particles. For example, tanks or helicopters, guns, boats and explosion effects are stored in this type of game files. It includes information about materials, textures, 3d geometry, object's animations and additional data for a game engine, such as object tagging. The **POB** file can store only one tagged in-game object, e.g. one tank or one machinegun. You can create the **POB** files with an official developer plugin for 3DS MAX 3-5 version. 
 
 ### Overall file structure
 
@@ -407,8 +407,8 @@ Objects array is an array, repeated for the Object count. It contains informatio
 | **7** | ^WeaponFX | WeaponFX | muzzle flash point |
 | **7** | ^[d0]*specialeffectname* | [d0]*specialeffectname* | special effect point name, it spawn effects when a vehicle is destroyed |
 
-#### Collision objects subsection
 
+#### Collision objects subsection
 ##### Table 32. Collision objects subsection structure
 | №   | Length   | Type  |   Description      | Links | 
 | :--- | :------- | :----  | :--------------- | :-- | 
@@ -652,233 +652,259 @@ Node properties depend on the Node type.
 | **1** | 4      | integer | String length            | | |
 | **2** |       | string | Projected Texture name string            | | |
 | **1** |  4    | integer | Child nodes Count             |                   |
-| **2** |     | array | Child Nodes array, repeated for Child nodes Count |  | see [Child nodes](#child-nodes) |
+| **2** |     | array | Child Nodes array, repeated for Child nodes Count |  | [Table 46](#table-46-nodes-section-structure) |
 
 ##### Table 52. Light types
-| №   |  Description                        | id |
-| :-- |  :--------------------------------- | :-- |
+| №   |  type     | id |
+| :-- |  :----------- | :-- |
 | **1** | directional | 1 | 
 | **2** | Omni | 2 | 
 | **3** | Spot | 5 |
 | **4** | free directional light | 6 |
 | **5** | projected | 8 |
 
-##### Table 52. Forest node properties
-| №  | Length   | Type    | Description                        | Value        |
-| :-- | :------- | :----   | :--------------------------------- | :----------- |
-| **1** | 4      | integer | Tagging string length.          |  |
-| **2** |      | string | Tagging string.                    |  |
-| **3** |  48   | **1**  | | Transformation matrix                               |
-|FOREST SQUARE |
-| **1** | 4      | float | X          | |
-| **2** | 4      | float | Y           | |
-| **3** | 4      | float | Z           |  |
-| **4** | 4      | float | X          | |
-| **5** | 4      | float | Y           | |
-| **6** | 4      | float | Z           |  |
-| **7** | 4      | integer | GroupsCount           | | 
-| **8** | |
-|FOREST SQUARE |
-| **1** | 4      | float | X          | |
-| **2** | 4      | float | Y           | |
-| **3** | 4      | float | Z           |  |
-| **4** | 4      | float | X          | |
-| **5** | 4      | float | Y           | |
-| **6** | 4      | float | Z           |  |
-| **6** | 4      | integer | GroupsCount           | | 
-|  48    | | Transformation matrix                               |
-| 4      | integer | LODModelNameCount          | |
-|     |
-| 4      | integer | Node Name string length.           | |
-|      | string | Node Name string.                               |
-| 4      | integer | LODE Switch Distance          | |
-|  4    | integer | Child nodes Count                               |
-|      | array | Child Nodes array |
-
 ##### Table 53. Animation node properties
-| Length   | Type    | Description                        | Value        |
-| :------- | :----   | :--------------------------------- | :----------- |
-| 4      | integer | Node Name string length.           | 
-|      | string | Node Name string.                               |
-|  48    | | Transformation matrix                               |
-|        |
-| 4 | integer | Position OutOfRange Type | 0 - const, 1 - cycle, 3 - ping-pong |
-| 4 | integer | Rotation OutOfRange Type | 0 - const, 3 - ping-pong |
-| 4 | integer | Unknown variable | |
-| 4 | float | | Unknown variable |
-| 2 | integer | Unknown variable | |
-| 4 | integer | Unknown variable  | |
-| 2 | integer | Unknown variable | |
-| 4 | integer | Unknown variable | |  
-| 1 | byte  | Unknown variable | |
-| 1 | byte  | Unknown variable | | 
-| 1 | byte  | Unknown variable | |  
-| 
-| 4 | integer | Keys Count | |
+| №    | Length   | Type    | Description                        | Value        |
+| :-- | :------- | :----   | :--------------------------------- | :----------- |
+| **1** | 4 | integer | Node properties string length.   |  |
+| **2** |   | string | Node properties string.              | |
+| **3** | 48 | | Transformation matrix     | |
+| **Animation properties** |
+| **1** | 4 | integer | Position Out-Of-Range Type | see [Table 54](#table-54-out-of-range-type) |
+| **2** | 4 | integer | Rotation Out-Of-Range Type | see [Table 54](#table-54-out-of-range-type) |
+| **3** | 4 | integer | Unknown variable | |
+| **4** | 4 | float | | Unknown variable |
+| **5** | 2 | integer | Unknown variable | |
+| **6** | 4 | integer | Unknown variable | |
+| **7** | 2 | integer | Unknown variable | |
+| **8** | 4 | integer | Unknown variable | |  
+| **9** | 1 | integer  | Unknown variable | |
+| **10** | 1 | integer  | Unknown variable | | 
+| **11** | 1 | integer  | Unknown variable | |  
+| **Animations** |
+| **Movement animation** |
+| **1** | 4 | integer | Position *Keys Count* | |
+| **2** | 4 | integer | Controller Type | [Table 55](#table-55-position-controller-types) |
+| **if (Controller Type = 3) 5 vars** |
+| **1** | 4 | integer | Unknown constant | 0 |
+| **2** | 4 | float | Time | |
+| **Position (x,y,z)** |
+| **1** | 4 | float | X | |
+| **2** | 4 | float | Y | |
+| **3** | 4 | float | Z | |
+| **if (Controller Type = 5) 8 vars** |
+| **1** | 4 | integer | Unknown constant | 0 |
+| **2** | 4 | float | Time | |
+| **Position (x,y,z)** |
+| **1** | 4 | float | X | |
+| **2** | 4 | float | Y | |
+| **3** | 4 | float | Z | |
+| **4** | 4 | float | Tension | |
+| **5** | 4 | float | Contunioty | |
+| **6** | 4 | float | Bias | |     
+| **Rotation animation** |
+| **1** | 4 | integer | Rotation *Keys Count* | |
 | **Keys Array** |
-| 4 | integer | Controller Type | 3 - Linear Position, 5 - TCB Position |
-| **if (ControllerType = 3) 5 vars** |
-| 4 | integer | Unknown variable | |
-| 4 | float | Time | |
-| 4 | float | X | |
-| 4 | float | Y | |
-| 4 | float | Z | |
-| **if (ControllerType = 5) 8 vars** |
-| 4 | integer | Unknown variable | |
-| 4 | float | Time | |
-| 4 | float | X | |
-| 4 | float | Y | |
-| 4 | float | Z | |
-| 4 | float | Tension | |
-| 4 | float | Contunioty | |
-| 4 | float | Bias | |     
-|                            |
-| 4 | integer | Keys Count | |
-| **Keys Array** |
-| 4 | integer | Unknown variable | |
-| 4 | integer | Controller Type | 4 - Linear Rotation |
-| 4 | float | Time | |
-| 4 | float | Unknown variable | |
-| 4 | float | Unknown variable | |
-| 4 | float | Unknown variable | |
-| 4 | float | X | |
-| 4 | float | Y | |
-| 4 | float | Z | |
-| 4 | float | Angle | |   
-|  4    | integer | Child nodes Count                               |
-|      | array | Child Nodes array |
+| **1** | 4 | integer | Unknown constant | 0 |
+| **2** | 4 | integer | Controller Type | 4 - Linear Rotation |
+| **3** | 4 | float | Time | |
+| **4** | 4 | float | Unknown variable | |
+| **5** | 4 | float | Unknown variable | |
+| **6** | 4 | float | Unknown variable | |
+| **Rotation quats (x ,y, z, angle)** |
+| **1** | 4 | float | X | |
+| **2** | 4 | float | Y | |
+| **3** | 4 | float | Z | |
+| **3** | 4 | float | Angle | |   
+| **1** | 4 | integer | Child nodes Count | |
+| **2** |   | array | Child Nodes array | [Table 46](#table-46-nodes-section-structure) |
 
-##### Table 54. Particle node properties
-| Length   | Type    | Description                        | Value        |
-| :------- | :----   | :--------------------------------- | :----------- |
-|  48    | | Transformation matrix
-| |                               |
-| 1 | byte | Unknown variable | |
-| 4 | integer | SpawnOnDeath | 1 - on, 0 - off |
-| 4 | integer | Unknown variable | |
-| 4 | float | Unknown variable | |
-| 4 | float | Unknown variable | |
-| 4 | float | Unknown variable | |
-| 4 | float | Unknown variable | |
-| 4 | float | Unknown variable | |
-| 1 | byte | Unknown variable | |
-| 1 | byte | Unknown variable | |
-| 4 | integer | Unknown variable | |
-| 1 | byte | Unknown variable | |
-| 4 | integer | Particle System Type | 0 - Blizzard, 1 - Snow, 2 - Spray, 3 - SuperSpray, 4 - PArray, 5 - PCloud |
-| Properties String |
-| 4 | integer | Properties Strings Length | |
-| 4 | string | Properties Strings | |
-| Emitter Size |
-| 4 | float | Length | |
-| 4 | float | Width | |
-| 4 | float | Height | 0 - 2D, >0 - 3D |
-| PARTICLE MOTION |
-| 4 | float | Particle Speed| |
-| 4 | float | Particle Speed Variation | |
-| PARTICLE Size |
-| 4 | float | GrowFor| |
-| 4 | float | FadeFor | | 
-| 4 | FLOAT | Unknown variable | | 
-| 4 | FLOAT | Unknown variable | | 
-| PARTICLE TIMING |
-| 4 | float | Life | |
-| 4 | float | Life Variation | |   
-| PARTICLE SIZE |
-| 4 | float | Particle Size| |
-| 4 | float | Particle Size Variation | |  
-| PARTICLE QUANTITY |
-| 4 | float | Use Rate | |
-| 4 | float | Use Total | |  
-| Spin Axis Control |
-| 4 | float | SpinAxisControlType | 0 - Random, 2- user defined |
-| 4 | float | XAxis | |  
-| 4 | float | YAxis | |
-| 4 | float | ZAxis | |
-| 4 | float | Variation | |     
-| 4 | FLOAT | Unknown variable | | 
-| 4 | FLOAT | Unknown variable | |   
-| PARTICLE FORMATION |
-| 4 | float | OffAxis | | 
-| 4 | float | Spread | | 
-| 4 | float | OffPlane | | 
-| 4 | float | Spread | | 
-|  |
-| 4 | float | Unknown variable | | 
-| 4 | float | Unknown variable | |
-| 4 | float | Unknown variable | | 
-| 4 | float | Unknown variable | |
-| 4 | integer | Unknown variable | | 
-| 4 | float | Unknown variable | | 
-| 4 | float | Unknown variable | |
-| 4 | float | Unknown variable | | 
-| 4 | float | Unknown variable | | 
-| Spin Speed Controls | 
-| 4 | float | SpinTime | | 
-| 4 | float | SpinTimeVariation | |
-| 4 | float | Phase | | 
-| 4 | float | PhaseVariation | |       
-| |
-| 4 | integer | particle Type | 0 - , 2 - object fragments | 
-| 4 | integer | Spawn Type | 0 - , 2 - instanced geometry | 
-| |   
-| 4 | integer | Spawns | | 
-| 4 | integer | Unknown variable | |
-| 4 | float | Unknown variable | |
-| 4 | float | Unknown variable | |
-| PARTICLE TIMING | 
-| 4 | float | EmiStart | | 
-| 4 | float | EmiStop | | 
-| |   
-| 4 | integer | Unknown variable | |   
-| 4 | integer | UseTotal | |
-| 4 | byte | isTextured | |
-| if (isTextured) two more vars |  
-| 4 | integer | Length | | 
-| 4 | string | Properties string | | 
-| |
-| 4 | float | Unknown variable | | 
-| 4 | float | Unknown variable | |
-| 4 | float | Unknown variable | | 
-| 4 | float | Unknown variable | |
-| 4 | float | Unknown variable | | 
-| 4 | float | Unknown variable | |
-| 4 | float | Unknown variable | | 
-| 4 | float | Unknown variable | |
-| 4 | float | Unknown variable | | 
-| 4 | float | Unknown variable | |
-| 4 | float | Unknown variable | | 
-| 4 | float | Unknown variable | |
-| 4 | float | Unknown variable | |
-| 4 | integer | Unknown variable  | | 
-|  |  | Header  | |    
-| 4 | integer | Object Properties String Length | | 
-| 4 | string | Object Properties string | |  
-| 48 | | Transformation matrix  | |   
-| 4 | integer | Unknown variable  | | 
-|  |  | Header  | |  
-| 1 | byte | Unknown variable | |   
-| |
-| 4 | integer | Dynamics Type  | 2 - Pbomb (Parray) |     
-| 4 | float | Duration | | 
-| 4 | float | Strength | |
-| 4 | float | Strength | | 
-| 4 | integer | ExplosionType | 2 - Eponential |
-| 4 | float | X | | 
-| 4 | float | Y | |
-| 4 | float | Z | | 
-| 4 | float | Unknown variable | |
-| 4 | float | Unknown variable | |
-| 4 | float | Unknown variable | |
-| 4 | float | Blast Symmetry | 1 - cylindrical |
-| 4 | float | Start Time | |
-| 4 | float | Chaos | |
+##### Table 54. Out-Of-Range Type
+| №   | Type    | ID |
+| :------- | :------ | :------ |
+| **1** | Constant | 0 |
+| **2** | Ccycle | 1 |
+| **3** | Ping-Pong | 2 |
+
+##### Table 55. Position controller types
+| №   | Type    | ID |
+| :------- | :------ | :------ |
+| **1** | Linear Position | 3 |
+| **2** | TCB Position | 5 |
+
+##### Table 56. Particle node properties
+| №   | Length   | Type    | Description                        | Value       |
+| :-- | :------- | :----   | :--------------------------------- | :----------- |
+| **1** |  48    | | Transformation matrix | |
+| **Base properties**|
+| **1** | 4 | integer | Unknown constant | 1 |
+| **2** | 4 | integer | Spawn On Death | 1 - on, 0 - off |
+| **3** | 4 | float | Animation Start Time (Ticks) | |
+| **4** | 4 | float | Animation Length Time (Ticks) | |
+| **5** | 4 | float | Ticks Per Frame | 4800 |
+| **6** | 4 | float | Unknown constant | |
+| **7** | 1 | byte | Unknown variable | |
+| **8** | 1 | byte | Unknown variable | |
+| **9** | 1 | byte | Unknown variable | |
+| **1** | 4 | integer | Particle System Type | see [Table 55]() |
+| **Properties String** |
+| **1** | 4 | integer | Properties Strings Length | |
+| **2** | 4 | string | Properties Strings | |
+| **Emitter Size** |
+| **1** | 4 | float | Length | |
+| **2** | 4 | float | Width | |
+| **3** | 4 | float | Height | |
+| **PARTICLE MOTION** |
+| **1** | 4 | float | Particle Speed| |
+| **2** | 4 | float | Particle Speed Variation | |
+| **PARTICLE Size** |
+| **1** | 4 | float | GrowFor| |
+| **2** | 4 | float | FadeFor | | 
+| **1** | 4 | float | Unknown constant | 0 | 
+| **2** | 4 | float | Unknown constant | 0 | 
+| **PARTICLE TIMING** |
+| **1** | 4 | float | Life | |
+| **2** | 4 | float | Life Variation | |   
+| **PARTICLE SIZE** |
+| **1** | 4 | float | Particle Size| |
+| **2** | 4 | float | Particle Size Variation | |  
+| **PARTICLE QUANTITY** |
+| **1** | 4 | float | Use Rate | |
+| **2** | 4 | float | Use Total | |  
+| **Spin Axis Control** |
+| **1** | 4 | float | Spin Axis Control Type | 0 - Random, 2- user defined |
+| **2** | 4 | float | XAxis | |  
+| **3** | 4 | float | YAxis | |
+| **4** | 4 | float | ZAxis | |
+| **5** | 4 | float | Variation | |     
+| **1** | 4 | float | Unknown variable | | 
+| **2** | 4 | float | Unknown variable | |   
+| **3** | 4 | float | Unknown variable | |
+| **4** | 4 | float | Unknown variable | |
+| **5** | 4 | float | Unknown variable | |
+| **6** | 4 | float | Unknown variable | |
+| **7** | 4 | float | Unknown variable | |
+| **8** | 4 | float | Unknown variable | |
+| **9** | 4 | float | Unknown variable | |
+| **10** | 4 | float | Unknown variable | | 
+| **1** | 4 | integer | Particle Motion Type | 0 - vector, 1 - random|
+| **SuperSpray particle formation** | 
+| **1** | 4 | float | OffAxis | | 
+| **2** | 4 | float | Spread | |
+| **3** | 4 | float | OffPlane | | 
+| **4** | 4 | float | Spread | | 
+| **Spin Speed Controls** | 
+| **1** | 4 | float | SpinTime | | 
+| **2** | 4 | float | SpinTime Variation | |
+| **3** | 4 | float | Phase | | 
+| **4** | 4 | float | Phase Variation | |       
+| **1** | 4 | integer | Particle Type |  see [Table 58](Table-58-particle-types) | 
+| **PARTICLE SPAWNING EFFECTS** | 
+| **1** | 4 | integer | Spawn Type | see [Table 59](Table-59-spawn-types) |   
+| **1** | 4 | integer | Spawn Count |  | 
+| **Animation** |
+| **1** | 4 | float | AnimationStartSeconds | |
+| **2** | 4 | float | AnimationLengthSeconds | |
+| **3** | 4 | float | AnimationStartSeconds | |
+| **PARTICLE TIMING** | 
+| **1** | 4 | float | EmiStart | | 
+| **2** | 4 | float | EmiStop | |   
+| **1** | 4 | integer | HideEmitter | |  
+| **if (particleType == 2) see Table 61** | 
+| **if not (particleType == 2)**|
+| **PARTICLE QUANTITY** |
+| **1** | 4 | integer | UseTotal |  | 
+| **1** | 1 | integer | String length |  | 
+| **2** |  | string | TextureName String |  | 
+| **3** | 4 | integer | SPACE WARPS |  | 
+| **if (Space warps = 1) see Table 62**  | 
 |  4    | integer | Child nodes Count |
-|      | array | Child Nodes array |
+|       | array | Child Nodes array | see [Table 46](#table-46-nodes-section-structure) |
 
-Transformation matrix is the same one from 3ds Max. Points Array is an array, repeated for the Points Count.
+##### Table 57. Particle types
+| №   | Type    | ID |
+| :------- | :------ | :------ |
+| **1** | Blizzard | 0 |
+| **2** | Snow | 1 |
+| **3** | Spray | 2 |
+| **4** | SuperSpray | 3 |
+| **5** | PArray | 4 |
+| **6** | PCloud | 5 |
 
-##### Table 20. Transformation matrix
+##### Table 58. Particle types
+| №   | Type    | ID |
+| :------- | :------ | :------ |
+| **1** | Standard | 0 |
+| **2** | Object fragments | 2 |
+
+##### Table 59. Spawn Types
+| №   | Type    | ID |
+| :------- | :------ | :------ |
+| **1** | Spawn on death | 0 |
+| **2** | Spawn trails | 2 |
+
+##### Table 60. Header
+| №  | Length | Type | Description                                         | Links |
+|  :--- | :----: | :--- | :-----------------------------------------------: | :-- |
+| **1** | 4      | integer | Section size.                        |  |
+| **2** | 4      | integer |  ID                                 |   |
+| **3** | 4      | integer |  "Version." string length.               | 8 |
+| **4** | 8      | string |  "Version." string.                                  | Version. | 
+| **5** | 4      | integer |  Version value.                                      |  |
+| **6** |     | integer |  Name string length.           | |
+| **7** |      | string |  Name string.                   | |
+
+##### Table 61. Particle node properties
+| №   | Length   | Type    | Description                        | Value       |
+| :-- | :------- | :----   | :--------------------------------- | :----------- |
+| **1** | 4 | integer | Fragments Count | | 
+| **Fragments array, repeated for  Fragments Count** |
+| **Position (x,y,z)** |
+| **1** | 4 | float | X | |
+| **2** | 4 | float | Y | |
+| **3** | 4 | float | Z | |
+| **1** | 4 | float | Unknown variable | | 
+| **2** | 4 | float | Unknown variable | |
+| **3** | 4 | float | Unknown variable | | 
+| **4** | 4 | float | Unknown variable | |
+| **Force** |
+| **1** | 4 | float | Force  | | 
+| **2** | 4 | float | Force | |
+| **1** | 4 | float | Speed | | 
+| **2** | 4 | float | Unknown variable | |
+| **3** | 4 | float | Unknown variable | | 
+| **4** | 4 | float | Unknown variable | |
+| **1** | 4 | integer | Count |  | 
+| **2** |  |  | Header  | [Table 60](Table-60-header)  |    
+| **3** | 4 | integer | Object Properties String Length | | 
+| **4** |  | string | Object Properties string | |  
+| **5** | 48 | | Transformation matrix  | [Table ]() |   
+| **1** | 4 | integer | Count |  | 
+| **2** |  |  | Header  | [Table 60](Table-60-header)  |   
+| **3** | byte | Space warps |  |  
+| **if (Space warps = 1) see Table 62**  |  
+
+##### Table 62. Space warps
+| №  | Length | Type | Description                                         | Links |
+|  :--- | :----: | :--- | :-----------------------------------------------: | :-- |
+| **1**| 4 | integer | Dynamics Type  | 2 - Pbomb (Parray) |     
+| **2**| 4 | float | Duration | | 
+| **3**| 4 | float | Strength | |
+| **4**| 4 | float | Strength | | 
+| **5**| 4 | integer | ExplosionType | 2 - Eponential |
+| **6**| 4 | float | X | | 
+| **7**| 4 | float | Y | |
+| **8**| 4 | float | Z | | 
+| **9**| 4 | float | Unknown variable | |
+| **10**| 4 | float | Unknown variable | |
+| **11**| 4 | float | Unknown variable | |
+| **12**| 4 | float | Blast Symmetry | 1 - cylindrical |
+| **13**| 4 | float | Start Time | |
+| **14**| 4 | float | Chaos | |
+
+Transformation matrix is the same one from 3ds Max.
+
+##### Table Transformation matrix
 | Length   | Type    | Description                | 
 | :------- | :------ | :------------------------- |
 | **X Axis** |
