@@ -25,7 +25,7 @@ To get (download) the specification pages you can either:
 
 ### Level
 
-* MAP file description | **89%** 
+* MAP file description | **49%** 
  
     **view:** [english](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/MAP-File-Format) | [русский](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/)
 
