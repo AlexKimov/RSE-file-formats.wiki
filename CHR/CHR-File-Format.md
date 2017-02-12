@@ -6,27 +6,26 @@
     
     GR - Ghost Recon,
     GRE - Ghost Recon engine
-    RSB - Red Storm Bitmap
 
 **-TODO-**
 
-    Determine the unknown variables.
+    Unknown variables annd const.
 
 ## Table of contents
 
-**1.**  [Introduction](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#introduction)
+**1.**  [Introduction](#introduction)
 
-**2.**  [Overview](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#overview)
+**2.**  [Overview](#overview)
 
-**3.**  [Sections](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#sections)
+**3.**  [Sections](#sections)
      
- **3.1** [File header](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#file-header) 
+ **3.1** [File header](#file-header) 
 
-  **3.2** [MaterialList section](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#materiallist-section) 
+  **3.2** [MaterialList section](#materiallist-section) 
 
-  **3.3** [GeometryList section](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#geometrylist-section)
+  **3.3** [GeometryList section](#geometrylist-section)
 
-  **3.4** [Animations data section](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#animations-data-section)
+  **3.4** [Animations data section](#animations-data-section)
 
 **Appendix A.**
 
@@ -43,11 +42,12 @@ The **CHR** file format is divided into two major sections and two signatures as
 ##### Table 1. CHR file structure
 | №     | Section                   | Description                        | Links | 
 | :---- | :------------------------ | :--------------------------------- | :-- |   
-| **1** | File Header (signature )  | File header                        | see [Table 2](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-2-file-header-structure)|
-| **2** | MaterialList Section      | Materials and textures information | see [Table 3](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-3-materiallist-section-structure) |
-| **3** | GeometryList Section      | Geometry objects data              | see [Table 13](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-13-geometrylist-section-structure) | 
-| **3** | Bones Section            | Animations data             | see [Table 27](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-27-bones-section-structure) |
-| **4** | EndCHR signature          |                                    | see [Table 34](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-34) |
+| **1** | File Header  | File header                        | see [Table 2](#table-2-file-header-structure)|
+| **2** | BeginModel Signature      | -                                  | see [Table ]()  | 
+| **3** | MaterialList Section      | Materials and textures information | see [Table 3](#table-3-materiallist-section-structure) |
+| **4** | GeometryList Section      | Geometry objects data              | see [Table 13](#table-13-geometrylist-section-structure) |
+| **2** | EndModel Signature      | -                                  | see [Table ]()  |  
+| **5** | Bones Section            | Animations data             | see [Table 27](#table-27-bones-section-structure) |
 
 ##### Notes
 > The file header has a fixed length; the other three sections are variable in length.
@@ -56,16 +56,23 @@ The **CHR** file format is divided into two major sections and two signatures as
 
 ### File Header
 
-The **CHR** header is 15 bytes long.
+The **CHR** header is 4 bytes long.
 
 ##### Table 2. File header structure
+| Length | Type     | Description                                     | 
+| :----- | :--      | :---------------------------------------------- | 
+| 4      | DateTime | File modified date.            |  
+
+### BeginModel Signature
+
+##### Table 3. BeginModel Signature structure
 | Length | Type     | Description                                     | Value         |
 | :----- | :--      | :---------------------------------------------- | :------------ |
 | 4      | integer  | File signature length.            | 11            |
 | 11     | string   | File signature string.  | "BeginModel." |
 
 ##### Notes
-> The file signature is unique file identifier helps game engine to auto-detect the file type on load. Most of GR game files have there unique signatures.  
+> The file signature is unique file identifier that helps game engine to auto-detect the file type on load. Most of GR game files have there unique signatures.  
 
 ### MaterialList section 
 
@@ -74,124 +81,124 @@ The MaterialList section contains information about object's materials and textu
 ##### Table 3. MaterialList section structure
 | №     | Section                  | Description         |  Links | 
 | :---- | :----------------------- | :------------------ | :-- |    
-| **1** | Header                   |                     | see [Table 4](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-4-materiallist-header) |
-| **2** | Materials subsection     | Object materials    | see [Materials](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#1.1-materials-subsection) |
-| **3** | Textures subsection      | Object textures     | see [Textures](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#1.2-textures-subsection) |
+| **1** | Header                   |                     | see [Table 4](#table-4-materiallist-header) |
+| **2** | Materials subsection     | Object's materials    | see [Table 7](#table-7-materials-subsection) |
+| **3** | Textures subsection      | Object's textures     | see [Table 9](#table-9-textures-subsection) |
 
 #### MaterialList section header
 
 MaterialList section header is 41 bytes long. It is structured as follows:
 
 ##### Table 4. MaterialList header
-| Length | Type    | Description                                        | Value           |
-| :----- | :----   | :------------------------------------------------- | :-------------- |
-| 4      | integer | MaterialList section size.                         | variable        |
-| 4      | integer | ID                                     | 8               | 
-| 4      | integer | "Version." string length. Equal to 8.              | 8               |
-| 8      | string  | "Version." string.                                 | "Version."      | 
-| 4      | integer | Version value.                                     | 3                | 
-| 4      | integer | "MaterialList." string length. Equal to 11.        | 13              | 
-| 13     | string  | "MaterialList." string.                            | "MaterialList." | 
+| №     | Length | Type    | Description                                        | Value           |
+| :--- | :----- | :----   | :------------------------------------------------- | :-------------- |
+| **1** | 4      | integer | MaterialList section size.                         | variable        |
+| **2** | 4      | integer | ID                                     | 8               | 
+| **3** | 4      | integer | "Version." string length. Equal to 8.              | 8               |
+| **4** | 8      | string  | "Version." string.                                 | "Version."      | 
+| **5** | 4      | integer | Version value.                                     | 3                | 
+| **6** | 4      | integer | "MaterialList." string length. Equal to 11.        | 13              | 
+| **7** | 13     | string  | "MaterialList." string.                            | "MaterialList." | 
 
 #### 1.1 Materials subsection
 
 ##### Table 5. Materials subsection structure
-| Length   | Type    | Description                   | Links |
-| :------- | :----   | :---------------------------- | :--- | 
-| 4        | integer | Materials Count        | |
-| variable | array   | Materials Array        | see [Table 6](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-6-materials-array) |
+| №  | Length   | Type    | Description                   | Links |
+| :-- | :------- | :----   | :---------------------------- | :--- | 
+| **1** | 4        | integer | Materials Count        | |
+| **2** | variable | array   | Materials Array        | see [Table 6](#table-6-materials-array) |
 
 Materials Array is an array, repeated for the Object materials count. It is as follows:
 
 ##### Table 6. Materials Array
-| Section             | Links |
-| :------------------ | :--- | 
-| Header              | see [Table 7](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-7-header) |
-| Material properties | see [Table 8](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-8-material-properties) |
+| №  | Section             | Links |
+| :--- | :------------------ | :--- | 
+| **1** | Header              | see [Table 7](#table-7-header) |
+| **2** | Material properties | see [Table 8](#table-8-material-properties) |
 
 Materials Array Header is variable in length. It is structured as follows: 
 
 ##### Table 7. Header
-| Length   | Type    | Description                                        | Value           |
-| :------- | :----   | :------------------------------------------------- | :-------------- |
-| 4        | integer | Section size.                                      |                 |
-| 4        | integer | ID value.                                     | 8                | 
-| 4        | integer | "Version." string length. Equal to 8.              | 8               |
-| 8        | string  | "Version." string.                                 | "Version."      | 
-| 4        | integer | Version value.                                     | 3                | 
-| 4        | integer | Material Name string length.                       |                 |
-| variable | string  | Material Name string.                              |                 | 
+| №  | Length   | Type    | Description                                        | Value           |
+| :--- | :------- | :----   | :------------------------------------------------- | :-------------- |
+| **1** | 4        | integer | Section size.                                      |                 |
+| **2** | 4        | integer | ID value.                                     | 8                | 
+| **3** | 4        | integer | "Version." string length. Equal to 8.              | 8               |
+| **4** | 8        | string  | "Version." string.                                 | "Version."      | 
+| **5** | 4        | integer | Version value.                                     | 3                | 
+| **6** | 4        | integer | Material Name string length.                       |                 |
+| **7** |  | string  | Material Name string.                              |                 | 
 
 ##### Table 8. Material properties
-| Length | Type    | 3dsMax type | Description                                        | Value |
-| :----- | :----   | :-- | :------------------------------------------------- | :---- |
-| 4      | float   | integer | Opacity (0-100)                                           |  0..1  |
-| 4      | integer   | integer |  Faceted                                           | 0 - on, 3 - unset  |
+| №  | Length | Type    | 3dsMax type | Description                                        | Value |
+| :--- | :----- | :----   | :-- | :------------------------------------------------- | :---- |
+| **1** | 4      | float   | integer | Opacity (0-100)                                           |  0..1  |
+| **2** | 4      | integer   | integer |  Faceted                                           | 0 - on, 3 - unset  |
 | **Ambient Color Map values**                                                     | 0..1  |
-| 4      | float   | integer |  Red (0-255)                                               | 0..1   | 
-| 4      | float   | integer |  Green (0-255)                                                | 0..1   | 
-| 4      | float   | integer |  Blue (0-255)                                                  | 0..1   | 
-| 4      | float   |       | Unknown constant                                   | 1  |  
+| **1** | 4      | float   | integer |  Red (0-255)                                               | 0..1   | 
+| **2** | 4      | float   | integer |  Green (0-255)                                                | 0..1   | 
+| **3** | 4      | float   | integer |  Blue (0-255)                                                  | 0..1   | 
+| **4** | 4      | float   |       | Unknown constant                                   | 1  |  
 | **Diffuse Color Map values**                                                     | 0..1   | 
-| 4      | float   | integer |  Red (0-255)                                                  | 0..1   | 
-| 4      | float   | integer  |  Green (0-255)                                                | 0..1    | 
-| 4      | float   | integer  |  Blue (0-255)                                                  | 0..1   | 
-| 4      | float   |  |     | Unknown constant                                    | 1  |    
+| **1** | 4      | float   | integer |  Red (0-255)                                                  | 0..1   | 
+| **2** | 4      | float   | integer  |  Green (0-255)                                                | 0..1    | 
+| **3** | 4      | float   | integer  |  Blue (0-255)                                                  | 0..1   | 
+| **4** | 4      | float   |  |     | Unknown constant                                    | 1  |    
 | **Specular Color Map values**                                                    | 0..1   |
-| 4      | float   | integer |  Red  (0-255)                                               | 0..1   | 
-| 4      | float   | integer |  Green (0-255)                                              | 0..1   | 
-| 4      | float   | integer |  Blue (0-255)                                               | 0..1   | 
-| 4      | float |  |  Unknown constant                                       | 1  |   
-| 4      | float | integer |  Specular level                                     | 0..1  |
-| 1      | integer  | integer |  2-Side                                               | 0 - off, 1 - on  |
+| **1** | 4      | float   | integer |  Red  (0-255)                                               | 0..1   | 
+| **2** | 4      | float   | integer |  Green (0-255)                                              | 0..1   | 
+| **3** | 4      | float   | integer |  Blue (0-255)                                               | 0..1   | 
+| **4** | 4      | float |  |  Unknown constant                                       | 1  |   
+| **5** | 4      | float | integer |  Specular level                                     | 0..1  |
+| **6** | 1      | integer  | integer |  2-Side                                               | 0 - off, 1 - on  |
 
 #### 1.2 Textures subsection
 
 ##### Table 9. Textures subsection structure
-| Length   | Type    | Description                | Links |
-| :------- | :----   | :------------------------- | :--- |
-| 4        | integer | Textures count      |  |
-| variable | array   | Textures Array List | see [Table ](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-10-textures-array) |
+| №  | Length   | Type    | Description                | Links |
+| :-- | :------- | :----   | :------------------------- | :--- |
+| **1** | 4        | integer | Textures count      |  |
+| **2** | variable | array   | Textures Array List | see [Table ](#table-10-textures-array) |
 
 Textures Array is an array, repeated for the Object textures count. It is as follows:
 
 ##### Table 10. Textures Array
-| Section             | Links |
-| :------------------ | :--- |
-| Header              | see [Table 11](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-11-header) |
-| Texture properties  | see [Table 12](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-12-texture-properties) |
+| № | Section             | Links |
+| :-- | :------------------ | :--- |
+| **1** | Header              | see [Table 11](#table-11-header) |
+| **2** | Texture properties  | see [Table 12](#table-12-texture-properties) |
 
 Textures Array Header is variable in length. It is structured as follows: 
 
 ##### Table 11. Header
-| Length   | Type    | Description                                        | Value        |
-| :------- | :----   | :------------------------------------------------- | :----------- |
-| 4        | integer | Section size.                                      |              |
-| 4        | integer | ID                                     | 38             | 
-| 4        | integer | "Version." string length. Equal to 8.              | 8            |
-| 8        | string  | "Version." string.                                 | "Version."   | 
-| 4        | integer | Version value.                                     |  2            | 
-| 4        | integer | Texture Name string length.                        |              |
-| variable | string  | Texture Name string.                               |              | 
+| № | Length   | Type    | Description                                        | Value        |
+| :-- | :------- | :----   | :------------------------------------------------- | :----------- |
+| **1** | 4        | integer | Section size.                                      |              |
+| **2** | 4        | integer | ID                                     | 38             | 
+| **3** | 4        | integer | "Version." string length. Equal to 8.              | 8            |
+| **4** | 8        | string  | "Version." string.                                 | "Version."   | 
+| **5** | 4        | integer | Version value.                                     |  2            | 
+| **6** | 4        | integer | Texture Name string length.                        |              |
+| **7** |  | string  | Texture Name string.                               |              | 
 
 ##### Table 12. Texture properties
-| Length   | Type    | 3Ds Max type |  Description                    | Value |
-| :-----   | :----   | :--- | :----------------------------- | :-- |
-| 1        | byte    | |  Unknown const.                | 0  |
-| 4        | integer | | Length of the filename string. |   |
-| variable | string  | | Texture filename.              |  | 
-| 4        | integer | integer | Advanced transparency type.    | 0 - subtractive, 2 - additive, 3 - filter |
-| 4        | integer | integer | Tiled                          | 1 - u tiled only, 2 - v tiled only, 3 - none |                                                 
-| 4        | float   | integer | Self-illumination (0-100)             | 0..1  | 
+| № |  Length   | Type    | 3Ds Max type |  Description                    | Value |
+| :-- | :-----   | :----   | :--- | :----------------------------- | :-- |
+| **1**  | 1        | byte    | | Unknown constant.                | 0  |
+| **2**  | 4        | integer | | The Length of the filename string. |   |
+| **3**  |  | string  | | Texture filename.              |  | 
+| **4**  | 4        | integer | integer | Advanced transparency type.    | 0 - subtractive, 2 - additive, 3 - filter |
+| **5**  | 4        | integer | integer | Tiled                          | 1 - u tiled only, 2 - v tiled only, 3 - none |                                                 
+| **6**  | 4        | float   | integer | Self-illumination (0-100)             | 0..1  | 
 
 ### GeometryList section 
 
 ##### Table 13. GeometryList section structure
 | №     | Type    | Section                  | Links | 
 | :---- | :-- | :-----------------------  | :-- |   
-| **1** |  | Header                   | see [Table 13](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-13-geometrylist-section-header) |
+| **1** |  | Header                   | see [Table 13](#table-13-geometrylist-section-header) |
 | **2** | integer | Object Count          |  |
-| **3** | array  | Objects array    | see [Table 14](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-14-objects-array-structure) |
+| **3** | array  | Objects array    | see [Table 14](#table-14-objects-array-structure) |
 
 #### GeometryList section header
 
@@ -213,12 +220,12 @@ Objects array is an array, repeated for the Object count. It contains informatio
 ##### Table 15. Objects array structure
 | Length   | Type    | Description                | Links |
 | :------- | :----   | :------------------------- | :-- |
-| variable |         | Header                     | see [Table 16](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-16-header) | 
+| variable |         | Header                     | see [Table 16](#table-16-header) | 
 | 2        | integer | Unknown const           | 0  |
 | 4        | integer | Vertex Count               |  |
-| variable | array   | Vertex array               | see [Table 17](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-17-vertex-array-structure) |
+| variable | array   | Vertex array               | see [Table 17](#table-17-vertex-array-structure) |
 | 4        | integer | 3D models count        |  | 
-| variable | array   | Models array | see [Table 18](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-18-objects-data-array-structure) | 
+| variable | array   | Models array | see [Table 18](#table-18-objects-data-array-structure) | 
 
 ##### Table 16. Header
 | Length   | Type    | Description                                        | Value           |
@@ -263,15 +270,15 @@ Objects array is an array, repeated for the Object count. It contains informatio
 | 4 | integer | integer | ReflectionMap Index | |  |
 | 4 | integer | | MapCount | |  |
 | 4 | integer | integer | Faces Count | | |
-|  | array | | Normals1 | see [Table 19](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-19-normals1-array) | 
-|  | array | | Face indexes  | see [Table 20](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-20-face-indexes-array) |
-|  | array | | Texture indexes | see [Table 21](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-21-texture-indexes-array) | 
+|  | array | | Normals1 | see [Table 19](#table-19-normals1-array) | 
+|  | array | | Face indexes  | see [Table 20](#table-20-face-indexes-array) |
+|  | array | | Texture indexes | see [Table 21](#table-21-texture-indexes-array) | 
 | 4 | integer | integer | Vertex Count | | 
 | 4 | integer | integer | Texture Count | | 
-|  | array | | Normals2 | see [Table 22](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-22-normals2-array) |  
+|  | array | | Normals2 | see [Table 22](#table-22-normals2-array) |  
 | If Texture Count > 0 then there is an array of the Texture coordinates |
-|  | array | |  Texture coordinates | see [Table 23](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-23-texture-coordinates-array) | 
-|  | array | |  Color map | see [Table 24](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-24-color-map-array) | 
+|  | array | |  Texture coordinates | see [Table 23](#table-23-texture-coordinates-array) | 
+|  | array | |  Color map | see [Table 24](#table-24-color-map-array) | 
 
 **Normals1 array** is an array, repeated for the *Face Count*. It contains information about normals coordinates. 
 
@@ -350,9 +357,9 @@ EndModel signature is 13 bytes long.
 ##### Table 27. Bones section structure
 | №     | Section                  | Links |
 | :---- | :----------------------- |  :-- | 
-| **1** | Header | see [Table 28](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-28-bones-array-structure)  |    
-| **2** | Bones array              | see [Table 30](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-30-bones-array-structure) |
-| **3** | Weight table      | see [Table 30](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-30-weight-table-structure) |
+| **1** | Header | see [Table 28](#table-28-bones-array-structure)  |    
+| **2** | Bones array              | see [Table 30](#table-30-bones-array-structure) |
+| **3** | Weight table      | see [Table 30](#table-30-weight-table-structure) |
 
 ##### Table 28. Header
 | №     | Length   | Type    | Description                                        | Value           |
@@ -362,7 +369,7 @@ EndModel signature is 13 bytes long.
 | **3** |   | string |  Version string | "Version."  |
 | **4** | 4 |  integer |  Version value | 5 |
 | **5** | 4 |  integer | Bone name string length |  |  
-| **6** | | string |  Bone name string | see [Table 29](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-29-default-bones-names)   | 
+| **6** | | string |  Bone name string | see [Table 29](#table-29-default-bones-names)   | 
 
 ##### Table 29. Default bones names
 | **№ **  | Name    | 
@@ -412,9 +419,9 @@ EndModel signature is 13 bytes long.
 ##### Table 31. Weight table structure
 | **№** | Length   | Type    | Description                                        | Links |           
 | :-- | :------- | :----   | :------------------------------------------------- | :-- |
-| **1** | 4 | | Header  | see [Table 32](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-32-header)  |
-| **2** | 4 | integer |  Vertexes count | see [Table 33](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-33-vertex-weights-array) |  
-| **3** | 4 | array | Weights array | see [Table 33](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/CHR-File-Format#table-33-vertex-weights-array)  |
+| **1** | 4 | | Header  | see [Table 32](#table-32-header)  |
+| **2** | 4 | integer |  Vertexes count | see [Table 33](#table-33-vertex-weights-array) |  
+| **3** | 4 | array | Weights array | see [Table 33](#table-33-vertex-weights-array)  |
 
 ##### Table 32. Header
 | **№** | Length   | Type    | Description                 | Value           |
@@ -436,13 +443,3 @@ EndModel signature is 13 bytes long.
 | **1** | 4 |  integer |  Bone name string length |  
 | **2** | | string |  Bone name string |  
 | **3** | 4 |  float |  Weight |
-
-## EndModel Signature
-
-EndModel signature is 13 bytes long.
-
-##### Table 34.
-| **№** | Length | Description                                       |
-| :-- | :----- | :------------------------------------------------ | 
-| **1** | 4      | EndModel signature length. Equal to 9.            | 
-| **2** | 9      | EndModel signature: always equal to 'EndModel'.   | 

@@ -28,7 +28,7 @@
 &nbsp;&nbsp;**3.4** [ObjectList Section](#objectlist-section)
 
 ## Introduction
-This document describes the structure of the MAP file format used by the **GRE** (Ghost Recon engine). **GR** (Ghost Recon) game **MAP** files are stored in the "Model" folder and has an extension of ".map". 
+This document describes the structure of the MAP file format used by the **GRE** (Ghost Recon engine). The **GR** (Ghost Recon) game **MAP** files are stored in the "Model" folder and has an extension of ".map". 
 
 ## Overview 
 
