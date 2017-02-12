@@ -130,11 +130,11 @@ The pixel alpha bits are used for an alpha channel. It uses grayscale (0..255) i
 **Alpha Testing** blends an RSB with an alpha channel by making all pixel shades between black and white completely transparent.  **Alpha testing** is better then **Alpha Blending** for rendering because it does not need to be alpha sorted before it’s rendered.  But alpha testing does not have the gradual blend that alpha blending does, its either 100% visible pixels or 100% transparent pixels. This does not work well for stuff like smoke, fire, and water, but does work well for fences, trees, signs, wheels, or anything that has a hard edge.
 
 By selecting different functions in each parameter will affect how the texture will blend when its used in the game.
-Use combination of Source Function and Destination Function for the Alpha Blending and Compare Function for Alpha testing.
+Use combination of *Source Function* and *Destination Function* for the **Alpha Blending** and *Compare Function* for **Alpha testing**.
 
 #### Animation.
 
-An animation of the **RSB** file involves a flipbook animations in which the generated images are displayed one after the other and animations based on scrolling images in different directions. The first one type of animation needs at least two textures to work. 
+An animation of the **RSB** file includes a flipbook animations in which the generated images are displayed one after the other and animations based on scrolling images in different directions. The first one type of animation needs at least two textures to work. 
 
 #### Texture game properties.
 
