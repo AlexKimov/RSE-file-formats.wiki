@@ -153,26 +153,26 @@
 
 ### 3.1.2 Структуры
 ```c++
-    typedef struct bit_mask 
-	{
-      uint32_t red_bits;
-      uint32_t green_bits;
-      uint32_t blue_bits;
-      uint32_t alpha_bits;
-    };
+typedef struct bit_mask 
+{
+    uint32_t red_bits;
+    uint32_t green_bits;
+    uint32_t blue_bits;
+    uint32_t alpha_bits;
+};
 	
-    struct file_header 
-	{
-      uint32_t version;
-      uint32_t width;
-      uint32_t height;
-      uint32_t Palette;     // version = 0 
-	  uint32_t Unknown;     // version > 7
-      BYTE Unknown[3];      // version > 7
-	  bit_mask BitMask;
-	  uint32_t Unknown;     // version >= 9 
-	  uint32_t DXTFormat;   // version >= 9 
-	}
+struct file_header 
+{
+    uint32_t version;
+    uint32_t width;
+    uint32_t height;
+    uint32_t Palette;     // version = 0 
+    uint32_t Unknown;     // version > 7
+    BYTE Unknown[3];      // version > 7
+    bit_mask BitMask;
+    uint32_t Unknown;     // version >= 9 
+    uint32_t DXTFormat;   // version >= 9 
+};
 ```
 
 ## 3.2 Секция "Пиксельные данные"
