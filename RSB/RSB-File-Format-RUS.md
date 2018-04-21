@@ -152,7 +152,7 @@
 | 22  | 2048 x 2048  |
 
 ### 3.1.2 Структуры
-
+```c++
     typedef struct bit_mask 
 	{
       uint32_t red_bits;
@@ -173,7 +173,7 @@
 	  uint32_t Unknown;     // version >= 9 
 	  uint32_t DXTFormat;   // version >= 9 
 	}
-
+```
 
 ## 3.2 Секция "Пиксельные данные"
 
