@@ -196,56 +196,56 @@ struct file_header
 
 ### 3.2.2 Структуры
 ```c++
-   struct R5G6B5 // 16 bit   
-    {
-      uint8_t Red: 5;       
-      uint8_t Green: 6;     
-      uint8_t Blue: 5;       
-    }; 
-    struct R8G8B8 // 24 bit   
-    {
-      uint8_t Red;       
-      uint8_t Green;     
-      uint8_t Blue;       
-    };	
-    struct A4R4G4B4 // 16 bit   
-    {
-	  uint8_t Alpha: 4;
-      uint8_t Red: 4;       
-      uint8_t Green: 4;     
-      uint8_t Blue: 4;       
-    };		
-    struct A1R5G5B5 // 16 bit   
-    {
-	  uint8_t Alpha: 1;
-      uint8_t Red: 5;       
-      uint8_t Green: 5;     
-      uint8_t Blue: 5;       
-    } ;
-    struct A4R4G8B8 // 16 bit   
-    {
-	  uint8_t Alpha: 4;
-      uint8_t Red: 4;       
-      uint8_t Green;     
-      uint8_t Blue;       
-    } ;		
-    struct B8G8R8A8 // 32 bit   
-    {
-      uint8_t Blue;	       
-      uint8_t Green;
-      uint8_t Red;	  
-	  uint8_t Alpha;	  
-    } ;
+struct R5G6B5 // 16 bit   
+{
+    uint8_t Red: 5;       
+    uint8_t Green: 6;     
+    uint8_t Blue: 5;       
+}; 
+struct R8G8B8 // 24 bit   
+{
+    uint8_t Red;       
+    uint8_t Green;     
+    uint8_t Blue;       
+};	
+struct A4R4G4B4 // 16 bit   
+{
+    uint8_t Alpha: 4;
+    uint8_t Red: 4;       
+    uint8_t Green: 4;     
+    uint8_t Blue: 4;       
+};		
+struct A1R5G5B5 // 16 bit   
+{
+    uint8_t Alpha: 1;
+    uint8_t Red: 5;       
+    uint8_t Green: 5;     
+    uint8_t Blue: 5;       
+} ;
+struct A4R4G8B8 // 16 bit   
+{
+    uint8_t Alpha: 4;
+    uint8_t Red: 4;       
+    uint8_t Green;     
+    uint8_t Blue;       
+} ;		
+struct B8G8R8A8 // 32 bit   
+{
+    uint8_t Blue;	       
+    uint8_t Green;
+    uint8_t Red;	  
+    uint8_t Alpha;	  
+} ;
 
-    struct DXT1_Block // 8 bit  
-    {
+struct DXT1_Block // 8 bit  
+{
       	  
-    } ;	
+} ;	
 
-    struct DXT5_Block // 16 bit   
-    {
+struct DXT5_Block // 16 bit   
+{
       	  
-    } ;		
+ } ;		
 ```
 
 ### 3.2.3 Компрессия
