@@ -10,7 +10,7 @@
 
 **Links**
 
-[RSBtoBMP.1sc](https://github.com/AlexKimov/RSE-file-formats/blob/master/scripts/RSBtoBMP.1sc) - convert **RSB** to **BMP** or needs **010 Editor**.
+1. [RSBtoBMP.1sc](https://github.com/AlexKimov/RSE-file-formats/blob/master/scripts/RSBtoBMP.1sc) - convert **RSB** to **BMP** or needs **010 Editor**.
 
 ## Table of contents
 
