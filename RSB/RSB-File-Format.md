@@ -8,6 +8,9 @@
     GRE - Ghost Recon engine
     RSB - Red Storm Bitmap
 
+**Links**
+[RSBtoBMP.1sc](https://github.com/AlexKimov/RSE-file-formats/blob/master/scripts/RSBtoBMP.1sc) - convert **RSB** to **BMP** or needs **010 Editor**.
+
 ## Table of contents
 
 **1.**  [Introduction](https://github.com/AlexKimov/010Editor-Templates-GR/wiki/RSB-File-Format#overview)
