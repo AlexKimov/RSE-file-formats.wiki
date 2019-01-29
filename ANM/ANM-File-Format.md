@@ -132,7 +132,7 @@ The second section of the file contains animation data.
 
 ##### Table 9. Rotation data structure
 | **№** | Length | Type | Description                                  | Value       |
-| :-- | :------------ | :------------------------------------------- | :---------- | 
+| :-- | :-- | :------------ | :------------------------------------------- | :---------- | 
 | **1** | 4 | integer  | The number of Rotation Keys | |
 | **2** |  |  | Rotation keys array |
 
